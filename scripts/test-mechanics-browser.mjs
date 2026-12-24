@@ -23,9 +23,10 @@ try {
  const players=[];for(let i=0;i<5;i++)players.push(await api('/api/join',{code:b.code,name:['Ваня','Наташа','Саша','Полина','Серёжа'][i],avatar:i}));
  await phone.goto(base+'/join');await phone.evaluate(token=>sessionStorage.setItem('video-player',token),players[0].token);await phone.reload();await phone.locator('.wait').waitFor();
  const shot=async(p,name)=>{await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(380);await p.screenshot({path:'dist/mechanics/'+name+'.png'});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' ширина')};
- await api('/api/action',{type:'start',packId:pack.id},host);
+ await tv.emulateMedia({reducedMotion:'no-preference'});await api('/api/action',{type:'start',packId:pack.id},host);
  for(const original of pack.items){let s=await state();if(s.phase==='intro'){await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);s=await state()}const q=s.question;
  await tv.locator('.question:not(.reveal)[data-input="'+q.input+'"]').waitFor();await phone.locator('.phone-question[data-input="'+q.input+'"]').waitFor();
+ if(q.input==='boolean'){assert.equal(await tv.locator('.challenge-scene>h1').evaluate(e=>getComputedStyle(e).animationName),'title-arrive');await tv.emulateMedia({reducedMotion:'reduce'});assert.equal(await tv.locator('.challenge-scene>h1').evaluate(e=>getComputedStyle(e).animationDuration),'0s');}
  await shot(tv,q.input+'-tv');await shot(phone,q.input+'-phone');const sceneBefore=await tv.locator('.studio').elementHandle(),rosterBefore=await tv.locator('.roster').elementHandle(),unansweredBefore=await tv.locator('.contestant').nth(4).elementHandle();
  assert.deepEqual(await tv.evaluate(()=>{const panel=document.querySelector('.led').getBoundingClientRect();return [...document.querySelectorAll('.truth-stage,.match-stage,.poll-stage,.fill-stage,.rating-stage,.question h1,.question-footer')].filter(e=>{const r=e.getBoundingClientRect();return r.top<panel.top-2||r.bottom>panel.bottom+2||r.left<panel.left-2||r.right>panel.right+2}).map(e=>e.className)}),[]);
  let answer=q.input==='match'?original.correctMatch.map(i=>q.matchOptions.indexOf(original.matchOptions[i])):q.input==='fill'?original.gaps.map(g=>g[0]):q.input==='rating'?4:0;

@@ -521,3 +521,39 @@
  @keyframes reveal-mark{0%{scale:.98;opacity:.72}60%{scale:1.025;opacity:1}100%{scale:1;opacity:1}}
  @keyframes ready-light{from{scale:.7;opacity:.55}to{scale:1;opacity:1}}
 }
+
+/* Контуры изображения совпадают с координатной системой: нет letterbox внутри карты. */
+.spot-stage{display:grid;justify-items:center;gap:.45cqw;width:100%;min-width:0}
+.hotspot-map{position:relative;display:inline-grid;justify-self:center;max-width:100%;isolation:isolate;line-height:0}
+.hotspot-map img{display:block;width:auto;height:auto;max-height:23cqw;max-width:min(76cqw,100%);object-fit:contain;user-select:none;pointer-events:none}
+.spot-stage>p{font-size:1.35cqw;margin:0;font-weight:650;color:#384b4c}
+.spot-target{position:absolute;width:var(--rx);height:var(--ry);left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:3px solid #185e45;background:#44ad7450;border-radius:50%;pointer-events:none}
+.spot-marker{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;min-width:2.1cqw;height:2.1cqw;padding:0 .2cqw;border-radius:20px;background:#17252f;color:#fff;font:800 1.1cqw/1 var(--vl-font);white-space:nowrap;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.spot-marker.spot-hit,.spot-legend b.spot-hit{background:#176440}
+.spot-marker.spot-miss,.spot-legend b.spot-miss{background:#a83629}
+.spot-reveal{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:2cqw;width:min(78cqw,100%)}
+.spot-reveal .hotspot-map img{max-height:22cqw;max-width:100%}
+.spot-legend{display:grid;gap:.6cqw;width:100%;font-size:1.15cqw;min-width:0}
+.spot-legend small{font-weight:750;color:#70412e;text-transform:uppercase}
+.spot-legend>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.55cqw}
+.spot-legend b{display:grid;place-items:center;min-width:1.7cqw;height:1.7cqw;border-radius:50%;color:#fff;font-size:1.05cqw}
+.spot-legend span{overflow-wrap:anywhere}
+.spot-legend strong{font-size:.9cqw}
+.phone .hotspot-map{max-width:100%;justify-self:center}
+.phone .hotspot-map img{max-width:100%;max-height:min(53vh,460px)}
+.phone .spot-marker{min-width:24px;height:24px;font-size:12px;padding:0 6px}
+.phone .spot-target{border-width:2px}
+.phone-spot{display:grid;gap:12px;min-width:0}
+.phone-spot .spot-interactive{cursor:crosshair;outline-offset:3px;touch-action:manipulation}
+.spot-adjust{display:grid;font-size:14px;text-align:left}
+.spot-adjust summary{padding:10px 0;font-weight:700;cursor:pointer}
+.spot-adjust label{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:6px 0}
+.spot-adjust input{width:88px;min-height:44px;text-align:center;padding:7px}
+.spot-adjust p{font-size:12px}
+/* Изображение — главный предмет задания, а не маленькая иллюстрация к кнопкам. */
+.question:not(.reveal)[data-input=hotspot] .hotspot-map img{max-height:27cqw;max-width:min(86cqw,100%)}
+.question:not(.reveal)[data-input=hotspot].long-prompt .hotspot-map img{max-height:22cqw}
+.question.reveal[data-input=hotspot] .spot-legend{font-size:1.42cqw;gap:.45cqw}
+.question.reveal[data-input=hotspot] .spot-legend strong{font-size:1.15cqw}
+.question.reveal[data-input=hotspot] .spot-legend b{min-width:1.9cqw;height:1.9cqw;font-size:1.1cqw}
+@media(prefers-reduced-motion:no-preference){.question:not(.reveal)[data-input=hotspot] .spot-stage{animation:prop-arrive .39s .07s cubic-bezier(.2,.8,.2,1) both}}

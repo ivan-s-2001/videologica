@@ -1,10 +1,26 @@
 import {randomBytes,randomInt,randomUUID} from "node:crypto";
 import {modeTitles} from "./packs.mjs";
-const inputs=new Set(["choice","text","number","order","multiple","boolean","match","poll","fill","rating"]);
+const inputs=new Set(["choice","text","number","order","multiple","boolean","match","poll","fill","rating","hotspot"]);
 const safeId=/^[a-zA-Z0-9_-]{1,80}$/;
 const slug=/^@[a-z0-9-]{1,64}$/;
 const image=/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/;
 const str=(v,l)=>typeof v==="string"&&v.length<=l;
+const unit=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=1;
+const point=v=>v&&typeof v==="object"&&!Array.isArray(v)&&unit(v.x)&&unit(v.y);
+const area=v=>point(v)&&unit(v.rx)&&unit(v.ry)&&v.rx>=.02&&v.rx<=.5&&v.ry>=.02&&v.ry<=.5;
+// Ограничиваем размер декодируемого фото и проверяем контейнер WebP.
+function validSpotPhoto(token){
+ const b=Buffer.from(token.split(",")[1],"base64");if(b.length<24||b.readUInt32LE(4)!==b.length-8)return false;
+ let at=12,frame=false;
+ const size=(w,h)=>w>=1&&h>=1&&w<=768&&h<=768;
+ while(at+8<=b.length){const tag=b.subarray(at,at+4).toString(),n=b.readUInt32LE(at+4),start=at+8,end=start+n;if(end>b.length)return false;
+ if(tag==="VP8X"){if(n!==10||b[start]&2||!size(1+b.readUIntLE(start+4,3),1+b.readUIntLE(start+7,3)))return false;}
+ if(tag==="VP8 "){if(n<10||b[start]&1||b[start+3]!==0x9d||b[start+4]!==1||b[start+5]!==0x2a||!size(b.readUInt16LE(start+6)&0x3fff,b.readUInt16LE(start+8)&0x3fff))return false;frame=true;}
+ if(tag==="VP8L"){if(n<5||b[start]!==0x2f)return false;const bits=b.readUInt32LE(start+1);if(!size(1+(bits&0x3fff),1+((bits>>>14)&0x3fff)))return false;frame=true;}
+ if(tag==="ANIM"||tag==="ANMF")return false;at=end+(n%2);}
+ return frame&&at===b.length;
+}
+
 export function validatePack(p,{assets=null}={}){
  if(!p||p.version!==1||!Array.isArray(p.items)||p.items.length<1||p.items.length>300)throw Error("Нужен набор от 1 до 300 заданий");
  if(p.id!==undefined&&!safeId.test(p.id))throw Error("Некорректный ID игры");
@@ -22,7 +38,7 @@ export function validatePack(p,{assets=null}={}){
    else if(token.startsWith("data:")){if(!image.test(token)||token.length>32790||++pics>2)throw Error("Фото должны быть WebP, до 24 КБ, не больше двух.");const b=Buffer.from(token.split(",")[1],"base64");if(b.length>24576||b.subarray(0,4).toString()!=="RIFF"||b.subarray(8,12).toString()!=="WEBP")throw Error("Неверное фото");}
    else if(!str(token,100))throw Error("Подсказка слишком длинная");
   }
-  const opts=input==="boolean"?["Верно","Неверно"]:["fill","rating"].includes(input)?[]:(raw.options??[]);
+  const opts=input==="boolean"?["Верно","Неверно"]:["fill","rating","hotspot"].includes(input)?[]:(raw.options??[]);
   if(!Array.isArray(opts)||opts.length>6||opts.some(x=>!str(x,140))||(["choice","multiple","order","poll","match","boolean"].includes(input)&&(opts.some(x=>!x.trim())||new Set(opts.map(norm)).size!==opts.length)))throw Error("Варианты ответа не должны повторяться");
   const ix=x=>Number.isInteger(x)&&x>=0&&x<opts.length;
   const correct=raw.correct;
@@ -34,8 +50,9 @@ export function validatePack(p,{assets=null}={}){
   if(input==="multiple"&&(!Array.isArray(raw.correctChoices)||!raw.correctChoices.length||new Set(raw.correctChoices).size!==raw.correctChoices.length||raw.correctChoices.some(x=>!ix(x))))throw Error("Отметьте правильные варианты");
   if(input==="match"&&(!Array.isArray(raw.matchOptions)||raw.matchOptions.length!==opts.length||raw.matchOptions.some(x=>!str(x,140)||!norm(x))||new Set(raw.matchOptions.map(norm)).size!==opts.length||!Array.isArray(raw.correctMatch)||raw.correctMatch.length!==opts.length||new Set(raw.correctMatch).size!==opts.length||raw.correctMatch.some(x=>!ix(x))))throw Error("Укажите уникальные пары и соответствия");
   if(input==="fill"&&(!Array.isArray(raw.segments)||raw.segments.length<2||raw.segments.length>4||raw.segments.some(x=>!str(x,160))||!raw.segments.some(x=>x.trim())||!Array.isArray(raw.gaps)||raw.gaps.length!==raw.segments.length-1||raw.gaps.some(g=>!Array.isArray(g)||!g.length||g.length>8||g.some(x=>!str(x,60)||!norm(x))||new Set(g.map(norm)).size!==g.length)))throw Error("Укажите 1–3 пропуска, текст и допустимые ответы");
+  if(input==="hotspot"){const tokens=raw.rows.flat();if(tokens.length!==1||!slug.test(tokens[0])&&(!image.test(tokens[0])||!validSpotPhoto(tokens[0]))||!area(raw.hotspot))throw Error("Укажите одно изображение, точку и допуск");}
   if(!Number.isInteger(raw.seconds)||raw.seconds<5||raw.seconds>180||!Number.isInteger(raw.points)||raw.points<(["poll","rating"].includes(input)?0:1)||raw.points>10000||!str(raw.explanation??"",500))throw Error("Проверьте время, очки и объяснение");
-  items.push({id:raw.id,mode:raw.mode,prompt:raw.prompt.trim(),rows:raw.rows.filter(row=>row.length>0),options:opts,correct:ix(correct)?correct:0,explanation:raw.explanation??"",seconds:raw.seconds,points:["poll","rating"].includes(input)?0:raw.points,input,...(input==="text"?{acceptedTexts:raw.acceptedTexts}:input==="number"?{targetNumber:raw.targetNumber}:input==="order"?{correctOrder:raw.correctOrder}:input==="multiple"?{correctChoices:raw.correctChoices}:{}),...(input==="match"?{matchOptions:raw.matchOptions,correctMatch:raw.correctMatch}:{}),...(input==="fill"?{segments:raw.segments,gaps:raw.gaps}:{})});
+  items.push({id:raw.id,mode:raw.mode,prompt:raw.prompt.trim(),rows:raw.rows.filter(row=>row.length>0),options:opts,correct:ix(correct)?correct:0,explanation:raw.explanation??"",seconds:raw.seconds,points:["poll","rating"].includes(input)?0:raw.points,input,...(input==="text"?{acceptedTexts:raw.acceptedTexts}:input==="number"?{targetNumber:raw.targetNumber}:input==="order"?{correctOrder:raw.correctOrder}:input==="multiple"?{correctChoices:raw.correctChoices}:{}),...(input==="match"?{matchOptions:raw.matchOptions,correctMatch:raw.correctMatch}:{}),...(input==="fill"?{segments:raw.segments,gaps:raw.gaps}:{}),...(input==="hotspot"?{hotspot:{x:raw.hotspot.x,y:raw.hotspot.y,rx:raw.hotspot.rx,ry:raw.hotspot.ry}}:{})});
  }
  const roundTitles={};for(const k of Object.keys(modeTitles)){const title=p.roundTitles?.[k];if(str(title,70)&&title.trim())roundTitles[k]=title.trim()}
  return {version:1,id:p.id??randomUUID(),title:p.title?.trim()||"Моя игра",description:p.description??"",theme:p.theme==="newyear"?"newyear":"studio",roundTitles,items};
@@ -44,6 +61,7 @@ export function norm(v){return String(v??"").normalize("NFKC").toLowerCase().rep
 const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=randomInt(i+1);[x[i],x[j]]=[x[j],x[i]]}return x};
 function same(a,b){return a.length===b.length&&a.every((x,i)=>x===b[i])}
 function answer(q,a){
+ if(q.input==="hotspot")return point(a)?{x:a.x,y:a.y}:null;
  if(q.input==="rating")return Number.isInteger(a)&&a>=1&&a<=5?a:null;
  if(q.input==="fill")return Array.isArray(a)&&a.length===q.gaps.length&&a.every(x=>typeof x==="string"&&x.length<=60&&norm(x))?a.map(x=>x.trim()):null;
  if(["choice","boolean","poll"].includes(q.input))return Number.isInteger(a)&&a>=0&&a<q.options.length?a:null;
@@ -54,7 +72,7 @@ function answer(q,a){
 }
 function right(q,a,nearest){
  if(a===undefined)return false;
- switch(q.input){case"boolean":case"choice":return a===q.correct;case"rating":case"poll":return false;case"fill":return q.gaps.every((g,i)=>g.some(x=>norm(x)===norm(a[i])));case"match":return same(a,q.correctMatch);case"text":return q.acceptedTexts.some(x=>norm(x)===norm(a));case"number":return Math.abs(a-q.targetNumber)===nearest;case"order":return same(a,q.correctOrder);case"multiple":return same([...a].sort((a,b)=>a-b),[...q.correctChoices].sort((a,b)=>a-b));}
+ switch(q.input){case"boolean":case"choice":return a===q.correct;case"rating":case"poll":return false;case"hotspot":return ((a.x-q.hotspot.x)/q.hotspot.rx)**2+((a.y-q.hotspot.y)/q.hotspot.ry)**2<=1+1e-9;case"fill":return q.gaps.every((g,i)=>g.some(x=>norm(x)===norm(a[i])));case"match":return same(a,q.correctMatch);case"text":return q.acceptedTexts.some(x=>norm(x)===norm(a));case"number":return Math.abs(a-q.targetNumber)===nearest;case"order":return same(a,q.correctOrder);case"multiple":return same([...a].sort((a,b)=>a-b),[...q.correctChoices].sort((a,b)=>a-b));}
 }
 function reorderOptions(q){
  // Only single choice randomized. "Кадр 1" etc keep natural order, and all answer indices remain valid.
@@ -104,7 +122,7 @@ export class Game{
  view(token){
   const role=this.role(token);if(!role)throw Error("Подключитесь повторно");
   const q=this.current(),reveal=this.phase==="reveal";
-  const question=q&&["question","reveal"].includes(this.phase)?{id:q.id,mode:q.mode,input:q.input,prompt:q.prompt,rows:q.rows,options:q.options,matchOptions:q.matchOptions,segments:q.segments,seconds:q.seconds,points:q.points,...(reveal?{correct:["poll","rating","fill"].includes(q.input)?undefined:q.correct,gaps:q.gaps,ratingCounts:q.input==="rating"?Array.from({length:5},(_,i)=>Object.values(this.answers).filter(a=>a===i+1).length):undefined,correctMatch:q.correctMatch,pollCounts:q.input==="poll"?q.options.map((_,i)=>Object.values(this.answers).filter(a=>a===i).length):undefined,acceptedTexts:q.acceptedTexts,targetNumber:q.targetNumber,correctOrder:q.correctOrder,correctChoices:q.correctChoices,explanation:q.explanation}:{})}:null;
+  const question=q&&["question","reveal"].includes(this.phase)?{id:q.id,mode:q.mode,input:q.input,prompt:q.prompt,rows:q.rows,options:q.options,matchOptions:q.matchOptions,segments:q.segments,seconds:q.seconds,points:q.points,...(reveal?{correct:["poll","rating","fill","hotspot"].includes(q.input)?undefined:q.correct,hotspot:q.hotspot,gaps:q.gaps,ratingCounts:q.input==="rating"?Array.from({length:5},(_,i)=>Object.values(this.answers).filter(a=>a===i+1).length):undefined,correctMatch:q.correctMatch,pollCounts:q.input==="poll"?q.options.map((_,i)=>Object.values(this.answers).filter(a=>a===i).length):undefined,acceptedTexts:q.acceptedTexts,targetNumber:q.targetNumber,correctOrder:q.correctOrder,correctChoices:q.correctChoices,explanation:q.explanation}:{})}:null;
   return {code:this.code,phase:this.phase,revision:this.revision,roundId:this.roundId,serverNow:this.now(),deadline:this.deadline,host:!!role.host,vip:!!role.vip,you:role.player??null,players:this.players.map(({id,name,avatar})=>({id,name,avatar,score:this.scores[id]??0,done:Object.hasOwn(this.answers,id),...(reveal?{result:this.results[id]}:{})})),title:this.pack?.title??"Видеологика",theme:this.pack?.theme??"studio",mode:q?.mode??null,modeTitle:this.pack?.roundTitles?.[q?.mode]??modeTitles[q?.mode]??"",number:Math.min((this.index??0)+1,this.questions?.length??0),total:this.questions?.length??0,question,mine:role.player&&Object.hasOwn(this.answers,role.player)?this.answers[role.player]:null};
  }
 }

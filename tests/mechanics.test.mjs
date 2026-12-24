@@ -52,16 +52,33 @@ test("несколько пропусков и оценка: точная про
  now=11000;g.tick();assert.equal(g.phase,"reveal");assert.deepEqual(g.view(g.host).question.ratingCounts,[0,1,0,0,2]);assert.equal(g.scores[ps[0].id],100);assert.equal(g.results[ps[0].id].correct,null);
 });
 
-test("Универсальный пробный эфир содержит все десять форматов и завершается с пятью игроками",async()=>{
+test("Универсальный пробный эфир содержит все одиннадцать форматов и завершается с пятью игроками",async()=>{
  const {default:demo}=await import("../packs/community/studio-demo.json",{with:{type:"json"}});
- const pack=validatePack(demo);assert.equal(new Set(pack.items.map(x=>x.input)).size,10);
+ const pack=validatePack(demo);assert.equal(new Set(pack.items.map(x=>x.input)).size,11);
  const game=new Game(),players=Array.from({length:5},(_,i)=>game.join("Тест "+i,i));
  game.start(pack,{limit:99});
  for(let steps=0;steps<100&&game.phase!=="final";steps++){
   const q=game.current();
   if(game.phase==="intro"||game.phase==="reveal"){game.action(game.host,{type:"next",phase:game.phase,roundId:game.roundId});continue}
-  const value=q.input==="text"?q.acceptedTexts[0]:q.input==="number"?q.targetNumber:q.input==="order"?q.correctOrder:q.input==="multiple"?q.correctChoices:q.input==="match"?q.correctMatch:q.input==="fill"?q.gaps.map(g=>g[0]):q.input==="rating"?5:q.input==="poll"?0:q.correct;
+  const value=q.input==="text"?q.acceptedTexts[0]:q.input==="number"?q.targetNumber:q.input==="order"?q.correctOrder:q.input==="multiple"?q.correctChoices:q.input==="match"?q.correctMatch:q.input==="fill"?q.gaps.map(g=>g[0]):q.input==="rating"?5:q.input==="poll"?0:q.input==="hotspot"?{x:q.hotspot.x,y:q.hotspot.y}:q.correct;
   for(const p of players)game.action(p.token,{type:"answer",roundId:game.roundId,value});
  }
  assert.equal(game.phase,"final");assert.equal(game.players.length,5);
+});
+
+test("область изображения: точные координаты, допуск по осям, закрытый ответ и таймаут",()=>{
+ const h=make("hotspot",{rows:[["@christmas-tree"]],hotspot:{x:.25,y:.75,rx:.1,ry:.2}});
+ const p=pack(h);assert.deepEqual(p.items[0].options,[]);
+ const fake=Buffer.alloc(24);fake.write("RIFF");fake.writeUInt32LE(16,4);fake.write("WEBP",8);assert.throws(()=>pack({...h,rows:[["data:image/webp;base64,"+fake.toString("base64")]]}));
+ for(const patch of [{rows:[["@tree","@book"]]},{rows:[["текст"]]},{rows:[]},{hotspot:{x:-.1,y:.3,rx:.1,ry:.1}},{hotspot:{x:.5,y:.5,rx:0,ry:.1}},{hotspot:{x:.5,y:.5,rx:.1,ry:.51}},{hotspot:{x:"0.25",y:.5,rx:.1,ry:.1}}])assert.throws(()=>pack({...h,...patch}));
+ let now=0;const g=new Game({now:()=>now});const ps=Array.from({length:8},(_,i)=>g.join("Игрок "+i,i));g.start(p);g.begin();const roundId=g.roundId;
+ const act=(player,value)=>g.action(player.token,{type:"answer",roundId,value},()=>p);
+ assert.equal(g.view(g.host).question.hotspot,undefined);
+ for(const wrong of [null,{x:.1,y:-.01},{x:Infinity,y:.1},[.1,.2],{x:"0.1",y:.2}])assert.throws(()=>act(ps[0],wrong));
+ act(ps[0],{x:.25,y:.75});act(ps[1],{x:.35,y:.75});act(ps[2],{x:.25,y:.95});act(ps[3],{x:.35,y:.95});
+ assert.throws(()=>act(ps[0],{x:.4,y:.4}));assert.deepEqual(g.view(ps[0].token).mine,{x:.25,y:.75});
+ assert.equal(g.view(ps[4].token).mine,null);assert.equal(g.view(g.host).players[0].result,undefined);
+ now=5000;g.tick();assert.equal(g.phase,"reveal");assert.deepEqual(g.view(g.host).question.hotspot,h.hotspot);
+ assert.deepEqual(ps.map(p=>g.scores[p.id]),[100,100,100,0,0,0,0,0]);assert.throws(()=>act(ps[4],{x:.25,y:.75}));
+ g.action(g.host,{type:"next",phase:g.phase,roundId},()=>p);assert.equal(g.phase,"final");
 });

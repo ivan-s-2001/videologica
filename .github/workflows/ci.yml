@@ -1,7 +1,7 @@
 name: Сборка приложения для Windows
 on:
   push:
-    branches: [main]
+    branches: [main, design/television-identity]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -24,7 +24,7 @@ jobs:
       - name: Проверка экранов телевизора, телефонов и редактора
         run: npm run test:visual
       - name: Проверка новых механик, переподключения и редактора
-        run: npm run test:mechanics
+        run: npm run test:mechanics && npm run test:hotspot
       - name: Сохранение скриншотов проверки
         if: always()
         uses: actions/upload-artifact@v4
@@ -33,6 +33,7 @@ jobs:
           path: |
             dist/visual-audit/
             dist/mechanics/
+            dist/hotspot/
           if-no-files-found: warn
   windows:
     name: Сборка и проверка EXE

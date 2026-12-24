@@ -12,7 +12,7 @@ test("real HTTP server: password protection, multiple game packs, QR, 5 player a
   assert.equal((await api("/api/logic-editor"))[0],401);
   const q={id:"test-q",mode:"logic",input:"choice",prompt:"2 + 2?",rows:[["2","+","2"]],options:["3","4","5","6"],correct:1,explanation:"2+2=4",seconds:20,points:100};
   for(let i=1;i<=2;i++){const pack={version:1,id:"test-"+i,title:"Моя игра "+i,description:"",theme:"studio",items:[q]};assert.equal((await api("/api/logic-editor",b.editorToken,pack))[0],200)}
-  const [,list]=await api("/api/logic-editor?list=1",b.editorToken);assert.equal(list.games.length,4);assert(list.games.some(x=>x.id==="videologica-studio-demo"&&x.builtin&&x.count===10));assert.equal(list.games.filter(x=>x.id.startsWith("test-")).length,2);
+  const [,list]=await api("/api/logic-editor?list=1",b.editorToken);assert.equal(list.games.length,4);assert(list.games.some(x=>x.id==="videologica-studio-demo"&&x.builtin&&x.count===11));assert.equal(list.games.filter(x=>x.id.startsWith("test-")).length,2);
   assert.equal((await api("/api/logic-editor?id=test-1",b.editorToken))[1].items[0].correct,1);assert.equal((await api("/api/games"))[1].games[1].items,undefined);
   const [,qr]=await api("/api/qr?token="+b.hostToken+"&ip=127.0.0.1");assert(qr.qr.startsWith("data:image/png;base64,"));
   const players=[];for(let i=0;i<5;i++){const [s,p]=await api("/api/join",null,{code:b.code,name:"Игрок "+i,avatar:i});assert.equal(s,200);players.push(p.token)}
