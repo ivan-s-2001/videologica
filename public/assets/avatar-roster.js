@@ -1,9 +1,68 @@
-// Один универсальный набор героев из лицензированной библиотеки Fluent UI Emoji.
-// Стабильные ID: индекс в списке. Новая художественная серия сохранит эти ID.
+// Стабильные ID персонажей и лицензированные SVG Open Peeps.
 export const AVATARS=Object.freeze([
- {name:"Кот",asset:"cat"},{name:"Пёс",asset:"dog"},{name:"Лиса",asset:"fox"},{name:"Панда",asset:"panda"},
- {name:"Кролик",asset:"rabbit"},{name:"Сова",asset:"owl"},{name:"Ёжик",asset:"hedgehog"},{name:"Коала",asset:"koala"},
- {name:"Слон",asset:"elephant"},{name:"Цыплёнок",asset:"chicken"},{name:"Голубь",asset:"dove"},{name:"Рыбка",asset:"fish"},
- {name:"Муха",asset:"fly"},{name:"Мышь",asset:"mouse"},{name:"Пингвин",asset:"penguin"},{name:"Черепаха",asset:"turtle"}
+  {
+    "name": "Профи",
+    "asset": "0"
+  },
+  {
+    "name": "Мечтатель",
+    "asset": "1"
+  },
+  {
+    "name": "Озорник",
+    "asset": "2"
+  },
+  {
+    "name": "Стиляга",
+    "asset": "3"
+  },
+  {
+    "name": "Умник",
+    "asset": "4"
+  },
+  {
+    "name": "Артист",
+    "asset": "5"
+  },
+  {
+    "name": "Рокер",
+    "asset": "6"
+  },
+  {
+    "name": "Сосед",
+    "asset": "7"
+  },
+  {
+    "name": "Мастер",
+    "asset": "8"
+  },
+  {
+    "name": "Философ",
+    "asset": "9"
+  },
+  {
+    "name": "Звезда",
+    "asset": "10"
+  },
+  {
+    "name": "Спутник",
+    "asset": "11"
+  },
+  {
+    "name": "Дэнди",
+    "asset": "12"
+  },
+  {
+    "name": "Везунчик",
+    "asset": "13"
+  },
+  {
+    "name": "Капитан",
+    "asset": "14"
+  },
+  {
+    "name": "Легенда",
+    "asset": "15"
+  }
 ]);
 export const answerLetter=i=>"АБВГДЕ"[i]??String(i+1);

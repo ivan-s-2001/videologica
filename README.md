@@ -23,12 +23,12 @@
 
 ### Ассеты
 
-- Microsoft [Fluent UI Emoji](https://github.com/microsoft/fluentui-emoji), MIT, ревизия `1ffb34c752ecf5d402f04cfb4b392c77f57c54bc`, исходные имена в `public/assets/logic/catalog.json`; WebP-конверсия.
-- Архивные фетровые персонажи [Ho Ho Huh?](https://github.com/dvanders/ho-ho-huh), MIT, оригинальные авторские спрайты Dan van der Ster.
-- [Phosphor Icons](https://github.com/phosphor-icons/core), набор Regular, MIT.
-- Golos Text, SIL OFL. Все исходные лицензии в `LICENSES/`.
-- Студия создана для Видеологики в Blender, исходный сценографический скрипт `scripts/render-studio.py`.
+- [Open Peeps](https://www.openpeeps.com/), художник Pablo Stanley, CC0 1.0; локально подготовленные SVG-персонажи в пяти состояниях, DiceBear Open Peeps 9.4.3.
+- Векторные подсказки: [IconPark](https://github.com/bytedance/IconPark) Apache-2.0, [Lucide](https://lucide.dev/) ISC, [Tabler Icons](https://tabler.io/icons) MIT, и несколько оригинальных простых SVG для точного отображения предметов и цветов. Сопоставление 105 исходных ID сохранено в каталоге.
+- [Phosphor Icons](https://github.com/phosphor-icons/core), Regular, MIT. Шрифты Onest и Oswald — SIL OFL, русские буквы и локальные файлы. Все лицензии в `LICENSES/`.
+- Старые 3D-эмодзи, новогодние куклы и натюрмортная студия сохранены в истории GitHub, но больше не включаются в актуальный интерфейс.
 - Код игры новый, не форк Party Pack, Jackbox или OpenPartyGames. Музыка не включена.
+- Воссоздание SVG: `npm ci --prefix scripts/art-tools`, затем `node scripts/create-show-art.mjs`.
 
 Дизайн-система: [Редактор и игровая сцена](design-system/MASTER.md).
 

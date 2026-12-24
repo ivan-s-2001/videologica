@@ -1,10 +1,14 @@
-/* One product foundation. The show uses its own dark broadcast surface, the authoring workspace is neutral. */
-@font-face{font-family:Golos;src:url('GolosText.woff2') format('woff2');font-weight:400 900;font-display:swap}
+/* Эфир: единая графическая система. Никаких декоративных градиентов, неона и эмодзи. */
+@font-face{font-family:Onest;src:url('type/onest-cyrillic-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url('type/onest-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Oswald;src:url('type/oswald-cyrillic-wght-normal.woff2') format('woff2');font-weight:200 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Oswald;src:url('type/oswald-latin-wght-normal.woff2') format('woff2');font-weight:200 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
- --vl-font:Golos,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- --vl-ink:#17243a;--vl-muted:#53637a;--vl-canvas:#f2f4f8;--vl-surface:#fff;--vl-line:#e1e6ee;
- --vl-accent:#315bd6;--vl-accent-soft:#eaf0ff;--vl-success:#167b58;--vl-danger:#b63c47;
- --vl-show:#101a30;--vl-show-gold:#ffcd79;--vl-show-cyan:#70dce8;
- --vl-r1:8px;--vl-r2:12px;--vl-r3:18px;--vl-space-1:4px;--vl-space-2:8px;--vl-space-3:12px;--vl-space-4:16px;--vl-space-5:24px;
+ --vl-font:Onest,system-ui,sans-serif;--vl-display:Oswald,Onest,system-ui,sans-serif;
+ --vl-ink:#17252f;--vl-muted:#505d60;--vl-canvas:#e8ede8;--vl-surface:#f9fbf7;--vl-line:#b8c5bb;
+ --vl-accent:#a9362b;--vl-accent-soft:#f7e5df;--vl-success:#176440;--vl-danger:#a9362b;
+ --vl-show:#203c3b;--vl-show-gold:#e9b56b;--vl-show-cyan:#b5c5b5;
+ --vl-paper:#f6f0df;--vl-signal:#f0bb58;--vl-punch:#a9362b;--vl-stage:#203c3b;
+ --vl-r1:4px;--vl-r2:6px;--vl-r3:10px;--vl-space-1:4px;--vl-space-2:8px;--vl-space-3:12px;--vl-space-4:16px;--vl-space-5:24px;
 }
 .vl-icon{width:20px;height:20px;fill:currentColor;flex:none;display:inline-block;vertical-align:middle}

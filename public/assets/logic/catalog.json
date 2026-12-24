@@ -2,526 +2,736 @@
   {
     "slug": "hedgehog",
     "name": "Ёжик",
-    "source": "assets/Hedgehog/3D/hedgehog_3d.png"
+    "source": "custom:hedgehog",
+    "vectorSource": "custom:hedgehog",
+    "legacySource": "assets/Hedgehog/3D/hedgehog_3d.png"
   },
   {
     "slug": "christmas-tree",
     "name": "Ёлка",
-    "source": "assets/Christmas tree/3D/christmas_tree_3d.png"
+    "source": "park:ChristmasTree",
+    "vectorSource": "park:ChristmasTree",
+    "legacySource": "assets/Christmas tree/3D/christmas_tree_3d.png"
   },
   {
     "slug": "tree",
     "name": "Ёлка",
-    "source": "assets/Christmas tree/3D/christmas_tree_3d.png"
+    "source": "park:ChristmasTree",
+    "vectorSource": "park:ChristmasTree",
+    "legacySource": "assets/Christmas tree/3D/christmas_tree_3d.png"
   },
   {
     "slug": "avocado",
     "name": "Авокадо",
-    "source": "assets/Avocado/3D/avocado_3d.png"
+    "source": "park:Avocado",
+    "vectorSource": "park:Avocado",
+    "legacySource": "assets/Avocado/3D/avocado_3d.png"
   },
   {
     "slug": "bus",
     "name": "Автобус",
-    "source": "assets/Bus/3D/bus_3d.png"
+    "source": "park:Bus",
+    "vectorSource": "park:Bus",
+    "legacySource": "assets/Bus/3D/bus_3d.png"
   },
   {
     "slug": "drum",
     "name": "Барабан",
-    "source": "assets/Drum/3D/drum_3d.png"
+    "source": "lucide:drum",
+    "vectorSource": "lucide:drum",
+    "legacySource": "assets/Drum/3D/drum_3d.png"
   },
   {
     "slug": "ticket",
     "name": "Билет",
-    "source": "assets/Ticket/3D/ticket_3d.png"
+    "source": "park:Ticket",
+    "vectorSource": "park:Ticket",
+    "legacySource": "assets/Ticket/3D/ticket_3d.png"
   },
   {
     "slug": "hiking-boot",
     "name": "Ботинок",
-    "source": "assets/Hiking boot/3D/hiking_boot_3d.png"
+    "source": "park:Boots",
+    "vectorSource": "park:Boots",
+    "legacySource": "assets/Hiking boot/3D/hiking_boot_3d.png"
   },
   {
     "slug": "gem-stone",
     "name": "Бриллиант",
-    "source": "assets/Gem stone/3D/gem_stone_3d.png"
+    "source": "park:Diamond",
+    "vectorSource": "park:Diamond",
+    "legacySource": "assets/Gem stone/3D/gem_stone_3d.png"
   },
   {
     "slug": "alarm-clock",
     "name": "Будильник",
-    "source": "assets/Alarm clock/3D/alarm_clock_3d.png"
+    "source": "park:AlarmClock",
+    "vectorSource": "park:AlarmClock",
+    "legacySource": "assets/Alarm clock/3D/alarm_clock_3d.png"
   },
   {
     "slug": "clock",
     "name": "Будильник",
-    "source": "assets/Alarm clock/3D/alarm_clock_3d.png"
+    "source": "park:AlarmClock",
+    "vectorSource": "park:AlarmClock",
+    "legacySource": "assets/Alarm clock/3D/alarm_clock_3d.png"
   },
   {
     "slug": "fork-and-knife",
     "name": "Вилка и нож",
-    "source": "assets/Fork and knife/3D/fork_and_knife_3d.png"
+    "source": "park:KnifeFork",
+    "vectorSource": "park:KnifeFork",
+    "legacySource": "assets/Fork and knife/3D/fork_and_knife_3d.png"
   },
   {
     "slug": "water-wave",
     "name": "Волна",
-    "source": "assets/Water wave/3D/water_wave_3d.png"
+    "source": "lucide:waves",
+    "vectorSource": "lucide:waves",
+    "legacySource": "assets/Water wave/3D/water_wave_3d.png"
   },
   {
     "slug": "sunrise",
     "name": "Восход",
-    "source": "assets/Sunrise/3D/sunrise_3d.png"
+    "source": "park:Sunrise",
+    "vectorSource": "park:Sunrise",
+    "legacySource": "assets/Sunrise/3D/sunrise_3d.png"
   },
   {
     "slug": "guitar",
     "name": "Гитара",
-    "source": "assets/Guitar/3D/guitar_3d.png"
+    "source": "lucide:guitar",
+    "vectorSource": "lucide:guitar",
+    "legacySource": "assets/Guitar/3D/guitar_3d.png"
   },
   {
     "slug": "dove",
     "name": "Голубь",
-    "source": "assets/Dove/3D/dove_3d.png"
+    "source": "park:Pigeon",
+    "vectorSource": "park:Pigeon",
+    "legacySource": "assets/Dove/3D/dove_3d.png"
   },
   {
     "slug": "pear",
     "name": "Груша",
-    "source": "assets/Pear/3D/pear_3d.png"
+    "source": "park:Pear",
+    "vectorSource": "park:Pear",
+    "legacySource": "assets/Pear/3D/pear_3d.png"
   },
   {
     "slug": "door",
     "name": "Дверь",
-    "source": "assets/Door/3D/door_3d.png"
+    "source": "park:OpenDoor",
+    "vectorSource": "park:OpenDoor",
+    "legacySource": "assets/Door/3D/door_3d.png"
   },
   {
     "slug": "deciduous-tree",
     "name": "Дерево",
-    "source": "assets/Deciduous tree/3D/deciduous_tree_3d.png"
+    "source": "lucide:tree-deciduous",
+    "vectorSource": "lucide:tree-deciduous",
+    "legacySource": "assets/Deciduous tree/3D/deciduous_tree_3d.png"
   },
   {
     "slug": "house",
     "name": "Дом",
-    "source": "assets/House/3D/house_3d.png"
+    "source": "park:Home",
+    "vectorSource": "park:Home",
+    "legacySource": "assets/House/3D/house_3d.png"
   },
   {
     "slug": "castle",
     "name": "Замок",
-    "source": "assets/Castle/3D/castle_3d.png"
+    "source": "park:Castle",
+    "vectorSource": "park:Castle",
+    "legacySource": "assets/Castle/3D/castle_3d.png"
   },
   {
     "slug": "tooth",
     "name": "Зуб",
-    "source": "assets/Tooth/3D/tooth_3d.png"
+    "source": "tabler:dental",
+    "vectorSource": "tabler:dental",
+    "legacySource": "assets/Tooth/3D/tooth_3d.png"
   },
   {
     "slug": "calendar",
     "name": "Календарь",
-    "source": "assets/Calendar/3D/calendar_3d.png"
+    "source": "park:Calendar",
+    "vectorSource": "park:Calendar",
+    "legacySource": "assets/Calendar/3D/calendar_3d.png"
   },
   {
     "slug": "droplet",
     "name": "Капля",
-    "source": "assets/Droplet/3D/droplet_3d.png"
+    "source": "lucide:droplet",
+    "vectorSource": "lucide:droplet",
+    "legacySource": "assets/Droplet/3D/droplet_3d.png"
   },
   {
     "slug": "film-frames",
     "name": "Кинолента",
-    "source": "assets/Film frames/3D/film_frames_3d.png"
+    "source": "lucide:film",
+    "vectorSource": "lucide:film",
+    "legacySource": "assets/Film frames/3D/film_frames_3d.png"
   },
   {
     "slug": "musical-keyboard",
     "name": "Клавиши",
-    "source": "assets/Musical keyboard/3D/musical_keyboard_3d.png"
+    "source": "park:Piano",
+    "vectorSource": "park:Piano",
+    "legacySource": "assets/Musical keyboard/3D/musical_keyboard_3d.png"
   },
   {
     "slug": "key",
     "name": "Ключ",
-    "source": "assets/Key/3D/key_3d.png"
+    "source": "park:Key",
+    "vectorSource": "park:Key",
+    "legacySource": "assets/Key/3D/key_3d.png"
   },
   {
     "slug": "open-book",
     "name": "Книга",
-    "source": "assets/Open book/3D/open_book_3d.png"
+    "source": "lucide:book-open",
+    "vectorSource": "lucide:book-open",
+    "legacySource": "assets/Open book/3D/open_book_3d.png"
   },
   {
     "slug": "book",
     "name": "Книга",
-    "source": "assets/Open book/3D/open_book_3d.png"
+    "source": "lucide:book-open",
+    "vectorSource": "lucide:book-open",
+    "legacySource": "assets/Open book/3D/open_book_3d.png"
   },
   {
     "slug": "koala",
     "name": "Коала",
-    "source": "assets/Koala/3D/koala_3d.png"
+    "source": "park:KoalaBear",
+    "vectorSource": "park:KoalaBear",
+    "legacySource": "assets/Koala/3D/koala_3d.png"
   },
   {
     "slug": "bell",
     "name": "Колокольчик",
-    "source": "assets/Bell/3D/bell_3d.png"
+    "source": "lucide:bell-ring",
+    "vectorSource": "lucide:bell-ring",
+    "legacySource": "assets/Bell/3D/bell_3d.png"
   },
   {
     "slug": "compass",
     "name": "Компас",
-    "source": "assets/Compass/3D/compass_3d.png"
+    "source": "park:Compass",
+    "vectorSource": "park:Compass",
+    "legacySource": "assets/Compass/3D/compass_3d.png"
   },
   {
     "slug": "computer-mouse",
     "name": "Компьютерная мышь",
-    "source": "assets/Computer mouse/3D/computer_mouse_3d.png"
+    "source": "lucide:mouse",
+    "vectorSource": "lucide:mouse",
+    "legacySource": "assets/Computer mouse/3D/computer_mouse_3d.png"
   },
   {
     "slug": "candy",
     "name": "Конфета",
-    "source": "assets/Candy/3D/candy_3d.png"
+    "source": "park:Candy",
+    "vectorSource": "park:Candy",
+    "legacySource": "assets/Candy/3D/candy_3d.png"
   },
   {
     "slug": "candycane",
     "name": "Конфета",
-    "source": "assets/Candy/3D/candy_3d.png"
+    "source": "lucide:candy-cane",
+    "vectorSource": "lucide:candy-cane",
+    "legacySource": "assets/Candy/3D/candy_3d.png"
   },
   {
     "slug": "chest",
     "name": "Коробка",
-    "source": "assets/Package/3D/package_3d.png"
+    "source": "park:TreasureChest",
+    "vectorSource": "park:TreasureChest",
+    "legacySource": "assets/Package/3D/package_3d.png"
   },
   {
     "slug": "crown",
     "name": "Корона",
-    "source": "assets/Crown/3D/crown_3d.png"
+    "source": "park:Crown",
+    "vectorSource": "park:Crown",
+    "legacySource": "assets/Crown/3D/crown_3d.png"
   },
   {
     "slug": "cat",
     "name": "Кот",
-    "source": "assets/Cat/3D/cat_3d.png"
+    "source": "park:Cat",
+    "vectorSource": "park:Cat",
+    "legacySource": "assets/Cat/3D/cat_3d.png"
   },
   {
     "slug": "red-square",
     "name": "Красный квадрат",
-    "source": "assets/Red square/3D/red_square_3d.png"
+    "source": "custom:red-square",
+    "vectorSource": "custom:red-square",
+    "legacySource": "assets/Red square/3D/red_square_3d.png"
   },
   {
     "slug": "red-circle",
     "name": "Красный круг",
-    "source": "assets/Red circle/3D/red_circle_3d.png"
+    "source": "custom:red-circle",
+    "vectorSource": "custom:red-circle",
+    "legacySource": "assets/Red circle/3D/red_circle_3d.png"
   },
   {
     "slug": "ornament",
     "name": "Красный шар",
-    "source": "assets/Red circle/3D/red_circle_3d.png"
+    "source": "tabler:christmas-ball",
+    "vectorSource": "tabler:christmas-ball",
+    "legacySource": "assets/Red circle/3D/red_circle_3d.png"
   },
   {
     "slug": "rabbit",
     "name": "Кролик",
-    "source": "assets/Rabbit/3D/rabbit_3d.png"
+    "source": "park:Rabbit",
+    "vectorSource": "park:Rabbit",
+    "legacySource": "assets/Rabbit/3D/rabbit_3d.png"
   },
   {
     "slug": "hot-beverage",
     "name": "Кружка",
-    "source": "assets/Hot beverage/3D/hot_beverage_3d.png"
+    "source": "lucide:coffee",
+    "vectorSource": "lucide:coffee",
+    "legacySource": "assets/Hot beverage/3D/hot_beverage_3d.png"
   },
   {
     "slug": "mug",
     "name": "Кружка",
-    "source": "assets/Hot beverage/3D/hot_beverage_3d.png"
+    "source": "lucide:coffee",
+    "vectorSource": "lucide:coffee",
+    "legacySource": "assets/Hot beverage/3D/hot_beverage_3d.png"
   },
   {
     "slug": "chicken",
     "name": "Курица",
-    "source": "assets/Chicken/3D/chicken_3d.png"
+    "source": "park:Chicken",
+    "vectorSource": "park:Chicken",
+    "legacySource": "assets/Chicken/3D/chicken_3d.png"
   },
   {
     "slug": "ribbon",
     "name": "Лента",
-    "source": "assets/Ribbon/3D/ribbon_3d.png"
+    "source": "custom:ribbon",
+    "vectorSource": "custom:ribbon",
+    "legacySource": "assets/Ribbon/3D/ribbon_3d.png"
   },
   {
     "slug": "lemon",
     "name": "Лимон",
-    "source": "assets/Lemon/3D/lemon_3d.png"
+    "source": "park:Lemon",
+    "vectorSource": "park:Lemon",
+    "legacySource": "assets/Lemon/3D/lemon_3d.png"
   },
   {
     "slug": "fox",
     "name": "Лиса",
-    "source": "assets/Fox/3D/fox_3d.png"
+    "source": "custom:fox",
+    "vectorSource": "custom:fox",
+    "legacySource": "assets/Fox/3D/fox_3d.png"
   },
   {
     "slug": "spoon",
     "name": "Ложка",
-    "source": "assets/Spoon/3D/spoon_3d.png"
+    "source": "park:Spoon",
+    "vectorSource": "park:Spoon",
+    "legacySource": "assets/Spoon/3D/spoon_3d.png"
   },
   {
     "slug": "bow-and-arrow",
     "name": "Лук со стрелой",
-    "source": "assets/Bow and arrow/3D/bow_and_arrow_3d.png"
+    "source": "lucide:bow-arrow",
+    "vectorSource": "lucide:bow-arrow",
+    "legacySource": "assets/Bow and arrow/3D/bow_and_arrow_3d.png"
   },
   {
     "slug": "tangerine",
     "name": "Мандарин",
-    "source": "assets/Tangerine/3D/tangerine_3d.png"
+    "source": "park:Orange",
+    "vectorSource": "park:Orange",
+    "legacySource": "assets/Tangerine/3D/tangerine_3d.png"
   },
   {
     "slug": "performing-arts",
     "name": "Маски",
-    "source": "assets/Performing arts/3D/performing_arts_3d.png"
+    "source": "lucide:drama",
+    "vectorSource": "lucide:drama",
+    "legacySource": "assets/Performing arts/3D/performing_arts_3d.png"
   },
   {
     "slug": "money-bag",
     "name": "Мешок денег",
-    "source": "assets/Money bag/3D/money_bag_3d.png"
+    "source": "tabler:moneybag",
+    "vectorSource": "tabler:moneybag",
+    "legacySource": "assets/Money bag/3D/money_bag_3d.png"
   },
   {
     "slug": "coin",
     "name": "Монета",
-    "source": "assets/Coin/3D/coin_3d.png"
+    "source": "tabler:coin",
+    "vectorSource": "tabler:coin",
+    "legacySource": "assets/Coin/3D/coin_3d.png"
   },
   {
     "slug": "carrot",
     "name": "Морковь",
-    "source": "assets/Carrot/3D/carrot_3d.png"
+    "source": "park:Carrot",
+    "vectorSource": "park:Carrot",
+    "legacySource": "assets/Carrot/3D/carrot_3d.png"
   },
   {
     "slug": "fly",
     "name": "Муха",
-    "source": "assets/Fly/3D/fly_3d.png"
+    "source": "custom:fly",
+    "vectorSource": "custom:fly",
+    "legacySource": "assets/Fly/3D/fly_3d.png"
   },
   {
     "slug": "mouse",
     "name": "Мышь",
-    "source": "assets/Mouse/3D/mouse_3d.png"
+    "source": "park:MouseZodiac",
+    "vectorSource": "park:MouseZodiac",
+    "legacySource": "assets/Mouse/3D/mouse_3d.png"
   },
   {
     "slug": "headphone",
     "name": "Наушники",
-    "source": "assets/Headphone/3D/headphone_3d.png"
+    "source": "lucide:headphones",
+    "vectorSource": "lucide:headphones",
+    "legacySource": "assets/Headphone/3D/headphone_3d.png"
   },
   {
     "slug": "night-with-stars",
     "name": "Ночь",
-    "source": "assets/Night with stars/3D/night_with_stars_3d.png"
+    "source": "lucide:moon-star",
+    "vectorSource": "lucide:moon-star",
+    "legacySource": "assets/Night with stars/3D/night_with_stars_3d.png"
   },
   {
     "slug": "fire",
     "name": "Огонь",
-    "source": "assets/Fire/3D/fire_3d.png"
+    "source": "lucide:flame",
+    "vectorSource": "lucide:flame",
+    "legacySource": "assets/Fire/3D/fire_3d.png"
   },
   {
     "slug": "orange-circle",
     "name": "Оранжевый круг",
-    "source": "assets/Orange circle/3D/orange_circle_3d.png"
+    "source": "custom:orange-circle",
+    "vectorSource": "custom:orange-circle",
+    "legacySource": "assets/Orange circle/3D/orange_circle_3d.png"
   },
   {
     "slug": "chestnut",
     "name": "Орех",
-    "source": "assets/Chestnut/3D/chestnut_3d.png"
+    "source": "custom:chestnut",
+    "vectorSource": "custom:chestnut",
+    "legacySource": "assets/Chestnut/3D/chestnut_3d.png"
   },
   {
     "slug": "tear-off-calendar",
     "name": "Отрывной календарь",
-    "source": "assets/Tear-off calendar/3D/tear-off_calendar_3d.png"
+    "source": "custom:tear-off-calendar",
+    "vectorSource": "custom:tear-off-calendar",
+    "legacySource": "assets/Tear-off calendar/3D/tear-off_calendar_3d.png"
   },
   {
     "slug": "office-building",
     "name": "Офис",
-    "source": "assets/Office building/3D/office_building_3d.png"
+    "source": "park:BuildingOne",
+    "vectorSource": "park:BuildingOne",
+    "legacySource": "assets/Office building/3D/office_building_3d.png"
   },
   {
     "slug": "coat",
     "name": "Пальто",
-    "source": "assets/Coat/3D/coat_3d.png"
+    "source": "park:ClothesWindbreaker",
+    "vectorSource": "park:ClothesWindbreaker",
+    "legacySource": "assets/Coat/3D/coat_3d.png"
   },
   {
     "slug": "panda",
     "name": "Панда",
-    "source": "assets/Panda/3D/panda_3d.png"
+    "source": "park:Panda",
+    "vectorSource": "park:Panda",
+    "legacySource": "assets/Panda/3D/panda_3d.png"
   },
   {
     "slug": "hot-springs",
     "name": "Пар",
-    "source": "assets/Hot springs/3D/hot_springs_3d.png"
+    "source": "custom:hot-springs",
+    "vectorSource": "custom:hot-springs",
+    "legacySource": "assets/Hot springs/3D/hot_springs_3d.png"
   },
   {
     "slug": "feather",
     "name": "Перо",
-    "source": "assets/Feather/3D/feather_3d.png"
+    "source": "lucide:feather",
+    "vectorSource": "lucide:feather",
+    "legacySource": "assets/Feather/3D/feather_3d.png"
   },
   {
     "slug": "gloves",
     "name": "Перчатки",
-    "source": "assets/Gloves/3D/gloves_3d.png"
+    "source": "park:ClothesGloves",
+    "vectorSource": "park:ClothesGloves",
+    "legacySource": "assets/Gloves/3D/gloves_3d.png"
   },
   {
     "slug": "hourglass-done",
     "name": "Песочные часы",
-    "source": "assets/Hourglass done/3D/hourglass_done_3d.png"
+    "source": "park:Hourglass",
+    "vectorSource": "park:Hourglass",
+    "legacySource": "assets/Hourglass done/3D/hourglass_done_3d.png"
   },
   {
     "slug": "cookie",
     "name": "Печенье",
-    "source": "assets/Cookie/3D/cookie_3d.png"
+    "source": "lucide:cookie",
+    "vectorSource": "lucide:cookie",
+    "legacySource": "assets/Cookie/3D/cookie_3d.png"
   },
   {
     "slug": "carpentry-saw",
     "name": "Пила",
-    "source": "assets/Carpentry saw/3D/carpentry_saw_3d.png"
+    "source": "custom:carpentry-saw",
+    "vectorSource": "custom:carpentry-saw",
+    "legacySource": "assets/Carpentry saw/3D/carpentry_saw_3d.png"
   },
   {
     "slug": "penguin",
     "name": "Пингвин",
-    "source": "assets/Penguin/3D/penguin_3d.png"
+    "source": "custom:penguin",
+    "vectorSource": "custom:penguin",
+    "legacySource": "assets/Penguin/3D/penguin_3d.png"
   },
   {
     "slug": "wrapped-gift",
     "name": "Подарок",
-    "source": "assets/Wrapped gift/3D/wrapped_gift_3d.png"
+    "source": "park:GiftBox",
+    "vectorSource": "park:GiftBox",
+    "legacySource": "assets/Wrapped gift/3D/wrapped_gift_3d.png"
   },
   {
     "slug": "gift",
     "name": "Подарок",
-    "source": "assets/Wrapped gift/3D/wrapped_gift_3d.png"
+    "source": "park:GiftBox",
+    "vectorSource": "park:GiftBox",
+    "legacySource": "assets/Wrapped gift/3D/wrapped_gift_3d.png"
   },
   {
     "slug": "train",
     "name": "Поезд",
-    "source": "assets/Train/3D/train_3d.png"
+    "source": "park:Train",
+    "vectorSource": "park:Train",
+    "legacySource": "assets/Train/3D/train_3d.png"
   },
   {
     "slug": "package",
     "name": "Посылка",
-    "source": "assets/Package/3D/package_3d.png"
+    "source": "park:MailPackage",
+    "vectorSource": "park:MailPackage",
+    "legacySource": "assets/Package/3D/package_3d.png"
   },
   {
     "slug": "film-projector",
     "name": "Проектор",
-    "source": "assets/Film projector/3D/film_projector_3d.png"
+    "source": "park:ProjectorOne",
+    "vectorSource": "park:ProjectorOne",
+    "legacySource": "assets/Film projector/3D/film_projector_3d.png"
   },
   {
     "slug": "rocket",
     "name": "Ракета",
-    "source": "assets/Rocket/3D/rocket_3d.png"
+    "source": "park:Rocket",
+    "vectorSource": "park:Rocket",
+    "legacySource": "assets/Rocket/3D/rocket_3d.png"
   },
   {
     "slug": "hand",
     "name": "Рука",
-    "source": "assets/Waving hand/Default/3D/waving_hand_3d_default.png"
+    "source": "lucide:hand",
+    "vectorSource": "lucide:hand",
+    "legacySource": "assets/Waving hand/Default/3D/waving_hand_3d_default.png"
   },
   {
     "slug": "fish",
     "name": "Рыба",
-    "source": "assets/Fish/3D/fish_3d.png"
+    "source": "park:Fish",
+    "vectorSource": "park:Fish",
+    "legacySource": "assets/Fish/3D/fish_3d.png"
   },
   {
     "slug": "airplane",
     "name": "Самолёт",
-    "source": "assets/Airplane/3D/airplane_3d.png"
+    "source": "park:Airplane",
+    "vectorSource": "park:Airplane",
+    "legacySource": "assets/Airplane/3D/airplane_3d.png"
   },
   {
     "slug": "sled",
     "name": "Санки",
-    "source": "assets/Sled/3D/sled_3d.png"
+    "source": "custom:sled",
+    "vectorSource": "custom:sled",
+    "legacySource": "assets/Sled/3D/sled_3d.png"
   },
   {
     "slug": "candle",
     "name": "Свеча",
-    "source": "assets/Candle/3D/candle_3d.png"
+    "source": "park:SpaCandle",
+    "vectorSource": "park:SpaCandle",
+    "legacySource": "assets/Candle/3D/candle_3d.png"
   },
   {
     "slug": "stopwatch",
     "name": "Секундомер",
-    "source": "assets/Stopwatch/3D/stopwatch_3d.png"
+    "source": "park:Stopwatch",
+    "vectorSource": "park:Stopwatch",
+    "legacySource": "assets/Stopwatch/3D/stopwatch_3d.png"
   },
   {
     "slug": "red-heart",
     "name": "Сердце",
-    "source": "assets/Red heart/3D/red_heart_3d.png"
+    "source": "custom:red-heart",
+    "vectorSource": "custom:red-heart",
+    "legacySource": "assets/Red heart/3D/red_heart_3d.png"
   },
   {
     "slug": "blue-circle",
     "name": "Синий круг",
-    "source": "assets/Blue circle/3D/blue_circle_3d.png"
+    "source": "custom:blue-circle",
+    "vectorSource": "custom:blue-circle",
+    "legacySource": "assets/Blue circle/3D/blue_circle_3d.png"
   },
   {
     "slug": "cooking",
     "name": "Сковорода",
-    "source": "assets/Cooking/3D/cooking_3d.png"
+    "source": "custom:cooking",
+    "vectorSource": "custom:cooking",
+    "legacySource": "assets/Cooking/3D/cooking_3d.png"
   },
   {
     "slug": "stove",
     "name": "Сковорода",
-    "source": "assets/Cooking/3D/cooking_3d.png"
+    "source": "custom:cooking",
+    "vectorSource": "custom:cooking",
+    "legacySource": "assets/Cooking/3D/cooking_3d.png"
   },
   {
     "slug": "elephant",
     "name": "Слон",
-    "source": "assets/Elephant/3D/elephant_3d.png"
+    "source": "park:Elephant",
+    "vectorSource": "park:Elephant",
+    "legacySource": "assets/Elephant/3D/elephant_3d.png"
   },
   {
     "slug": "snowman",
     "name": "Снеговик",
-    "source": "assets/Snowman/3D/snowman_3d.png"
+    "source": "park:Snowman",
+    "vectorSource": "park:Snowman",
+    "legacySource": "assets/Snowman/3D/snowman_3d.png"
   },
   {
     "slug": "snowflake",
     "name": "Снежинка",
-    "source": "assets/Snowflake/3D/snowflake_3d.png"
+    "source": "park:Snowflake",
+    "vectorSource": "park:Snowflake",
+    "legacySource": "assets/Snowflake/3D/snowflake_3d.png"
   },
   {
     "slug": "dog",
     "name": "Собака",
-    "source": "assets/Dog/3D/dog_3d.png"
+    "source": "park:Dog",
+    "vectorSource": "park:Dog",
+    "legacySource": "assets/Dog/3D/dog_3d.png"
   },
   {
     "slug": "owl",
     "name": "Сова",
-    "source": "assets/Owl/3D/owl_3d.png"
+    "source": "park:Owl",
+    "vectorSource": "park:Owl",
+    "legacySource": "assets/Owl/3D/owl_3d.png"
   },
   {
     "slug": "fork-and-knife-with-plate",
     "name": "Тарелка",
-    "source": "assets/Fork and knife with plate/3D/fork_and_knife_with_plate_3d.png"
+    "source": "custom:plate",
+    "vectorSource": "custom:plate",
+    "legacySource": "assets/Fork and knife with plate/3D/fork_and_knife_with_plate_3d.png"
   },
   {
     "slug": "mobile-phone",
     "name": "Телефон",
-    "source": "assets/Mobile phone/3D/mobile_phone_3d.png"
+    "source": "park:Iphone",
+    "vectorSource": "park:Iphone",
+    "legacySource": "assets/Mobile phone/3D/mobile_phone_3d.png"
   },
   {
     "slug": "telephone",
     "name": "Телефон",
-    "source": "assets/Telephone/3D/telephone_3d.png"
+    "source": "park:PhoneTelephone",
+    "vectorSource": "park:PhoneTelephone",
+    "legacySource": "assets/Telephone/3D/telephone_3d.png"
   },
   {
     "slug": "phone",
     "name": "Телефон",
-    "source": "assets/Mobile phone/3D/mobile_phone_3d.png"
+    "source": "park:PhoneTelephone",
+    "vectorSource": "park:PhoneTelephone",
+    "legacySource": "assets/Mobile phone/3D/mobile_phone_3d.png"
   },
   {
     "slug": "high-heeled-shoe",
     "name": "Туфелька",
-    "source": "assets/High-heeled shoe/3D/high-heeled_shoe_3d.png"
+    "source": "park:HighHeeledShoes",
+    "vectorSource": "park:HighHeeledShoes",
+    "legacySource": "assets/High-heeled shoe/3D/high-heeled_shoe_3d.png"
   },
   {
     "slug": "fireworks",
     "name": "Фейерверк",
-    "source": "assets/Fireworks/3D/fireworks_3d.png"
+    "source": "park:Fireworks",
+    "vectorSource": "park:Fireworks",
+    "legacySource": "assets/Fireworks/3D/fireworks_3d.png"
   },
   {
     "slug": "skull",
     "name": "Череп",
-    "source": "assets/Skull/3D/skull_3d.png"
+    "source": "park:Skull",
+    "vectorSource": "park:Skull",
+    "legacySource": "assets/Skull/3D/skull_3d.png"
   },
   {
     "slug": "turtle",
     "name": "Черепаха",
-    "source": "assets/Turtle/3D/turtle_3d.png"
+    "source": "lucide:turtle",
+    "vectorSource": "lucide:turtle",
+    "legacySource": "assets/Turtle/3D/turtle_3d.png"
   },
   {
     "slug": "scarf",
     "name": "Шарф",
-    "source": "assets/Scarf/3D/scarf_3d.png"
+    "source": "custom:scarf",
+    "vectorSource": "custom:scarf",
+    "legacySource": "assets/Scarf/3D/scarf_3d.png"
   },
   {
     "slug": "chess-pawn",
     "name": "Шахматная пешка",
-    "source": "assets/Chess pawn/3D/chess_pawn_3d.png"
+    "source": "lucide:chess-pawn",
+    "vectorSource": "lucide:chess-pawn",
+    "legacySource": "assets/Chess pawn/3D/chess_pawn_3d.png"
   },
   {
     "slug": "thong-sandal",
     "name": "Шлёпок",
-    "source": "assets/Thong sandal/3D/thong_sandal_3d.png"
+    "source": "park:Sandals",
+    "vectorSource": "park:Sandals",
+    "legacySource": "assets/Thong sandal/3D/thong_sandal_3d.png"
   }
 ]
