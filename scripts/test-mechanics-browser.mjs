@@ -1,0 +1,41 @@
+import {chromium} from 'playwright';
+import {spawn} from 'node:child_process';
+import assert from 'node:assert/strict';
+import {mkdtemp,mkdir,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+const data=await mkdtemp(path.join(tmpdir(),'vl-mechanics-'));let browser;
+const server=spawn(process.execPath,['src/server.mjs','--port=0','--no-open'],{env:{...process.env,VIDEOLOGICA_DATA:data},stdio:['ignore','pipe','pipe']});
+try {
+ const base=await new Promise((resolve,reject)=>{let buf='';server.stdout.on('data',v=>{buf+=v;const m=buf.match(/ТВ: (http:\/\/127\.0\.0\.1:\d+)/);if(m)resolve(m[1])});server.once('exit',reject);setTimeout(()=>reject(Error("Нет сервера")),10000).unref()});
+ const api=async(url,body,token)=>{const r=await fetch(base+url,{method:body===undefined?'GET':'POST',headers:{...(body===undefined?{}:{'Content-Type':'application/json'}),...(token?{Authorization:'Bearer '+token}:{})},body:body===undefined?undefined:JSON.stringify(body)});assert(r.ok,`${url}: ${r.status} ${!r.ok?await r.text():''}`);return r.json()};
+ const b=await api('/api/bootstrap'),host=b.hostToken;
+ const state=async()=>{const r=await fetch(base+'/api/events?token='+host),reader=r.body.getReader(),dec=new TextDecoder();let text='';try{while(!text.includes('\n\n')){const {value}=await reader.read();text+=dec.decode(value,{stream:true})}return JSON.parse(text.split('\n')[0].slice(6))}finally{await reader.cancel()}};
+ const q=(input,over={})=>({id:'test-'+input,mode:'logic',input,prompt:'Новогодняя проверка',rows:[],options:['Первый вариант','Второй вариант','Третий вариант'],correct:1,explanation:'Обсудим после раскрытия.',seconds:180,points:100,...over});
+ const pack={version:1,id:'mechanics',title:'Новые механики',theme:'studio',items:[q('boolean',{prompt:'Мандарины растут на деревьях?',correct:0}),q('match',{prompt:'Соедини праздничные традиции',options:['Россия','Япония','Испания','Дания','Италия','Греция'],matchOptions:['Ёлка','Колокольный звон','Виноград','Разбитая посуда','Чечевица','Гранат'],correctMatch:[0,1,2,3,4,5]}),q('poll',{prompt:'Что важнее всего в новогодней ночи?',options:['Хорошая компания','Вкусный стол','Подарки','Танцы','Кино','Поспать'],points:0})]};
+ await api('/api/logic-editor',pack,b.editorToken);
+ browser=await chromium.launch({...(process.env.VIDEOLOGICA_CHROMIUM?{executablePath:process.env.VIDEOLOGICA_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-gpu']}:{headless:true})});
+ await mkdir('dist/mechanics',{recursive:true});
+ const errors=[];
+ const page=async(w,h)=>{const p=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));return p};
+ const tv=await page(1920,1080),phone=await page(360,800),editor=await page(1366,900);
+ await tv.goto(base);await tv.locator('.lobby').waitFor();
+ const players=[];for(let i=0;i<5;i++)players.push(await api('/api/join',{code:b.code,name:['Ваня','Наташа','Саша','Полина','Серёжа'][i],avatar:i}));
+ await phone.goto(base+'/join');await phone.evaluate(token=>sessionStorage.setItem('video-player',token),players[0].token);await phone.reload();await phone.locator('.wait').waitFor();
+ const shot=async(p,name)=>{await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(380);await p.screenshot({path:'dist/mechanics/'+name+'.png'});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' ширина')};
+ await api('/api/action',{type:'start',packId:pack.id},host);
+ for(const original of pack.items){let s=await state();if(s.phase==='intro'){await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);s=await state()}const q=s.question;
+ await tv.locator('.question:not(.reveal)[data-input="'+q.input+'"]').waitFor();await phone.locator('.phone-question[data-input="'+q.input+'"]').waitFor();
+ await shot(tv,q.input+'-tv');await shot(phone,q.input+'-phone');
+ assert.deepEqual(await tv.evaluate(()=>{const panel=document.querySelector('.led').getBoundingClientRect();return [...document.querySelectorAll('.truth-stage,.match-stage,.poll-stage,.question h1,.question-footer')].filter(e=>{const r=e.getBoundingClientRect();return r.top<panel.top-2||r.bottom>panel.bottom+2||r.left<panel.left-2||r.right>panel.right+2}).map(e=>e.className)}),[]);
+ let answer=q.input==='match'?original.correctMatch.map(i=>q.matchOptions.indexOf(original.matchOptions[i])):0;
+ if(q.input==='match'){for(let i=0;i<answer.length;i++)await phone.locator('[data-match="'+i+'"]').selectOption(String(answer[i]));await phone.locator('#submit').click()}else await phone.locator('[data-opt="0"]').click();
+ await phone.locator('.locked').waitFor();await phone.reload();await phone.locator('.locked').waitFor();
+ for(const [i,p] of players.slice(1).entries())await api('/api/action',{type:'answer',roundId:s.roundId,value:q.input==='poll'?i%3:answer},p.token);
+ await tv.locator('.question.reveal').waitFor();await shot(tv,q.input+'-reveal');await shot(phone,q.input+'-phone-reveal');
+ s=await state();assert.equal(s.phase,'reveal');await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);
+ }
+ await editor.goto(base+'/editor');await editor.locator('#librarySelect').waitFor();await editor.locator('#fileImport').setInputFiles({name:'mechanics.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(pack))});await editor.locator('#inputType').waitFor();await editor.locator('[data-id="test-match"]').click();await editor.locator('.match-opt').nth(5).waitFor();await shot(editor,'editor-match');await editor.locator('[data-rmopt="5"]').click();assert.equal(await editor.locator('.match-opt').count(),5);await editor.locator('#addOpt').click();await editor.locator('.match-opt').nth(5).fill('Гранат');await editor.locator('.opt').nth(5).fill('Греция');await editor.reload();assert.equal(await editor.locator('.match-opt').count(),6);
+ const dl=editor.waitForEvent('download');await editor.locator('#exportBtn').click();const download=await dl;assert(download.suggestedFilename().endsWith('.json'));
+ assert.deepEqual(errors,[]);console.log('Новые механики: реальные ТВ, телефоны, редактор, импорт, экспорт и повторное подключение проверены.');
+}finally{await browser?.close();server.kill();await rm(data,{recursive:true,force:true})}
