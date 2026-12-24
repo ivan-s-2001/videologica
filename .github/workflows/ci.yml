@@ -24,7 +24,7 @@ jobs:
       - name: Проверка экранов телевизора, телефонов и редактора
         run: npm run test:visual
       - name: Проверка новых механик, переподключения и редактора
-        run: npm run test:mechanics && npm run test:hotspot
+        run: npm run test:mechanics && npm run test:hotspot && npm run test:stress
       - name: Сохранение скриншотов проверки
         if: always()
         uses: actions/upload-artifact@v4
@@ -34,6 +34,7 @@ jobs:
             dist/visual-audit/
             dist/mechanics/
             dist/hotspot/
+            dist/stress/
           if-no-files-found: warn
   windows:
     name: Сборка и проверка EXE

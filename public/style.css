@@ -557,3 +557,25 @@
 .question.reveal[data-input=hotspot] .spot-legend strong{font-size:1.15cqw}
 .question.reveal[data-input=hotspot] .spot-legend b{min-width:1.9cqw;height:1.9cqw;font-size:1.1cqw}
 @media(prefers-reduced-motion:no-preference){.question:not(.reveal)[data-input=hotspot] .spot-stage{animation:prop-arrive .39s .07s cubic-bezier(.2,.8,.2,1) both}}
+
+/* Сложный разбор не пытается втиснуть ответ, объяснение и восемь длинных реплик друг в друга. */
+.reveal.question.reveal-split,.reveal.question.reveal-details{grid-template-rows:auto minmax(0,1fr) auto;gap:.45cqw}
+.reveal-split .reveal-header>div{max-width:76cqw}
+.reveal-split .reveal-header h1{font-size:clamp(16px,1.72cqw,35px);line-height:1.13}
+.reveal-split .challenge-body{align-content:center;min-height:0}
+.reveal-toggle{justify-self:center;align-self:end;color:#245747;background:#e2e8d9;border:0;border-radius:.65cqw;padding:.55cqw 1cqw;font:700 1.15cqw/1.2 var(--vl-font);cursor:pointer;min-height:2.5cqw}
+.reveal-toggle:hover{background:#d6e5d6}
+.reveal-toggle:focus-visible{outline:2px solid #a9362b;outline-offset:3px}
+.reveal-details .detail-body{display:grid;align-content:center;gap:1.05cqw;width:min(88cqw,100%);min-height:0;justify-self:center}
+.reveal-details .detail-body .explanation{font-size:1.34cqw;line-height:1.35;max-width:88cqw;margin:0 auto}
+.reveal-details .reveal-answer-row{width:100%;gap:.65cqw 1.2cqw;grid-template-columns:repeat(4,minmax(0,1fr))}
+.reveal-details .reveal-answer-row>div{padding:.45cqw .65cqw;background:#fffdf6aa;border-radius:.5cqw;font-size:1.04cqw}
+.reveal-details .reveal-answer-row span{font-size:1.02cqw;line-height:1.18}
+.reveal-details .reveal-answer-row .yes{background:#e2ecd9}
+.reveal-details .spot-stage{max-width:100%;margin:auto}
+.reveal-details .spot-stage img{max-height:17cqw}
+.reveal-split[data-input=text] .answer-hero>strong{font-size:clamp(20px,2.4cqw,60px);line-height:1.2;overflow-wrap:anywhere}
+.reveal-split[data-input=fill] .fill-text{line-height:1.35}
+.reveal-split .rating-bar b{line-height:1.1}
+/* Наклонный декоративный знак не должен выступать из строки. */
+.challenge-body .open-answer{padding:.6cqw 0}
