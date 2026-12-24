@@ -10,6 +10,7 @@ import {renderAvatar} from './avatar.mjs';
 import {Game,validatePack} from "./engine.mjs";
 import {starter} from "./packs.mjs";
 import studioDemo from "../packs/community/studio-demo.json" with {type:"json"};
+import friendsNight from "../packs/community/friends-night.json" with {type:"json"};
 const args=process.argv.slice(2);
 const dataDir=path.resolve(process.env.VIDEOLOGICA_DATA??(process.platform==="win32"?path.join(process.env.LOCALAPPDATA??os.homedir(),"Videologica"):path.join(os.homedir(),".local","share","videologica")));
 const publicDir=path.resolve("public");
@@ -23,7 +24,7 @@ const asset=(key)=>{
 const catalog=JSON.parse(asset("assets/logic/catalog.json").toString("utf8"));
 const knownAssets=new Set(catalog.map(x=>x.slug));
 const game=new Game(), builtin=validatePack(starter,{assets:knownAssets}),demo=validatePack(studioDemo,{assets:knownAssets});
-const builtins=[demo,builtin],builtinIds=new Set(builtins.map(p=>p.id));
+const builtins=[demo,validatePack(friendsNight,{assets:knownAssets}),builtin],builtinIds=new Set(builtins.map(p=>p.id));
 fs.mkdirSync(dataDir,{recursive:true});
 const editorTokenFile=path.join(dataDir,"editor-token");
 let editorToken;

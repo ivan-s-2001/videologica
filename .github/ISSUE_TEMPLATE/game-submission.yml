@@ -1,0 +1,39 @@
+name: Предложить игровой набор
+description: Добавить свою игру в открытую библиотеку Видеологики
+title: "Новый набор: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Экспортируйте игру из конструктора в JSON. Проверьте её в приложении и удалите личные данные участников.
+        Не прикладывайте чужие фильмы, музыку и изображения без разрешения.
+        Публикация происходит после проверки, а не автоматически.
+  - type: input
+    id: title
+    attributes:
+      label: Название игры
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание
+      description: Для какой компании и какой формат заданий?
+    validations:
+      required: true
+  - type: textarea
+    id: pack
+    attributes:
+      label: Файл набора
+      description: Прикрепите ZIP с экспортированным JSON или вставьте содержимое JSON в блок кода.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Права и проверка
+      options:
+        - label: Я могу публиковать этот набор и все вложенные материалы; личных данных в нём нет.
+          required: true
+        - label: Я проверил набор в Видеологике.
+          required: true

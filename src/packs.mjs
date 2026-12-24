@@ -1,5 +1,5 @@
 const modes=Object.freeze({rebus:"Кадр за кадром",common:"Что общего?",odd:"Лишний кадр",phrase:"Словесный ребус",logic:"Логический финал"});
-export const modeTitles=modes;
+export const modeTitles=Object.freeze({rebus:"Ребус",common:"Что общего?",odd:"Лишнее",phrase:"Угадай фразу",logic:"Логическая задача"});
 const make=(id,mode,prompt,rows,options,correct,explanation,extra={})=>({id,mode,prompt,rows,options,correct,explanation,seconds:30,points:100,...extra});
 const film=(id,rows,answer,wrong,why)=>make(id,"rebus","Какой фильм или сказка зашифрованы?",[rows],[answer,...wrong],0,why);
 const common=(id,rows,answer,wrong,why)=>make(id,"common","Что объединяет эти картинки?",[rows],[answer,...wrong],0,why,{points:150});
