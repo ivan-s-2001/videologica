@@ -275,3 +275,45 @@
 .reveal .answer-field .tv-option strong{font-size:1.46cqw}.reveal .wide-answers .answer-field.dense .tv-option strong{font-size:1.03cqw}
 .phone .phone-question h1,.phone .wait h1,.phone .join-phone h1{font-family:var(--vl-headline);font-weight:800;letter-spacing:-.015em}
 .phone .phone-question h1{font-size:31px;line-height:1.1}
+
+/* Режиссура среднего плана: вопрос и материал задания образуют одну композицию.
+   Не растягиваем пустой промежуток между заголовком и рисунками. */
+.question:not(.reveal){grid-template-rows:auto minmax(0,1fr) auto;gap:.45cqw}
+.question:not(.reveal)>.challenge-scene{grid-column:1;grid-row:2;display:grid;min-height:0;min-width:0;justify-items:center;align-content:center;gap:1.55cqw}
+.question:not(.reveal)>.question-footer{grid-row:3}
+.challenge-scene>h1{font-family:var(--vl-headline);font-size:3.05cqw;font-weight:800;line-height:1.1;letter-spacing:-.03em;max-width:83cqw;text-wrap:balance;text-align:center}
+.question:not(.reveal).medium-prompt .challenge-scene>h1{font-size:2.55cqw}.question:not(.reveal).long-prompt .challenge-scene>h1{font-size:1.92cqw}
+.challenge-scene .challenge-body{width:100%;grid-row:auto;grid-column:auto;align-content:center}
+.challenge-scene .challenge-body.has-art{gap:.9cqw}
+.question:not(.reveal) .challenge-scene .challenge-body .clue-token img{width:11.2cqw;height:11.2cqw}
+.question:not(.reveal) .challenge-scene .challenge-body .clue-line:has(.clue-token:nth-child(4)) .clue-token img{width:9.6cqw;height:9.6cqw}
+.question:not(.reveal) .challenge-scene .challenge-body .multi-row .clue-token img{width:3.8cqw;height:3.8cqw}
+.question:not(.reveal) .challenge-scene .challenge-body.open-task .multi-row .clue-token img{width:5.1cqw;height:5.1cqw}
+.question:not(.reveal) .challenge-scene .challenge-body.crowded .clue-token img{width:2.6cqw;height:2.6cqw}
+.question:not(.reveal) .challenge-scene .challenge-body.wide-answers .clue-token img{width:2.6cqw;height:2.6cqw}
+.challenge-scene .clue-line{gap:1.35cqw}
+.challenge-scene .answer-field{width:min(73cqw,100%)}
+.challenge-scene .wide-answers .answer-field{width:86cqw}
+.challenge-scene .answer-field .tv-option{min-height:3.7cqw}
+.challenge-scene .answer-field .tv-option strong{font-size:1.9cqw}
+.challenge-scene .answer-field.dense .tv-option strong{font-size:1.4cqw}
+.challenge-scene .wide-answers .answer-field.dense .tv-option strong{font-size:1.2cqw}
+.challenge-scene .answer-field .tv-options{gap:.65cqw 1.25cqw}
+.challenge-scene .picture-art{height:12.3cqw}
+.challenge-scene .picture-options{width:78cqw}
+.question:not(.reveal) .round-caption .eyebrow{font-family:var(--vl-headline);font-weight:750;font-size:1.38cqw}
+.intro h1,.final h1,.lobby h1{font-family:var(--vl-art-display);font-weight:400;letter-spacing:-.035em;font-size:3.9cqw;line-height:1.08}
+.lobby h1{font-size:4.65cqw}.final h1{font-size:3.7cqw}
+.answer-field .tv-option>span.answer-index,.picture-option .answer-index{font-family:var(--vl-headline);font-weight:800}
+/* Многострочные уравнения: число строк важнее числа предметов в отдельном ряду. */
+.question:not(.reveal) .challenge-scene .challenge-body .multi-row .clue-line:has(.clue-token:nth-child(4)) .clue-token img,
+.question:not(.reveal) .challenge-scene .challenge-body .multi-row .clue-token img{width:3.85cqw;height:3.85cqw}
+.question:not(.reveal) .challenge-scene .challenge-body.open-task .multi-row .clue-line:has(.clue-token:nth-child(4)) .clue-token img,
+.question:not(.reveal) .challenge-scene .challenge-body.open-task .multi-row .clue-token img{width:4.65cqw;height:4.65cqw}
+.question:not(.reveal) .challenge-scene .challenge-body.crowded .multi-row .clue-line:has(.clue-token:nth-child(4)) .clue-token img,
+.question:not(.reveal) .challenge-scene .challenge-body.crowded .multi-row .clue-token img{width:2.55cqw;height:2.55cqw}
+.challenge-scene .challenge-body .multi-row .clue-line{gap:.65cqw}.challenge-scene .challenge-body .multi-row .clue-symbol{font-size:2.25cqw}
+.challenge-scene .challenge-body.open-task .multi-row .clue-symbol{font-size:2.6cqw}
+.challenge-scene .challenge-body .clue-token img{filter:drop-shadow(.15cqw .22cqw 0 #fffdf7) drop-shadow(.15cqw .4cqw .3cqw #17252f19)}
+.challenge-scene .challenge-body .clue-token:has(.clue-symbol) {flex:0 0 auto}
+.challenge-scene .challenge-body .clue-symbol{font-family:var(--vl-headline);font-weight:750}

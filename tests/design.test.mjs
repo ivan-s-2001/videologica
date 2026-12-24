@@ -19,3 +19,8 @@ test("Универсальные персонажи имеют устойчив�
 });
 
 test("Каждая загадка имеет локальный векторный рисунок",()=>{const catalog=JSON.parse(fs.readFileSync("public/assets/logic/catalog.json"));for(const e of catalog){assert(e.vectorSource);assert(fs.statSync("public/assets/logic/"+e.slug+".svg").size>0);}});
+test("Новые игровые рисунки имеют локальные источники и не заменяются генератором",()=>{
+ const catalog=JSON.parse(fs.readFileSync("public/assets/logic/catalog.json")),credits=JSON.parse(fs.readFileSync("public/assets/logic/illustrations-sources.json"));
+ assert.equal(credits.length,97);
+ const seen=new Set();for(const a of credits){assert(!seen.has(a.slug));seen.add(a.slug);assert(a.url.startsWith("https://github.com/"));assert(a.artists);assert(["CC BY 3.0","CC BY-SA 4.0"].includes(a.license));assert(catalog.find(e=>e.slug===a.slug)?.source.startsWith(a.source==="Game-icons.net"?"game-icons:":"mulberry:"));}
+});

@@ -1,0 +1,1146 @@
+[
+  {
+    "slug": "airplane",
+    "source": "Game-icons.net",
+    "asset": "commercial-airplane",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/commercial-airplane.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/commercial-airplane.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "alarm-clock",
+    "source": "Game-icons.net",
+    "asset": "alarm-clock",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/alarm-clock.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/alarm-clock.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "avocado",
+    "source": "Game-icons.net",
+    "asset": "avocado",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/avocado.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/avocado.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "bell",
+    "source": "Game-icons.net",
+    "asset": "ringing-bell",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/ringing-bell.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/ringing-bell.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "book",
+    "source": "Game-icons.net",
+    "asset": "open-book",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/open-book.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/open-book.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "bow-and-arrow",
+    "source": "Game-icons.net",
+    "asset": "bow-arrow",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/bow-arrow.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/bow-arrow.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "bus",
+    "source": "Game-icons.net",
+    "asset": "bus",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/bus.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/bus.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "calendar",
+    "source": "Game-icons.net",
+    "asset": "calendar",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/calendar.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/calendar.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "candle",
+    "source": "Game-icons.net",
+    "asset": "candle-holder",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/candle-holder.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/candle-holder.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "candy",
+    "source": "Game-icons.net",
+    "asset": "spiral-lollipop",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/spiral-lollipop.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/spiral-lollipop.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "candycane",
+    "source": "Game-icons.net",
+    "asset": "candy-canes",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/candy-canes.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/candy-canes.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "carpentry-saw",
+    "source": "Game-icons.net",
+    "asset": "hand-saw",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/hand-saw.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/hand-saw.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "carrot",
+    "source": "Game-icons.net",
+    "asset": "carrot",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/carrot.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/carrot.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "castle",
+    "source": "Game-icons.net",
+    "asset": "castle",
+    "artists": "delapouite, lorc",
+    "sourcePaths": [
+      "delapouite/castle.svg",
+      "lorc/castle.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/castle.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "cat",
+    "source": "Game-icons.net",
+    "asset": "cat",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/cat.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/cat.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "chess-pawn",
+    "source": "Game-icons.net",
+    "asset": "chess-pawn",
+    "artists": "skoll",
+    "sourcePaths": [
+      "skoll/chess-pawn.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/skoll/chess-pawn.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "chest",
+    "source": "Game-icons.net",
+    "asset": "chest",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/chest.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/chest.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "chestnut",
+    "source": "Mulberry Symbols",
+    "asset": "chestnuts",
+    "artists": "Steve Lee; original illustrations Garry Paxton",
+    "url": "https://github.com/mulberrysymbols/mulberry-symbols/blob/master/EN/chestnuts.svg",
+    "license": "CC BY-SA 4.0",
+    "changes": "Colour adapted; vector geometry retained."
+  },
+  {
+    "slug": "chicken",
+    "source": "Game-icons.net",
+    "asset": "chicken",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/chicken.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/chicken.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "christmas-tree",
+    "source": "Mulberry Symbols",
+    "asset": "Christmas_tree",
+    "artists": "Steve Lee; original illustrations Garry Paxton",
+    "url": "https://github.com/mulberrysymbols/mulberry-symbols/blob/master/EN/Christmas_tree.svg",
+    "license": "CC BY-SA 4.0",
+    "changes": "Colour adapted; vector geometry retained."
+  },
+  {
+    "slug": "clock",
+    "source": "Game-icons.net",
+    "asset": "alarm-clock",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/alarm-clock.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/alarm-clock.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "coat",
+    "source": "Mulberry Symbols",
+    "asset": "coat",
+    "artists": "Steve Lee; original illustrations Garry Paxton",
+    "url": "https://github.com/mulberrysymbols/mulberry-symbols/blob/master/EN/coat.svg",
+    "license": "CC BY-SA 4.0",
+    "changes": "Colour adapted; vector geometry retained."
+  },
+  {
+    "slug": "coin",
+    "source": "Game-icons.net",
+    "asset": "crown-coin",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/crown-coin.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/crown-coin.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "compass",
+    "source": "Game-icons.net",
+    "asset": "compass",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/compass.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/compass.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "computer-mouse",
+    "source": "Mulberry Symbols",
+    "asset": "computer_mouse_1",
+    "artists": "Steve Lee; original illustrations Garry Paxton",
+    "url": "https://github.com/mulberrysymbols/mulberry-symbols/blob/master/EN/computer_mouse_1.svg",
+    "license": "CC BY-SA 4.0",
+    "changes": "Colour adapted; vector geometry retained."
+  },
+  {
+    "slug": "cookie",
+    "source": "Game-icons.net",
+    "asset": "cookie",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/cookie.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/cookie.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "cooking",
+    "source": "Game-icons.net",
+    "asset": "saucepan",
+    "artists": "caro-asercion",
+    "sourcePaths": [
+      "caro-asercion/saucepan.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/caro-asercion/saucepan.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "crown",
+    "source": "Game-icons.net",
+    "asset": "crown",
+    "artists": "badges, lorc",
+    "sourcePaths": [
+      "badges/crown.svg",
+      "lorc/crown.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/badges/crown.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "deciduous-tree",
+    "source": "Game-icons.net",
+    "asset": "oak",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/oak.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/oak.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "dog",
+    "source": "Game-icons.net",
+    "asset": "sitting-dog",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/sitting-dog.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/sitting-dog.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "door",
+    "source": "Game-icons.net",
+    "asset": "door",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/door.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/door.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "dove",
+    "source": "Game-icons.net",
+    "asset": "dove",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/dove.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/dove.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "droplet",
+    "source": "Game-icons.net",
+    "asset": "water-drop",
+    "artists": "sbed",
+    "sourcePaths": [
+      "sbed/water-drop.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/sbed/water-drop.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "drum",
+    "source": "Game-icons.net",
+    "asset": "drum",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/drum.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/drum.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "elephant",
+    "source": "Game-icons.net",
+    "asset": "elephant",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/elephant.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/elephant.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "feather",
+    "source": "Game-icons.net",
+    "asset": "feather",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/feather.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/feather.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "film-frames",
+    "source": "Game-icons.net",
+    "asset": "film-strip",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/film-strip.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/film-strip.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "film-projector",
+    "source": "Game-icons.net",
+    "asset": "film-projector",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/film-projector.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/film-projector.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "fire",
+    "source": "Game-icons.net",
+    "asset": "flame",
+    "artists": "carl-olsen",
+    "sourcePaths": [
+      "carl-olsen/flame.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/carl-olsen/flame.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "fireworks",
+    "source": "Mulberry Symbols",
+    "asset": "fireworks",
+    "artists": "Steve Lee; original illustrations Garry Paxton",
+    "url": "https://github.com/mulberrysymbols/mulberry-symbols/blob/master/EN/fireworks.svg",
+    "license": "CC BY-SA 4.0",
+    "changes": "Colour adapted; vector geometry retained."
+  },
+  {
+    "slug": "fish",
+    "source": "Game-icons.net",
+    "asset": "tropical-fish",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/tropical-fish.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/tropical-fish.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "fly",
+    "source": "Game-icons.net",
+    "asset": "fly",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/fly.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/fly.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "fork-and-knife",
+    "source": "Game-icons.net",
+    "asset": "knife-fork",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/knife-fork.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/knife-fork.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "fox",
+    "source": "Game-icons.net",
+    "asset": "fox",
+    "artists": "caro-asercion",
+    "sourcePaths": [
+      "caro-asercion/fox.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/caro-asercion/fox.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "gem-stone",
+    "source": "Game-icons.net",
+    "asset": "cut-diamond",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/cut-diamond.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/cut-diamond.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "gift",
+    "source": "Game-icons.net",
+    "asset": "present",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/present.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/present.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "gloves",
+    "source": "Game-icons.net",
+    "asset": "winter-gloves",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/winter-gloves.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/winter-gloves.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "guitar",
+    "source": "Game-icons.net",
+    "asset": "guitar",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/guitar.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/guitar.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "hand",
+    "source": "Game-icons.net",
+    "asset": "hand",
+    "artists": "lorc, sbed",
+    "sourcePaths": [
+      "lorc/hand.svg",
+      "sbed/hand.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/hand.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "headphone",
+    "source": "Game-icons.net",
+    "asset": "headphones",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/headphones.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/headphones.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "hedgehog",
+    "source": "Game-icons.net",
+    "asset": "hedgehog",
+    "artists": "caro-asercion",
+    "sourcePaths": [
+      "caro-asercion/hedgehog.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/caro-asercion/hedgehog.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "high-heeled-shoe",
+    "source": "Game-icons.net",
+    "asset": "high-heel",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/high-heel.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/high-heel.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "hiking-boot",
+    "source": "Game-icons.net",
+    "asset": "leather-boot",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/leather-boot.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/leather-boot.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "hot-beverage",
+    "source": "Game-icons.net",
+    "asset": "coffee-cup",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/coffee-cup.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/coffee-cup.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "hot-springs",
+    "source": "Game-icons.net",
+    "asset": "steam",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/steam.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/steam.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "hourglass-done",
+    "source": "Game-icons.net",
+    "asset": "hourglass",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/hourglass.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/hourglass.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "house",
+    "source": "Game-icons.net",
+    "asset": "house",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/house.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/house.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "key",
+    "source": "Game-icons.net",
+    "asset": "key",
+    "artists": "lorc, sbed",
+    "sourcePaths": [
+      "lorc/key.svg",
+      "sbed/key.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/key.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "koala",
+    "source": "Game-icons.net",
+    "asset": "koala",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/koala.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/koala.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "lemon",
+    "source": "Game-icons.net",
+    "asset": "lemon",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/lemon.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/lemon.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "mobile-phone",
+    "source": "Game-icons.net",
+    "asset": "smartphone",
+    "artists": "delapouite, skoll",
+    "sourcePaths": [
+      "delapouite/smartphone.svg",
+      "skoll/smartphone.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/smartphone.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "mouse",
+    "source": "Game-icons.net",
+    "asset": "seated-mouse",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/seated-mouse.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/seated-mouse.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "mug",
+    "source": "Game-icons.net",
+    "asset": "coffee-mug",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/coffee-mug.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/coffee-mug.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "musical-keyboard",
+    "source": "Game-icons.net",
+    "asset": "piano-keys",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/piano-keys.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/piano-keys.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "night-with-stars",
+    "source": "Game-icons.net",
+    "asset": "night-sky",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/night-sky.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/night-sky.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "office-building",
+    "source": "Game-icons.net",
+    "asset": "modern-city",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/modern-city.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/modern-city.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "open-book",
+    "source": "Game-icons.net",
+    "asset": "open-book",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/open-book.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/open-book.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "owl",
+    "source": "Game-icons.net",
+    "asset": "barn-owl",
+    "artists": "caro-asercion",
+    "sourcePaths": [
+      "caro-asercion/barn-owl.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/caro-asercion/barn-owl.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "package",
+    "source": "Game-icons.net",
+    "asset": "cardboard-box-closed",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/cardboard-box-closed.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/cardboard-box-closed.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "panda",
+    "source": "Game-icons.net",
+    "asset": "panda",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/panda.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/panda.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "pear",
+    "source": "Game-icons.net",
+    "asset": "pear",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/pear.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/pear.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "penguin",
+    "source": "Game-icons.net",
+    "asset": "penguin",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/penguin.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/penguin.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "performing-arts",
+    "source": "Game-icons.net",
+    "asset": "drama-masks",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/drama-masks.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/drama-masks.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "phone",
+    "source": "Game-icons.net",
+    "asset": "rotary-phone",
+    "artists": "caro-asercion",
+    "sourcePaths": [
+      "caro-asercion/rotary-phone.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/caro-asercion/rotary-phone.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "rabbit",
+    "source": "Game-icons.net",
+    "asset": "rabbit",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/rabbit.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/rabbit.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "ribbon",
+    "source": "Game-icons.net",
+    "asset": "ribbon",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/ribbon.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/ribbon.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "rocket",
+    "source": "Game-icons.net",
+    "asset": "rocket",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/rocket.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/rocket.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "scarf",
+    "source": "Mulberry Symbols",
+    "asset": "scarf",
+    "artists": "Steve Lee; original illustrations Garry Paxton",
+    "url": "https://github.com/mulberrysymbols/mulberry-symbols/blob/master/EN/scarf.svg",
+    "license": "CC BY-SA 4.0",
+    "changes": "Colour adapted; vector geometry retained."
+  },
+  {
+    "slug": "skull",
+    "source": "Mulberry Symbols",
+    "asset": "skull",
+    "artists": "Steve Lee; original illustrations Garry Paxton",
+    "url": "https://github.com/mulberrysymbols/mulberry-symbols/blob/master/EN/skull.svg",
+    "license": "CC BY-SA 4.0",
+    "changes": "Colour adapted; vector geometry retained."
+  },
+  {
+    "slug": "sled",
+    "source": "Mulberry Symbols",
+    "asset": "sledge",
+    "artists": "Steve Lee; original illustrations Garry Paxton",
+    "url": "https://github.com/mulberrysymbols/mulberry-symbols/blob/master/EN/sledge.svg",
+    "license": "CC BY-SA 4.0",
+    "changes": "Colour adapted; vector geometry retained."
+  },
+  {
+    "slug": "snowflake",
+    "source": "Game-icons.net",
+    "asset": "snowflake-1",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/snowflake-1.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/snowflake-1.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "snowman",
+    "source": "Game-icons.net",
+    "asset": "snowman",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/snowman.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/snowman.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "spoon",
+    "source": "Game-icons.net",
+    "asset": "spoon",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/spoon.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/spoon.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "stopwatch",
+    "source": "Game-icons.net",
+    "asset": "stopwatch",
+    "artists": "lorc, skoll",
+    "sourcePaths": [
+      "lorc/stopwatch.svg",
+      "skoll/stopwatch.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/stopwatch.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "stove",
+    "source": "Game-icons.net",
+    "asset": "saucepan",
+    "artists": "caro-asercion",
+    "sourcePaths": [
+      "caro-asercion/saucepan.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/caro-asercion/saucepan.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "sunrise",
+    "source": "Game-icons.net",
+    "asset": "sunrise",
+    "artists": "delapouite, lorc",
+    "sourcePaths": [
+      "delapouite/sunrise.svg",
+      "lorc/sunrise.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/sunrise.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "tangerine",
+    "source": "Game-icons.net",
+    "asset": "tangerine",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/tangerine.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/tangerine.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "tear-off-calendar",
+    "source": "Game-icons.net",
+    "asset": "calendar",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/calendar.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/calendar.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "telephone",
+    "source": "Game-icons.net",
+    "asset": "rotary-phone",
+    "artists": "caro-asercion",
+    "sourcePaths": [
+      "caro-asercion/rotary-phone.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/caro-asercion/rotary-phone.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "thong-sandal",
+    "source": "Game-icons.net",
+    "asset": "flip-flops",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/flip-flops.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/flip-flops.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "ticket",
+    "source": "Game-icons.net",
+    "asset": "ticket",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/ticket.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/ticket.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "tooth",
+    "source": "Game-icons.net",
+    "asset": "tooth",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/tooth.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/tooth.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "train",
+    "source": "Game-icons.net",
+    "asset": "steam-locomotive",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/steam-locomotive.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/steam-locomotive.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "tree",
+    "source": "Mulberry Symbols",
+    "asset": "Christmas_tree",
+    "artists": "Steve Lee; original illustrations Garry Paxton",
+    "url": "https://github.com/mulberrysymbols/mulberry-symbols/blob/master/EN/Christmas_tree.svg",
+    "license": "CC BY-SA 4.0",
+    "changes": "Colour adapted; vector geometry retained."
+  },
+  {
+    "slug": "turtle",
+    "source": "Game-icons.net",
+    "asset": "turtle",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/turtle.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/turtle.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "water-wave",
+    "source": "Game-icons.net",
+    "asset": "big-wave",
+    "artists": "lorc",
+    "sourcePaths": [
+      "lorc/big-wave.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/lorc/big-wave.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  },
+  {
+    "slug": "wrapped-gift",
+    "source": "Game-icons.net",
+    "asset": "present",
+    "artists": "delapouite",
+    "sourcePaths": [
+      "delapouite/present.svg"
+    ],
+    "url": "https://github.com/game-icons/icons/blob/master/delapouite/present.svg",
+    "license": "CC BY 3.0",
+    "changes": "Ink colour; metadata and viewport."
+  }
+]

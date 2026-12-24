@@ -1,15 +1,1 @@
-<!-- @license lucide-static v1.96.0 - ISC -->
-<svg
-  class="lucide lucide-droplet"
-  xmlns="http://www.w3.org/2000/svg"
-  width="256"
-  height="256"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="#17252f"
-  stroke-width="1.45"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img"><title>droplet</title><desc>Game-icons.net: sbed, CC BY 3.0; ink colour adapted</desc><path fill="#426a77" d="M406.043 316c24.11 96.443-50.59 180-150 180s-174.405-82.38-150-180c15-60 90-150 150-300c60 150 135 240 150 300"/></svg>

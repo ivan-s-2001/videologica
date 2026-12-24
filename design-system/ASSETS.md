@@ -14,3 +14,10 @@
 
 - Podkova, авторы проекта Cyreal, SIL OFL 1.1: https://github.com/cyrealtype/Podkova. Файлы WOFF2 из `@fontsource-variable/podkova@5.3.1`, кириллица/латиница и расширения, лицензия `LICENSES/Podkova-OFL.txt`.
 - Golos Text, авторы проекта Golos Text, SIL OFL 1.1: https://github.com/googlefonts/golos-text. Файлы WOFF2 из `@fontsource-variable/golos-text@5.3.1`, те же наборы символов, лицензия `LICENSES/GolosText-OFL.txt`.
+
+## Новая графика: печатные игровые рисунки
+- [Game-icons.net](https://game-icons.net/) — авторские векторные рисунки Lorc, Delapouite и других авторов; CC BY 3.0. Использован пакет `@iconify-json/game-icons@1.2.4`, цвет чернил адаптирован. Авторы и исходники для каждого файла указаны в [ILLUSTRATIONS.json](ILLUSTRATIONS.json); лицензия `LICENSES/game-icons-CC-BY-3.0.txt`.
+- [Mulberry Symbols](https://github.com/mulberrysymbols/mulberry-symbols) — точные предметы, отсутствующие в первой коллекции, Steve Lee / Garry Paxton, CC BY-SA 4.0; исходные формы сохранены, цвета адаптированы, производные рисунки остаются CC BY-SA 4.0. Ссылки по каждому файлу в том же реестре.
+- Реестр источников также копируется в `public/assets/logic/illustrations-sources.json` для локального дистрибутива и Pages.
+- Цветовые фигуры и специальные авторские символы сохранены там, где их вид важен для логики задания.
+- [Rubik](https://github.com/googlefonts/rubik) и [Dela Gothic One](https://github.com/syakuzen/DelaGothic) — открытые шрифты SIL OFL. Файлы Fontsource 5.3.1; лицензии `LICENSES/Rubik-OFL.txt` и `LICENSES/DelaGothicOne-OFL.txt`.
