@@ -617,3 +617,31 @@
 #joinAvailability{color:#8e342b;font-size:13px;font-weight:650;line-height:1.3}
 #joinAvailability:empty,#joinError:empty{display:none}
 .avatar-customize:disabled{opacity:.5;cursor:default}
+
+/* Слишком плотный материал листается вручную, а весь набор сразу доступен на телефоне. */
+.clue-pages{width:100%;min-width:0;display:grid;justify-items:center;gap:.22cqw}
+.clue-pages .clues{width:100%}
+.clue-navigation{display:flex;align-items:center;justify-content:center;gap:.65cqw;color:#344449;font-family:var(--vl-font)}
+.clue-navigation>span{display:grid;justify-items:center;gap:.1cqw;font-size:1.04cqw;font-weight:750;line-height:1.1}
+.clue-navigation small{color:#646b63;font-size:.81cqw;font-weight:550}
+.clue-navigation button{border:0;border-radius:.45cqw;min-width:2.6cqw;min-height:2.3cqw;background:#e2e8d9;color:#245747;font:800 1.45cqw/1 var(--vl-font);cursor:pointer}
+.clue-navigation button:disabled{opacity:.35;cursor:default}
+.question .challenge-body.paged-clues .clue-line{gap:.65cqw;justify-content:center;flex-wrap:wrap}
+.question .challenge-body.paged-clues .clue-token{min-width:0;max-width:38cqw;flex:0 1 auto}
+.question .challenge-body.paged-clues .clue-token img{width:5.4cqw;height:5.4cqw;max-height:5.4cqw}
+.question .challenge-body.paged-clues .clue-symbol{font:650 1.35cqw/1.2 var(--vl-font);white-space:normal;overflow-wrap:anywhere;display:block;text-align:center;max-width:35cqw}
+.question .challenge-body.paged-clues .multi-row .clue-token img{width:3.2cqw;height:3.2cqw;max-height:3.2cqw}
+.question .challenge-body.paged-clues .multi-row .clue-symbol{font-size:1.15cqw;max-width:24cqw}
+.question.reveal .challenge-body.paged-clues .clue-token img{width:3.5cqw;height:3.5cqw;max-height:3.5cqw}
+.question.reveal .challenge-body.paged-clues .multi-row .clue-token img{width:2.55cqw;height:2.55cqw;max-height:2.55cqw}
+.phone .clue-token{max-width:100%;min-width:0}
+.phone .clue-symbol{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+/* Сверхплотный вопрос: освобождаем место под материал и нижнюю строку ответа. */
+.question:not(.reveal).long-prompt:has(.paged-clues) .challenge-scene>h1{font-size:1.8cqw;line-height:1.12}
+.question:not(.reveal):has(.paged-clues)>.challenge-scene{gap:.3cqw}
+.question:not(.reveal) .challenge-body.paged-clues.has-art{gap:.3cqw}
+.question:not(.reveal) .challenge-body.paged-clues .clue-token img{width:4.7cqw;height:4.7cqw;max-height:4.7cqw}
+.question:not(.reveal) .challenge-body.paged-clues .multi-row .clue-token img{width:2.9cqw;height:2.9cqw;max-height:2.9cqw}
+.question:not(.reveal) .challenge-body.paged-clues.wide-answers .answer-field .tv-option{min-height:3.05cqw;padding:.3cqw .85cqw}
+.question:not(.reveal) .challenge-body.paged-clues.wide-answers .answer-field .tv-option strong{font-size:1.12cqw;line-height:1.15}
+.question:not(.reveal) .challenge-body.paged-clues .clue-symbol{font-size:1.2cqw;line-height:1.17}
