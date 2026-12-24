@@ -44,6 +44,24 @@ try {
  for(const [i,p] of players.entries())await request('/api/action',{type:'answer',roundId:s.roundId,value:i===0?right:wrong},p.token);
  }
  await tv.locator('.single-winner').waitFor();await checkFinal();await shot(tv,'14-tv-single-winner');
+ // Все типы заданий, в том числе без иллюстраций; отдельные кадры до и после раскрытия.
+ await request('/api/action',{type:'finish'},host);await tv.locator('.lobby').waitFor();
+ const sampleIds=['film-2','odd-1','logic-1','logic-4','logic-5','logic-7'];
+ const sampleItems=starter.items.filter(x=>sampleIds.includes(x.id)).map(x=>({...x,seconds:180}));
+ sampleItems.push({...sampleItems[0],id:'plain-quiz',mode:'logic',rows:[],prompt:'Что из перечисленного можно увидеть в музее?',options:['Старинная картина','Космическая станция на орбите','Ветер','Будущее'],correct:0});
+ sampleItems.push({...sampleItems[0],id:'long-quiz',mode:'logic',rows:[["@open-book","@key"]],prompt:"Какой вариант в этом примере наиболее полно описывает предложенное задание и помогает участникам справиться с длинным русскоязычным вопросом, который необходимо прочитать на телевизоре?",options:Array.from({length:6},(_,i)=>(i+1)+". Это длинный вариант ответа, который должен быть полностью прочитан на общем экране даже при наличии иллюстрации и других вариантов."),correct:3,explanation:"Пояснение к выбору ответа должно оставаться полностью видимым и не закрывать участников. ".repeat(4).trim()});
+ await request('/api/logic-editor',{version:1,id:'visual-audit',title:'Проверка композиций',description:'Проверка пяти типов',theme:'studio',items:sampleItems},boot.editorToken);
+ await request('/api/action',{type:'start',packId:'visual-audit',limit:99},host);
+ const seenInputs=new Set();
+ const bounds=async(label)=>{let issues=await tv.evaluate(()=>{const panel=document.querySelector('.led').getBoundingClientRect();return [...document.querySelectorAll('.question h1,.challenge-body,.answer-field,.tv-option,.picture-option,.open-answer,.answer-hero,.explanation,.reveal-answer-row,.question-footer,.reveal-header .next')].filter(el=>{const r=el.getBoundingClientRect();return r.top<panel.top-2||r.bottom>panel.bottom+2||r.left<panel.left-2||r.right>panel.right+2||el.scrollWidth>el.clientWidth+3||el.scrollHeight>el.clientHeight+Math.ceil(innerWidth*.007)}).map(el=>({class:el.className||el.tagName,rect:el.getBoundingClientRect().toJSON(),client:[el.clientWidth,el.clientHeight],scroll:[el.scrollWidth,el.scrollHeight],panel:panel.toJSON()}))});if(issues.length){await shot(tv,'debug-'+label.replaceAll(' ','-'));console.log(JSON.stringify(issues));}assert.deepEqual(issues,[],label+' — выход за границы');};
+ for(let steps=0;steps<40;steps++){const s=await state();if(s.phase==='final')break;if(s.phase==='intro'){await request('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);continue;}
+ const q=s.question,label=q.id==='odd-1'?'pictures':q.id==='plain-quiz'?'choice-plain':q.id==='long-quiz'?'choice-long':q.input;
+ if(s.phase==='reveal'){await tv.locator('.question.reveal').waitFor();await bounds(label+' reveal');await shot(tv,'challenge-'+label+'-reveal');await request('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);continue;}
+ seenInputs.add(label);await tv.locator('.question:not(.reveal)').waitFor();await bounds(label+' question');await shot(tv,'challenge-'+label);
+ await phone.locator('.phone-question').waitFor();await shot(phone,'challenge-phone-'+label);
+ const value=q.input==='choice'?0:q.input==='text'?'Ответ':q.input==='number'?1:q.input==='order'?q.options.map((_,i)=>i):[0];for(const p of players)await request('/api/action',{type:'answer',roundId:s.roundId,value},p.token);
+ }
+ assert.equal(seenInputs.size,8,'Проверены все механики и композиции');
  // Реальная сборка публичной библиотеки: те же ассеты, шрифты и адаптивность.
  await import('./build-pages.mjs');const catalogRoot=path.resolve('site');const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2'};
  catalogServer=http.createServer(async(req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1'),file=path.resolve(catalogRoot,'.'+(u.pathname==='/'?'/index.html':u.pathname));if(!file.startsWith(catalogRoot+path.sep))throw Error('path');const bytes=await readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]??'application/octet-stream'});res.end(bytes);}catch{res.writeHead(404);res.end();}});catalogServer.listen(0,'127.0.0.1');await once(catalogServer,'listening');const catalogUrl='http://127.0.0.1:'+catalogServer.address().port;

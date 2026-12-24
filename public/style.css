@@ -84,3 +84,117 @@
 /* Прогресс времени является частью самого таймера, а не линией, разрезающей кадр. */
 .question:not(.reveal) .broadcast-counter{display:grid;grid-template-columns:1fr;gap:.45cqw;justify-items:start;align-items:center;width:7.3cqw}.question:not(.reveal) .broadcast-counter .timer{grid-row:1;grid-column:1}.question:not(.reveal) .broadcast-counter small{grid-row:3;grid-column:1}.question:not(.reveal) .broadcast-counter .countdown-track{position:relative;grid-row:2;grid-column:1;width:100%;height:.3cqw;inset:auto;background:#d7d4c6;border-radius:1cqw}.question:not(.reveal) .broadcast-counter .countdown-track>i{background:#a9362b}
 .question:not(.reveal) .question-top{justify-content:center;gap:2.8cqw;padding:0 .65cqw 0 0}.question:not(.reveal) .round-caption{padding:0!important}.question:not(.reveal) .broadcast-counter{padding:0!important}
+
+/* Режиссура заданий: текст на общей сцене, не ряд полей веб-формы. */
+.question:not(.reveal){grid-template-columns:14% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:.8cqw 2.5cqw;padding:1.55cqw 2.2cqw}
+.question:not(.reveal) .question-top{grid-row:1/4;align-self:stretch}
+.question:not(.reveal)>h1{font-size:3.05cqw;line-height:1.08;text-wrap:pretty;padding:.15cqw 0 .45cqw;max-width:100%}
+.question:not(.reveal).medium-prompt>h1{font-size:2.6cqw}.question:not(.reveal).long-prompt>h1{font-size:2.05cqw}
+.question:not(.reveal)>.question-footer{grid-column:2;grid-row:3;text-align:right}
+.challenge-body{grid-column:2;grid-row:2;display:grid;min-width:0;min-height:0;gap:2.4cqw;align-items:center;align-content:center}
+.challenge-body.has-art{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.challenge-art{display:grid;align-content:center;min-height:0;min-width:0;height:100%}
+.challenge-art .clues{padding:0;gap:.55cqw}
+.challenge-body .clue-line{gap:.65cqw}
+.challenge-body .clue-token img,.question:not(.reveal) .challenge-body .clue-token img{width:clamp(2.6cqw,10cqw,100%);height:10cqw;max-width:100%;object-fit:contain;filter:drop-shadow(.15cqw .5cqw .45cqw #17252f14)}
+.question:not(.reveal) .challenge-body .multi-row .clue-token img,.challenge-body .multi-row .clue-token img{width:5.2cqw;height:5.2cqw}
+.question:not(.reveal) .challenge-body.crowded .clue-token img,.challenge-body.crowded .clue-token img{width:3.4cqw;height:3.4cqw}
+.challenge-body.wide .clue-token img,.question:not(.reveal) .challenge-body.wide .clue-token img{width:5.2cqw;height:5.2cqw}
+.challenge-body .clue-symbol{font-size:2.3cqw}
+.answer-field{min-width:0;display:grid;gap:1.1cqw}
+.answer-kicker{font:650 1.15cqw/1.2 var(--vl-font);letter-spacing:.045em;text-transform:uppercase;color:#70412e}
+.answer-field .tv-options{grid-template-columns:minmax(0,1fr);gap:1.1cqw}
+.answer-field .tv-option{min-height:0;align-items:center;gap:1.15cqw;background:none;border:0;border-radius:0;box-shadow:none;padding:.15cqw 0}
+.answer-field .tv-option>span.answer-index{font:650 3.2cqw/.95 var(--vl-display);width:2.45cqw;min-height:0;height:auto;margin:0;background:none;color:#98512e;border:0;border-radius:0;align-self:center;display:grid;place-items:center;flex:none}
+.answer-field .tv-option:nth-child(even)>span{color:#33715c}
+.answer-field .tv-option strong{font:750 2.05cqw/1.1 var(--vl-font);padding:0;min-width:0}
+.answer-field .tv-option.correct{color:#176440}
+.answer-field .tv-option.correct>span{color:#176440;background:none}
+.answer-field .tv-option.incorrect{opacity:.62}
+.answer-field .tv-option i{font-size:1.8cqw;padding:0;flex:none}
+.answer-field.dense .tv-options{gap:.7cqw}.answer-field.dense .tv-option strong{font-size:1.45cqw}.answer-field.dense .tv-option>span.answer-index{font-size:2.2cqw}
+.challenge-body.no-art:not(.visual-choices){width:100%;max-width:100%;justify-self:stretch}
+.no-art .answer-field .tv-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:2cqw 4cqw}
+.no-art .answer-field .tv-option strong{font-size:2.7cqw}
+.no-art .answer-field.dense .tv-option strong{font-size:1.8cqw}
+.no-art .answer-field .tv-option>span.answer-index{font-size:4cqw;width:3.4cqw}
+.answer-field[data-input=multiple] .tv-option>span.answer-index{position:relative;font-size:1.55cqw;width:2.7cqw;height:2.7cqw;border:2px solid currentColor;border-radius:50%}
+.answer-field[data-input=multiple] .tv-option.correct>span.answer-index{background:#176440;color:#fff;border-color:#176440}
+.answer-field[data-input=order] .tv-options{gap:.85cqw}.answer-field[data-input=order] .tv-option{position:relative;padding:.4cqw 0;gap:.85cqw}
+.answer-field[data-input=order] .tv-option>span.answer-index{background:#e9b56b;color:#17252f;font-size:2cqw;min-height:3.2cqw;width:3.1cqw;clip-path:polygon(0 0,78% 0,100% 50%,78% 100%,0 100%,12% 50%)}
+.answer-field[data-input=order].is-reveal .tv-option>span.answer-index{background:#176440;color:#fff}
+.challenge-body.open-task.has-art{grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr)}
+.challenge-body.open-task.no-art{grid-template-columns:1fr}
+.open-task.has-art .clue-token img,.question:not(.reveal) .open-task.has-art .clue-token img{width:12cqw;height:12cqw}
+.question:not(.reveal) .open-task .multi-row .clue-token img,.open-task .multi-row .clue-token img{width:5.4cqw;height:5.4cqw}
+.question:not(.reveal) .open-task.crowded .clue-token img,.open-task.crowded .clue-token img{width:3.4cqw;height:3.4cqw}
+.open-task .clue-symbol{font-size:3cqw}
+.challenge-body .open-answer{text-align:left;padding:0;color:#17252f;display:grid;align-content:center;gap:.7cqw}
+.open-answer>span{font:650 7.8cqw/.95 var(--vl-display);color:#33715c;letter-spacing:-.06em;transform:rotate(-5deg);transform-origin:left center}
+.open-answer.numeric>span{color:#98512e;font-size:7cqw}
+.open-answer p{font:750 2.1cqw/1.1 var(--vl-font)}.open-answer p small{display:block;color:#505d60;font:600 1.25cqw var(--vl-font);margin-top:.35cqw}
+.no-art .open-answer{justify-self:center;justify-items:center;text-align:center}.no-art .open-answer>span{font-size:10cqw;transform-origin:center}
+.picture-options{display:grid;grid-template-columns:repeat(var(--pictures),minmax(0,1fr));gap:1.4cqw;align-items:center}
+.picture-option{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.65cqw;min-width:0;justify-items:start}
+.picture-art{grid-column:1/-1;width:100%;height:13cqw;display:grid;place-items:center;position:relative}
+.picture-art>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(.1cqw .5cqw .5cqw #17252f16)}
+.picture-art .clue-symbol{font-size:3cqw}
+.picture-option .answer-index{font:650 3.4cqw/1 var(--vl-display);color:#98512e}
+.picture-option:nth-child(even) .answer-index{color:#33715c}
+.picture-option strong{font-size:1.4cqw}
+.picture-option.correct .answer-index,.picture-option.correct i{color:#176440;font-style:normal}.picture-option.incorrect{opacity:.56}
+.picture-option.correct .picture-art::before{content:"";position:absolute;inset:0;background:#cadfc9;border-radius:50% 45% 48% 52%;z-index:-1}
+.reveal.question{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:.65cqw;padding:1.1cqw 2.2cqw}
+.reveal-header{display:flex;align-items:start;gap:2cqw;justify-content:space-between}
+.reveal-header>div{min-width:0}.reveal-header h1{font-size:2.2cqw;margin-top:.25cqw;line-height:1.09;text-wrap:pretty}.reveal.long-prompt .reveal-header h1{font-size:1.65cqw}
+.reveal-header .next{flex:none;min-width:10cqw;background:#203c3b;color:#fff}
+.reveal .challenge-body{grid-column:1;grid-row:2;gap:1.5cqw}
+.reveal .challenge-body.has-art{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.reveal .challenge-body .clue-token img{height:7cqw;width:7cqw}
+.reveal .challenge-body .multi-row .clue-token img{height:3.8cqw;width:3.8cqw}.reveal .challenge-body.crowded .clue-token img{height:2.4cqw;width:2.4cqw}
+.reveal .picture-art{height:8cqw}
+.reveal .answer-field{gap:.5cqw}.reveal .answer-field .tv-options{gap:.45cqw}.reveal .answer-field .tv-option strong{font-size:1.55cqw}.reveal .answer-field .tv-option>span.answer-index{font-size:2.2cqw;width:2.2cqw}
+.reveal .answer-field[data-input=multiple] .tv-option>span.answer-index{font-size:1.3cqw;height:2.2cqw}
+.reveal .answer-field[data-input=order] .tv-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reveal .answer-field[data-input=order] .tv-option>span.answer-index{min-height:2.2cqw}
+.reveal .answer-hero{display:grid;gap:.55cqw;min-width:0;align-content:center;text-align:left}
+.answer-hero>strong{font:650 4.4cqw/1.05 var(--vl-display);color:#176440;overflow-wrap:anywhere}
+.answer-hero.numeric>strong{font-size:6.5cqw}
+.answer-hero>small{font-size:1.1cqw;color:#505d60}
+.reveal .explanation{font-size:1.13cqw;line-height:1.25;max-width:100%;color:#344449}
+.reveal-answer-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35cqw 1.2cqw;justify-content:start}
+.reveal-answer-row>div,.reveal-answer-row>.yes{max-width:none;min-width:0;background:none;border-radius:0;padding:0;gap:.1cqw .25cqw;font-size:.95cqw}
+.reveal-answer-row span{font-size:.92cqw;overflow-wrap:anywhere;line-height:1.16}
+.reveal-answer-row i{grid-column:2;grid-row:1;color:#98512e}.reveal-answer-row .yes i{color:#176440}
+/* Пульт — реальные кнопки без второй вложенной плитки; выбор виден и текстом, и состоянием. */
+.phone-question .phone-options{gap:10px}
+.phone-question .phone-option{background:#203c3b;color:#fffdf6;min-height:64px;border-radius:8px 13px 10px 7px;gap:8px;padding:8px 12px;box-shadow:0 3px 0 #17252f17}
+.phone-question .phone-option span{background:none;color:#e9b56b;font-size:27px;margin:0;width:38px;align-self:center}
+.phone-question .phone-option b{font-size:17px;padding:7px 0;line-height:1.18}
+.phone-question .phone-option.chosen{background:#d7e8d8;color:#17252f}
+.phone-question .phone-option.chosen span{background:none;color:#176440}
+.phone-question[data-input=order] .phone-option span{font-size:22px}.phone-question[data-input=multiple] .phone-option span{font-size:23px}
+@media(prefers-reduced-motion:no-preference){.challenge-body .tv-option,.challenge-body .picture-option,.challenge-body .answer-hero,.challenge-body .open-answer{animation:answer-in .32s ease-out both}.challenge-body .tv-option:nth-child(2),.challenge-body .picture-option:nth-child(2){animation-delay:.045s}.challenge-body .tv-option:nth-child(3),.challenge-body .picture-option:nth-child(3){animation-delay:.09s}.challenge-body .tv-option:nth-child(4),.challenge-body .picture-option:nth-child(4){animation-delay:.135s}@keyframes answer-in{from{opacity:0;translate:0 .6cqw}to{translate:0 0}}}
+/* Oswald имеет высокий верхний вынос; оставляем его внутри строки, а не поверх следующей. */
+.answer-field .tv-option>span.answer-index{line-height:1.24}
+.picture-option .answer-index{line-height:1.2}
+.open-answer>span{line-height:1.14}
+.phone-question .choice-mark{margin-left:auto;align-self:center;font-style:normal;font-size:23px;color:#e9b56b;flex:none}.phone-question .chosen .choice-mark{color:#176440}
+.picture-art{display:block;min-height:0;min-width:0}
+.picture-art>img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.picture-art>.clue-symbol{position:absolute;inset:0;display:grid;place-content:center}
+.picture-option{grid-template-columns:auto auto auto;justify-content:center;justify-items:center;gap:.45cqw .65cqw}
+.picture-art{width:100%;min-width:0}.picture-options .picture-option{grid-template-columns: minmax(0,1fr) auto minmax(0,1fr)}
+.picture-option>.answer-index{justify-self:end}.picture-option>strong{justify-self:start}.picture-option>i{justify-self:start}
+.reveal.question{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+.reveal .answer-field .tv-option i{margin-left:0}
+.challenge-body .open-answer{padding-right:.8cqw;min-width:0}.open-answer>span{justify-self:start;max-width:100%}.no-art .open-answer>span{justify-self:center}
+.original-letter{font-size:.77em;color:#505d60;font-weight:650}
+.challenge-body.wide-answers.has-art{grid-template-columns:1fr;gap:.45cqw;align-content:center}
+.wide-answers.has-art .challenge-art{height:auto}.wide-answers.has-art .clue-token img,.question:not(.reveal) .wide-answers.has-art .clue-token img{width:3.45cqw;height:3.45cqw}
+.wide-answers.has-art .answer-field .tv-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5cqw 2cqw}
+.wide-answers .answer-field.dense .tv-option strong,.wide-answers.no-art .answer-field.dense .tv-option strong{font-size:1.28cqw;line-height:1.14}
+.wide-answers .answer-field .tv-option>span.answer-index{font-size:1.9cqw;width:2cqw;line-height:1.35}
+.reveal .wide-answers.has-art .clue-token img{width:2.6cqw;height:2.6cqw}
+.reveal .wide-answers .answer-field.dense .tv-option strong{font-size:1.1cqw}
+.answer-hero>strong{line-height:1.3}
