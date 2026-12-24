@@ -1,0 +1,61 @@
+name: Build Windows app
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run pages
+  windows:
+    runs-on: windows-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:exe
+      - run: npm run test:exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Videologica-Windows
+          path: dist/Videologica.exe
+          if-no-files-found: error
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Videologica-Windows
+          path: release
+      - name: Publish new tagged version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          cd release && sha256sum Videologica.exe > SHA256SUMS && cd ..
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Version already released; bump package version for a new build."
+          else
+            gh release create "$tag" release/Videologica.exe release/SHA256SUMS --target "$GITHUB_SHA" --title "Видеологика $version" --notes "Windows x64. Самостоятельный EXE запускает локальный сервер, экран ТВ и редактор. Сборка без Authenticode; Windows может показать SmartScreen. Не публикует ваши игры автоматически."
+          fi

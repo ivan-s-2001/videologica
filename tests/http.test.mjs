@@ -1,0 +1,29 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {spawn} from "node:child_process";
+import fs from "node:fs";import os from "node:os";import path from "node:path";
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),"video-http-"));
+test("real HTTP server: password protection, multiple game packs, QR, 5 player actions and reveal",async()=>{
+ const child=spawn(process.execPath,["src/server.mjs","--port=0","--no-open"],{env:{...process.env,VIDEOLOGICA_DATA:dir},stdio:["ignore","pipe","pipe"]});
+ try {
+  const port=await new Promise((resolve,reject)=>{let buf="";const timer=setTimeout(()=>reject(Error("server did not start")),10000);child.stdout.on("data",d=>{buf+=d.toString();const m=buf.match(/ТВ: http:\/\/127\.0\.0\.1:(\d+)/);if(m){clearTimeout(timer);resolve(m[1])}});child.on("exit",()=>reject(Error("server exited")))});
+  const base="http://127.0.0.1:"+port;const api=async(url,token,body)=>{const res=await fetch(base+url,{headers:{...(token?{Authorization:"Bearer "+token}:{}),...(body?{"Content-Type":"application/json"}:{})},...(body?{method:"POST",body:JSON.stringify(body)}:{})});return [res.status,await res.json()]};
+  const [status,b]=await api("/api/bootstrap");assert.equal(status,200);
+  assert.equal((await api("/api/logic-editor"))[0],401);
+  const q={id:"test-q",mode:"logic",input:"choice",prompt:"2 + 2?",rows:[["2","+","2"]],options:["3","4","5","6"],correct:1,explanation:"2+2=4",seconds:20,points:100};
+  for(let i=1;i<=2;i++){const pack={version:1,id:"test-"+i,title:"Моя игра "+i,description:"",theme:"studio",items:[q]};assert.equal((await api("/api/logic-editor",b.editorToken,pack))[0],200)}
+  const [,list]=await api("/api/logic-editor?list=1",b.editorToken);assert.equal(list.games.length,3);assert.equal(list.games.filter(x=>x.id.startsWith("test-")).length,2);
+  assert.equal((await api("/api/logic-editor?id=test-1",b.editorToken))[1].items[0].correct,1);assert.equal((await api("/api/games"))[1].games[1].items,undefined);
+  const [,qr]=await api("/api/qr?token="+b.hostToken+"&ip=127.0.0.1");assert(qr.qr.startsWith("data:image/png;base64,"));
+  const players=[];for(let i=0;i<5;i++){const [s,p]=await api("/api/join",null,{code:b.code,name:"Игрок "+i,avatar:i});assert.equal(s,200);players.push(p.token)}
+  const events=await fetch(base+"/api/events?token="+b.hostToken);const reader=events.body.getReader(),decoder=new TextDecoder();let buffer="";
+  async function snapshot(){while(!buffer.includes("\n\n")){const {value,done}=await reader.read();if(done)throw Error("SSE ended");buffer+=decoder.decode(value,{stream:true})}const i=buffer.indexOf("\n\n"),line=buffer.slice(0,i);buffer=buffer.slice(i+2);return JSON.parse(line.slice(6))}
+  assert.equal((await snapshot()).players.length,5);
+  assert.equal((await api("/api/action",b.hostToken,{type:"start",packId:"test-1",limit:99}))[0],200);
+  let v=await snapshot();assert.equal(v.phase,"intro");
+  assert.equal((await api("/api/action",players[0],{type:"next",phase:"intro",roundId:v.roundId}))[0],200);v=await snapshot();assert.equal(v.phase,"question");assert.equal(v.question.correct,undefined);
+  const roundId=v.roundId,correct=v.question.options.indexOf("4");for(const token of players){assert.equal((await api("/api/action",token,{type:"answer",roundId,value:correct}))[0],200)}
+  do{v=await snapshot()}while(v.phase!=="reveal");assert.equal(v.question.correct,correct);assert.equal(v.players.every(p=>p.score===100),true);
+  await reader.cancel();
+ }finally{child.kill();await new Promise(r=>child.once("exit",r));fs.rmSync(dir,{recursive:true,force:true})}
+});

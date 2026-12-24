@@ -1,0 +1,96 @@
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import {spawn} from "node:child_process";
+import {randomBytes,timingSafeEqual} from "node:crypto";
+import {isSea,getAsset,getAssetKeys} from "node:sea";
+import QRCode from "qrcode";
+import {Game,validatePack} from "./engine.mjs";
+import {starter} from "./packs.mjs";
+const args=process.argv.slice(2);
+const dataDir=path.resolve(process.env.VIDEOLOGICA_DATA??(process.platform==="win32"?path.join(process.env.LOCALAPPDATA??os.homedir(),"Videologica"):path.join(os.homedir(),".local","share","videologica")));
+const publicDir=path.resolve("public");
+const embedded=isSea()?new Set(getAssetKeys()):null;
+const asset=(key)=>{
+ if(!/^[a-zA-Z0-9_./-]+$/.test(key)||key.includes(".."))return null;
+ if(embedded)return embedded.has(key)?Buffer.from(getAsset(key)):null;
+ const file=path.resolve(publicDir,key);if(!file.startsWith(publicDir+path.sep))return null;
+ try{return fs.statSync(file).isFile()?fs.readFileSync(file):null}catch{return null}
+};
+const catalog=JSON.parse(asset("assets/logic/catalog.json").toString("utf8"));
+const knownAssets=new Set(catalog.map(x=>x.slug));
+const game=new Game(), builtin=validatePack(starter,{assets:knownAssets});
+fs.mkdirSync(dataDir,{recursive:true});
+const editorTokenFile=path.join(dataDir,"editor-token");
+let editorToken;
+try{editorToken=fs.readFileSync(editorTokenFile,"utf8").trim();if(!/^[a-f0-9]{24}$/.test(editorToken))throw Error()}catch{editorToken=randomBytes(12).toString("hex");fs.writeFileSync(editorTokenFile,editorToken,{mode:0o600})}
+const gamesFile=path.join(dataDir,"games.json");
+let library=[];
+try{if(fs.existsSync(gamesFile)){const raw=JSON.parse(fs.readFileSync(gamesFile,"utf8"));library=raw.map(p=>validatePack(p,{assets:knownAssets}));}}catch(e){console.error("Не удалось прочитать библиотеку, исходный файл сохранён:",e.message);process.exit(1)}
+const allGames=()=>[builtin,...library];
+const meta=()=>allGames().map(p=>({id:p.id,title:p.title,description:p.description,theme:p.theme,count:p.items.length,builtin:p.id===builtin.id}));
+const getPack=id=>allGames().find(p=>p.id===id);
+const clients=new Set();
+let lastRev=game.revision;
+const json=(res,status,value)=>{res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(JSON.stringify(value))};
+function broadcast(){
+ if(game.revision===lastRev)return;lastRev=game.revision;
+ for(const {res,token} of clients){try{res.write("data: "+JSON.stringify(game.view(token))+"\n\n")}catch{res.end()}}
+}
+function loopback(req){return ["127.0.0.1","::1","::ffff:127.0.0.1"].includes(req.socket.remoteAddress)}
+const bearer=req=>String(req.headers.authorization??"").replace(/^Bearer /,"");
+function editorAuthorized(req){const a=Buffer.from(bearer(req)),b=Buffer.from(editorToken);return a.length===b.length&&timingSafeEqual(a,b)}
+async function body(req,limit=16384){const parts=[];let size=0;for await(const part of req){size+=part.length;if(size>limit)throw Error("Слишком большой файл");parts.push(part)}return JSON.parse(Buffer.concat(parts).toString("utf8"))}
+function addrList(){try{return Array.from(new Set(Object.entries(os.networkInterfaces()).flatMap(([name,list])=>(list??[]).map(a=>({...a,name}))).filter(a=>a&&a.family==="IPv4"&&!a.internal&&!a.address.startsWith("169.254.")).sort((a,b)=>{const rank=n=>/wi.?fi|wireless|беспровод|wlan/i.test(n)?0:/vpn|wireguard|wg\d|hyper-v|vmware|virtual|vethernet|tun|tap/i.test(n)?3:1;return rank(a.name)-rank(b.name)}).map(a=>a.address)))}catch{return []}}
+function savePack(p){
+ if(p.id===builtin.id)throw Error("Скопируйте встроенный набор под новым ID");
+ const next=library.filter(x=>x.id!==p.id);next.push(p);const text=JSON.stringify(next);
+ if(next.length>100||Buffer.byteLength(text)>40*1024*1024)throw Error("Локальная библиотека заполнена");
+ const temp=gamesFile+".tmp";fs.writeFileSync(temp,text,{mode:0o600});fs.renameSync(temp,gamesFile);library=next;
+}
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".webp":"image/webp",".png":"image/png",".woff2":"font/woff2",".svg":"image/svg+xml",".webmanifest":"application/manifest+json",".txt":"text/plain; charset=utf-8"};
+const server=http.createServer(async(req,res)=>{
+ try{
+ const u=new URL(req.url,"http://local"),p=u.pathname;
+ if(req.method!=="GET"&&req.headers.origin){let origin;try{origin=new URL(req.headers.origin).host}catch{throw Error("Неверный origin")};if(origin!==req.headers.host){json(res,403,{error:"Только локальная игра"});return}}
+ if(p==="/api/health"){json(res,200,{ok:true});return}
+ if(p==="/api/bootstrap"&&req.method==="GET"){if(!loopback(req)){json(res,403,{error:"Откройте экран на компьютере"});return}json(res,200,{hostToken:game.host,editorToken,code:game.code,addresses:addrList(),games:meta()});return}
+ if(p==="/api/lobby"&&req.method==="GET"){json(res,200,{code:game.code,phase:game.phase,avatars:game.players.map(x=>x.avatar)});return}
+ if(p==="/api/games"&&req.method==="GET"){json(res,200,{games:meta()});return}
+ if(p==="/api/join"&&req.method==="POST"){const b=await body(req);if(String(b.code??"").toUpperCase()!==game.code)throw Error("Неверный код комнаты");const player=game.join(b.name,b.avatar);broadcast();json(res,200,{token:player.token,id:player.id});return}
+ if(p==="/api/action"&&req.method==="POST"){const a=await body(req);game.action(bearer(req),a,getPack);broadcast();json(res,200,{ok:true});return}
+ if(p==="/api/events"&&req.method==="GET"){
+  const token=u.searchParams.get("token")??"";if(!game.role(token)){json(res,401,{error:"Подключитесь повторно"});return}
+  if(clients.size>=60){json(res,503,{error:"Слишком много подключений"});return}
+  res.writeHead(200,{"Content-Type":"text/event-stream","Cache-Control":"no-cache, no-transform","Connection":"keep-alive","X-Accel-Buffering":"no"});res.write("data: "+JSON.stringify(game.view(token))+"\n\n");
+  const c={res,token};clients.add(c);res.on("close",()=>clients.delete(c));return
+ }
+ if(p==="/api/qr"&&req.method==="GET"){
+  if(u.searchParams.get("token")!==game.host){json(res,403,{error:"Только ТВ"});return}
+  const address=u.searchParams.get("ip")??addrList()[0]??"127.0.0.1";if(address!=="127.0.0.1"&&!addrList().includes(address))throw Error("Выберите локальный IP");
+  const join="http://"+address+":"+server.address().port+"/join?room="+game.code;
+  json(res,200,{join,qr:await QRCode.toDataURL(join,{margin:2,width:360,errorCorrectionLevel:"M",color:{dark:"#102235",light:"#ffffff"}})});return
+ }
+ if(p==="/api/logic-editor"){
+  if(!editorAuthorized(req)){json(res,401,{error:"Неверный пароль кабинета"});return}
+  if(req.method==="GET"){
+   if(u.searchParams.has("list")){json(res,200,{games:meta()});return}
+   const requested=u.searchParams.get("id"),pack=requested?getPack(requested):library.at(-1)??builtin;
+   if(!pack){json(res,404,{error:"Игра не найдена"});return}json(res,200,pack);return
+  }
+  if(req.method==="POST"){const pack=validatePack(await body(req,4*1024*1024),{assets:knownAssets});savePack(pack);json(res,200,{ok:true,id:pack.id,count:pack.items.length});return}
+ }
+ if(req.method!=="GET"){json(res,405,{error:"Метод не поддерживается"});return}
+ if(p.startsWith("/api/")){json(res,404,{error:"Не найдено"});return}
+ const key=p==="/"||p==="/join"?"index.html":p==="/editor"?"logic-editor.html":p.replace(/^\/festival\/logic\//,"/assets/logic/").slice(1);
+ const bytes=asset(key);if(!bytes){res.writeHead(404);res.end("Не найдено");return}
+ res.writeHead(200,{"Content-Type":mime[path.extname(key)]??"application/octet-stream","X-Content-Type-Options":"nosniff","Cache-Control":key.startsWith("assets/")?"public, max-age=86400":"no-cache"});res.end(bytes)
+ }catch(e){if(!res.headersSent)json(res,400,{error:e.message||"Не удалось выполнить действие"});else res.end()}
+});
+const tick=setInterval(()=>{game.tick();broadcast()},200);tick.unref();
+const pulse=setInterval(()=>{for(const {res} of clients)res.write(": keepalive\n\n")},15000);pulse.unref();
+const portArg=args.find(x=>x.startsWith("--port="));const requested=portArg?Number(portArg.split("=")[1]):Number(process.env.PORT??8787);
+function launch(){const port=server.address().port,url="http://127.0.0.1:"+port;console.log("\nВидеологика — локальная игра\nТВ: "+url+"\nКабинет: "+url+"/editor\nПароль кабинета: "+editorToken+"\nПодключение телефонов: "+addrList().map(ip=>"http://"+ip+":"+port+"/join?room="+game.code).join(" или ")+"\nОстановка: Ctrl+C\n");if(process.platform==="win32"&&!args.includes("--no-open"))spawn("cmd.exe",["/c","start","",url],{detached:true,stdio:"ignore",windowsHide:true}).unref()}
+server.once("error",e=>{if(e.code==="EADDRINUSE"&&!portArg){server.listen(0,"0.0.0.0",launch)}else{console.error(e.message);process.exit(1)}});
+server.listen(requested,"0.0.0.0",launch);

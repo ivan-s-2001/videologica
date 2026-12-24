@@ -1,0 +1,105 @@
+import {randomBytes,randomInt,randomUUID} from "node:crypto";
+import {modeTitles} from "./packs.mjs";
+const inputs=new Set(["choice","text","number","order","multiple"]);
+const safeId=/^[a-zA-Z0-9_-]{1,80}$/;
+const slug=/^@[a-z0-9-]{1,64}$/;
+const image=/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/;
+const str=(v,l)=>typeof v==="string"&&v.length<=l;
+export function validatePack(p,{assets=null}={}){
+ if(!p||p.version!==1||!Array.isArray(p.items)||p.items.length<1||p.items.length>300)throw Error("Нужен набор от 1 до 300 заданий");
+ if(p.id!==undefined&&!safeId.test(p.id))throw Error("Некорректный ID игры");
+ if(p.title!==undefined&&(!str(p.title,100)||!p.title.trim()))throw Error("Введите название");
+ if(p.description!==undefined&&!str(p.description,1000))throw Error("Описание слишком длинное");
+ const seen=new Set(),items=[];
+ for(const raw of p.items){
+  if(!raw||!safeId.test(raw.id)||seen.has(raw.id)||!Object.hasOwn(modeTitles,raw.mode)||!str(raw.prompt,240)||!raw.prompt.trim())throw Error("Проверьте ID, категорию и вопрос");
+  seen.add(raw.id);const input=raw.input??"choice";if(!inputs.has(input))throw Error("Неизвестный тип ответа");
+  if(!Array.isArray(raw.rows)||raw.rows.length>6||raw.rows.some(row=>!Array.isArray(row)||row.length>12))throw Error("Слишком много подсказок");
+  let pics=0;
+  for(const row of raw.rows)for(const token of row){
+   if(typeof token!=="string"||!token.trim())throw Error("Некорректная подсказка");
+   if(token.startsWith("@")){if(!slug.test(token)||assets&&!assets.has(token.slice(1)))throw Error("Неизвестная картинка: "+token);}
+   else if(token.startsWith("data:")){if(!image.test(token)||token.length>32790||++pics>2)throw Error("Фото должны быть WebP, до 24 КБ, не больше двух.");const b=Buffer.from(token.split(",")[1],"base64");if(b.length>24576||b.subarray(0,4).toString()!=="RIFF"||b.subarray(8,12).toString()!=="WEBP")throw Error("Неверное фото");}
+   else if(!str(token,100))throw Error("Подсказка слишком длинная");
+  }
+  const opts=raw.options??[];
+  if(!Array.isArray(opts)||opts.length>6||opts.some(x=>!str(x,140))||(["choice","multiple","order"].includes(input)&&(opts.some(x=>!x.trim())||new Set(opts.map(norm)).size!==opts.length)))throw Error("Варианты ответа не должны повторяться");
+  const ix=x=>Number.isInteger(x)&&x>=0&&x<opts.length;
+  const correct=raw.correct;
+  if(["choice","order","multiple"].includes(input)&&opts.length<2)throw Error("Нужно минимум два варианта");
+  if(input==="choice"&&!ix(correct))throw Error("Выберите правильный ответ");
+  if(input==="text"&&(!Array.isArray(raw.acceptedTexts)||!raw.acceptedTexts.length||raw.acceptedTexts.length>16||raw.acceptedTexts.some(x=>!str(x,140)||!norm(x))))throw Error("Добавьте правильные ответы");
+  if(input==="number"&&(!Number.isFinite(raw.targetNumber)||Math.abs(raw.targetNumber)>1e9))throw Error("Укажите правильное число");
+  if(input==="order"&&(!Array.isArray(raw.correctOrder)||raw.correctOrder.length!==opts.length||new Set(raw.correctOrder).size!==opts.length||raw.correctOrder.some(x=>!ix(x))))throw Error("Укажите полный правильный порядок");
+  if(input==="multiple"&&(!Array.isArray(raw.correctChoices)||!raw.correctChoices.length||new Set(raw.correctChoices).size!==raw.correctChoices.length||raw.correctChoices.some(x=>!ix(x))))throw Error("Отметьте правильные варианты");
+  if(!Number.isInteger(raw.seconds)||raw.seconds<5||raw.seconds>180||!Number.isInteger(raw.points)||raw.points<1||raw.points>10000||!str(raw.explanation??"",500))throw Error("Проверьте время, очки и объяснение");
+  items.push({id:raw.id,mode:raw.mode,prompt:raw.prompt.trim(),rows:raw.rows.filter(row=>row.length>0),options:opts,correct:ix(correct)?correct:0,explanation:raw.explanation??"",seconds:raw.seconds,points:raw.points,input,...(input==="text"?{acceptedTexts:raw.acceptedTexts}:input==="number"?{targetNumber:raw.targetNumber}:input==="order"?{correctOrder:raw.correctOrder}:input==="multiple"?{correctChoices:raw.correctChoices}:{})});
+ }
+ const roundTitles={};for(const k of Object.keys(modeTitles)){const title=p.roundTitles?.[k];if(str(title,70)&&title.trim())roundTitles[k]=title.trim()}
+ return {version:1,id:p.id??randomUUID(),title:p.title?.trim()||"Моя игра",description:p.description??"",theme:p.theme==="newyear"?"newyear":"studio",roundTitles,items};
+}
+export function norm(v){return String(v??"").normalize("NFKC").toLowerCase().replace(/ё/g,"е").replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/\s+/g," ")}
+const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=randomInt(i+1);[x[i],x[j]]=[x[j],x[i]]}return x};
+function same(a,b){return a.length===b.length&&a.every((x,i)=>x===b[i])}
+function answer(q,a){
+ if(q.input==="choice")return Number.isInteger(a)&&a>=0&&a<q.options.length?a:null;
+ if(q.input==="text")return typeof a==="string"&&a.length<=140&&norm(a)?a.trim():null;
+ if(q.input==="number")return typeof a==="number"&&Number.isFinite(a)&&Math.abs(a)<=1e9?a:null;
+ if(!Array.isArray(a)||a.length===0||new Set(a).size!==a.length||a.some(x=>!Number.isInteger(x)||x<0||x>=q.options.length))return null;
+ return q.input==="order"&&a.length!==q.options.length?null:[...a];
+}
+function right(q,a,nearest){
+ if(a===undefined)return false;
+ switch(q.input){case"choice":return a===q.correct;case"text":return q.acceptedTexts.some(x=>norm(x)===norm(a));case"number":return Math.abs(a-q.targetNumber)===nearest;case"order":return same(a,q.correctOrder);case"multiple":return same([...a].sort((a,b)=>a-b),[...q.correctChoices].sort((a,b)=>a-b));}
+}
+function reorderOptions(q){
+ // Only single choice randomized. "Кадр 1" etc keep natural order, and all answer indices remain valid.
+ if(q.input!=="choice"||q.mode==="odd")return structuredClone(q);
+ const options=shuffle(q.options);return {...structuredClone(q),options,correct:options.indexOf(q.options[q.correct])};
+}
+export class Game{
+ constructor({now=()=>Date.now()}={}){this.now=now;this.code=randomBytes(3).toString("hex").toUpperCase();this.host=randomBytes(24).toString("hex");this.players=[];this.phase="lobby";this.used=new Map();this.revision=0;this.roundId=null;this.answers={};this.scores={};this.results={};}
+ join(name,avatar){
+  if(this.phase!=="lobby"||this.players.length>=8)throw Error("Игра уже началась или нет мест");
+  const n=String(name??"").trim();if(!n||n.length>24||this.players.some(p=>norm(p.name)===norm(n)))throw Error("Введите уникальное имя (до 24 символов)");
+  if(!Number.isInteger(avatar)||avatar<0||avatar>15||this.players.some(p=>p.avatar===avatar))throw Error("Этот персонаж уже занят");
+  const p={id:randomUUID(),name:n,avatar,token:randomBytes(24).toString("hex")};this.players.push(p);this.revision++;return p;
+ }
+ role(token){if(token===this.host)return {host:true};const p=this.players.find(x=>x.token===token);return p?{player:p.id,vip:p===this.players[0]}:null}
+ start(pack,{limit=3}={}){
+  if(this.phase!=="lobby"||this.players.length<2)throw Error("Нужно минимум два игрока");
+  this.pack=pack;this.index=0;this.answers={};this.results={};this.scores=Object.fromEntries(this.players.map(p=>[p.id,0]));
+  const used=this.used.get(pack.id)??new Set();const modes=Object.keys(modeTitles),questions=[];
+  if(pack.id!=="newyear-2027"){questions.push(...pack.items.map(reorderOptions));}
+  else {
+  for(const mode of modes){const all=pack.items.filter(q=>q.mode===mode);const count=Math.min(limit,all.length);if(!count)continue;const fresh=shuffle(all.filter(q=>!used.has(q.id))).slice(0,count);if(fresh.length<count){for(const q of all)used.delete(q.id);fresh.push(...shuffle(all.filter(q=>!fresh.includes(q))).slice(0,count-fresh.length));}for(const q of fresh){used.add(q.id);questions.push(reorderOptions(q));}}
+  }
+  if(!questions.length)throw Error("В игре нет заданий");
+  this.used.set(pack.id,used);this.questions=questions;this.phase="intro";this.deadline=null;this.roundId=randomUUID();this.revision++;
+ }
+ current(){return this.questions?.[this.index]??null}
+ begin(){this.answers={};this.results={};this.phase="question";this.deadline=this.now()+this.current().seconds*1000;this.roundId=randomUUID();this.revision++}
+ resolve(){
+  if(this.phase!=="question")return;const q=this.current(),values=Object.values(this.answers),nearest=q.input==="number"?Math.min(Infinity,...values.map(x=>Math.abs(x-q.targetNumber))):Infinity;
+  for(const p of this.players){const a=this.answers[p.id],ok=right(q,a,nearest);const points=ok?q.points:0;this.results[p.id]={answer:a??null,correct:ok,points};this.scores[p.id]+=points;}
+  this.phase="reveal";this.deadline=null;this.revision++;
+ }
+ tick(){if(this.phase==="question"&&this.now()>=this.deadline)this.resolve()}
+ action(token,a,packLookup){
+  const role=this.role(token);if(!role)throw Error("Подключитесь повторно");
+  this.tick();
+  if(a.type==="start"){if(!role.host)throw Error("Только ТВ");const pack=packLookup(a.packId);if(!pack)throw Error("Игра не найдена");this.start(pack,{limit:[2,3,4,99].includes(a.limit)?a.limit:3});}
+  else if(a.type==="next"){if(!role.host&&!role.vip)throw Error("Следующий экран переключает ведущий");if(a.roundId!==this.roundId||a.phase!==this.phase)throw Error("Экран уже сменился");if(this.phase==="intro")this.begin();else if(this.phase==="reveal"){const prev=this.current();if(++this.index>=this.questions.length){this.phase="final";this.roundId=randomUUID();this.revision++;}else if(this.current().mode!==prev.mode){this.phase="intro";this.roundId=randomUUID();this.revision++;}else this.begin();}else throw Error("Сначала завершите вопрос");}
+  else if(a.type==="answer"){if(!role.player||this.phase!=="question"||a.roundId!==this.roundId||Object.hasOwn(this.answers,role.player))throw Error("Ответ уже недоступен");const v=answer(this.current(),a.value);if(v===null)throw Error("Некорректный ответ");this.answers[role.player]=v;this.revision++;if(this.players.every(p=>Object.hasOwn(this.answers,p.id)))this.resolve();}
+  else if(a.type==="remove"){if(!role.host||this.phase!=="lobby")throw Error("Удалять игрока можно только в меню");const n=this.players.length;this.players=this.players.filter(p=>p.id!==a.playerId);if(this.players.length===n)throw Error("Игрок уже отключён");this.revision++;}
+  else if(a.type==="abort"){if(!role.host||this.phase==="lobby")throw Error("Только ТВ во время игры");this.phase="lobby";this.roundId=null;this.deadline=null;this.answers={};this.results={};this.scores={};this.revision++;}
+  else if(a.type==="finish"){if(!role.host)throw Error("Только ТВ");if(this.phase!=="final")throw Error("Игра ещё не завершена");this.phase="lobby";this.roundId=null;this.revision++;}
+  else throw Error("Неизвестное действие");return this.revision;
+ }
+ view(token){
+  const role=this.role(token);if(!role)throw Error("Подключитесь повторно");
+  const q=this.current(),reveal=this.phase==="reveal";
+  const question=q&&["question","reveal"].includes(this.phase)?{id:q.id,mode:q.mode,input:q.input,prompt:q.prompt,rows:q.rows,options:q.options,seconds:q.seconds,points:q.points,...(reveal?{correct:q.correct,acceptedTexts:q.acceptedTexts,targetNumber:q.targetNumber,correctOrder:q.correctOrder,correctChoices:q.correctChoices,explanation:q.explanation}:{})}:null;
+  return {code:this.code,phase:this.phase,revision:this.revision,roundId:this.roundId,serverNow:this.now(),deadline:this.deadline,host:!!role.host,vip:!!role.vip,you:role.player??null,players:this.players.map(({id,name,avatar})=>({id,name,avatar,score:this.scores[id]??0,done:Object.hasOwn(this.answers,id),...(reveal?{result:this.results[id]}:{})})),title:this.pack?.title??"Видеологика",theme:this.pack?.theme??"studio",mode:q?.mode??null,modeTitle:this.pack?.roundTitles?.[q?.mode]??modeTitles[q?.mode]??"",number:Math.min((this.index??0)+1,this.questions?.length??0),total:this.questions?.length??0,question,mine:role.player&&Object.hasOwn(this.answers,role.player)?this.answers[role.player]:null};
+ }
+}

@@ -1,0 +1,527 @@
+[
+  {
+    "slug": "hedgehog",
+    "name": "Ёжик",
+    "source": "assets/Hedgehog/3D/hedgehog_3d.png"
+  },
+  {
+    "slug": "christmas-tree",
+    "name": "Ёлка",
+    "source": "assets/Christmas tree/3D/christmas_tree_3d.png"
+  },
+  {
+    "slug": "tree",
+    "name": "Ёлка",
+    "source": "assets/Christmas tree/3D/christmas_tree_3d.png"
+  },
+  {
+    "slug": "avocado",
+    "name": "Авокадо",
+    "source": "assets/Avocado/3D/avocado_3d.png"
+  },
+  {
+    "slug": "bus",
+    "name": "Автобус",
+    "source": "assets/Bus/3D/bus_3d.png"
+  },
+  {
+    "slug": "drum",
+    "name": "Барабан",
+    "source": "assets/Drum/3D/drum_3d.png"
+  },
+  {
+    "slug": "ticket",
+    "name": "Билет",
+    "source": "assets/Ticket/3D/ticket_3d.png"
+  },
+  {
+    "slug": "hiking-boot",
+    "name": "Ботинок",
+    "source": "assets/Hiking boot/3D/hiking_boot_3d.png"
+  },
+  {
+    "slug": "gem-stone",
+    "name": "Бриллиант",
+    "source": "assets/Gem stone/3D/gem_stone_3d.png"
+  },
+  {
+    "slug": "alarm-clock",
+    "name": "Будильник",
+    "source": "assets/Alarm clock/3D/alarm_clock_3d.png"
+  },
+  {
+    "slug": "clock",
+    "name": "Будильник",
+    "source": "assets/Alarm clock/3D/alarm_clock_3d.png"
+  },
+  {
+    "slug": "fork-and-knife",
+    "name": "Вилка и нож",
+    "source": "assets/Fork and knife/3D/fork_and_knife_3d.png"
+  },
+  {
+    "slug": "water-wave",
+    "name": "Волна",
+    "source": "assets/Water wave/3D/water_wave_3d.png"
+  },
+  {
+    "slug": "sunrise",
+    "name": "Восход",
+    "source": "assets/Sunrise/3D/sunrise_3d.png"
+  },
+  {
+    "slug": "guitar",
+    "name": "Гитара",
+    "source": "assets/Guitar/3D/guitar_3d.png"
+  },
+  {
+    "slug": "dove",
+    "name": "Голубь",
+    "source": "assets/Dove/3D/dove_3d.png"
+  },
+  {
+    "slug": "pear",
+    "name": "Груша",
+    "source": "assets/Pear/3D/pear_3d.png"
+  },
+  {
+    "slug": "door",
+    "name": "Дверь",
+    "source": "assets/Door/3D/door_3d.png"
+  },
+  {
+    "slug": "deciduous-tree",
+    "name": "Дерево",
+    "source": "assets/Deciduous tree/3D/deciduous_tree_3d.png"
+  },
+  {
+    "slug": "house",
+    "name": "Дом",
+    "source": "assets/House/3D/house_3d.png"
+  },
+  {
+    "slug": "castle",
+    "name": "Замок",
+    "source": "assets/Castle/3D/castle_3d.png"
+  },
+  {
+    "slug": "tooth",
+    "name": "Зуб",
+    "source": "assets/Tooth/3D/tooth_3d.png"
+  },
+  {
+    "slug": "calendar",
+    "name": "Календарь",
+    "source": "assets/Calendar/3D/calendar_3d.png"
+  },
+  {
+    "slug": "droplet",
+    "name": "Капля",
+    "source": "assets/Droplet/3D/droplet_3d.png"
+  },
+  {
+    "slug": "film-frames",
+    "name": "Кинолента",
+    "source": "assets/Film frames/3D/film_frames_3d.png"
+  },
+  {
+    "slug": "musical-keyboard",
+    "name": "Клавиши",
+    "source": "assets/Musical keyboard/3D/musical_keyboard_3d.png"
+  },
+  {
+    "slug": "key",
+    "name": "Ключ",
+    "source": "assets/Key/3D/key_3d.png"
+  },
+  {
+    "slug": "open-book",
+    "name": "Книга",
+    "source": "assets/Open book/3D/open_book_3d.png"
+  },
+  {
+    "slug": "book",
+    "name": "Книга",
+    "source": "assets/Open book/3D/open_book_3d.png"
+  },
+  {
+    "slug": "koala",
+    "name": "Коала",
+    "source": "assets/Koala/3D/koala_3d.png"
+  },
+  {
+    "slug": "bell",
+    "name": "Колокольчик",
+    "source": "assets/Bell/3D/bell_3d.png"
+  },
+  {
+    "slug": "compass",
+    "name": "Компас",
+    "source": "assets/Compass/3D/compass_3d.png"
+  },
+  {
+    "slug": "computer-mouse",
+    "name": "Компьютерная мышь",
+    "source": "assets/Computer mouse/3D/computer_mouse_3d.png"
+  },
+  {
+    "slug": "candy",
+    "name": "Конфета",
+    "source": "assets/Candy/3D/candy_3d.png"
+  },
+  {
+    "slug": "candycane",
+    "name": "Конфета",
+    "source": "assets/Candy/3D/candy_3d.png"
+  },
+  {
+    "slug": "chest",
+    "name": "Коробка",
+    "source": "assets/Package/3D/package_3d.png"
+  },
+  {
+    "slug": "crown",
+    "name": "Корона",
+    "source": "assets/Crown/3D/crown_3d.png"
+  },
+  {
+    "slug": "cat",
+    "name": "Кот",
+    "source": "assets/Cat/3D/cat_3d.png"
+  },
+  {
+    "slug": "red-square",
+    "name": "Красный квадрат",
+    "source": "assets/Red square/3D/red_square_3d.png"
+  },
+  {
+    "slug": "red-circle",
+    "name": "Красный круг",
+    "source": "assets/Red circle/3D/red_circle_3d.png"
+  },
+  {
+    "slug": "ornament",
+    "name": "Красный шар",
+    "source": "assets/Red circle/3D/red_circle_3d.png"
+  },
+  {
+    "slug": "rabbit",
+    "name": "Кролик",
+    "source": "assets/Rabbit/3D/rabbit_3d.png"
+  },
+  {
+    "slug": "hot-beverage",
+    "name": "Кружка",
+    "source": "assets/Hot beverage/3D/hot_beverage_3d.png"
+  },
+  {
+    "slug": "mug",
+    "name": "Кружка",
+    "source": "assets/Hot beverage/3D/hot_beverage_3d.png"
+  },
+  {
+    "slug": "chicken",
+    "name": "Курица",
+    "source": "assets/Chicken/3D/chicken_3d.png"
+  },
+  {
+    "slug": "ribbon",
+    "name": "Лента",
+    "source": "assets/Ribbon/3D/ribbon_3d.png"
+  },
+  {
+    "slug": "lemon",
+    "name": "Лимон",
+    "source": "assets/Lemon/3D/lemon_3d.png"
+  },
+  {
+    "slug": "fox",
+    "name": "Лиса",
+    "source": "assets/Fox/3D/fox_3d.png"
+  },
+  {
+    "slug": "spoon",
+    "name": "Ложка",
+    "source": "assets/Spoon/3D/spoon_3d.png"
+  },
+  {
+    "slug": "bow-and-arrow",
+    "name": "Лук со стрелой",
+    "source": "assets/Bow and arrow/3D/bow_and_arrow_3d.png"
+  },
+  {
+    "slug": "tangerine",
+    "name": "Мандарин",
+    "source": "assets/Tangerine/3D/tangerine_3d.png"
+  },
+  {
+    "slug": "performing-arts",
+    "name": "Маски",
+    "source": "assets/Performing arts/3D/performing_arts_3d.png"
+  },
+  {
+    "slug": "money-bag",
+    "name": "Мешок денег",
+    "source": "assets/Money bag/3D/money_bag_3d.png"
+  },
+  {
+    "slug": "coin",
+    "name": "Монета",
+    "source": "assets/Coin/3D/coin_3d.png"
+  },
+  {
+    "slug": "carrot",
+    "name": "Морковь",
+    "source": "assets/Carrot/3D/carrot_3d.png"
+  },
+  {
+    "slug": "fly",
+    "name": "Муха",
+    "source": "assets/Fly/3D/fly_3d.png"
+  },
+  {
+    "slug": "mouse",
+    "name": "Мышь",
+    "source": "assets/Mouse/3D/mouse_3d.png"
+  },
+  {
+    "slug": "headphone",
+    "name": "Наушники",
+    "source": "assets/Headphone/3D/headphone_3d.png"
+  },
+  {
+    "slug": "night-with-stars",
+    "name": "Ночь",
+    "source": "assets/Night with stars/3D/night_with_stars_3d.png"
+  },
+  {
+    "slug": "fire",
+    "name": "Огонь",
+    "source": "assets/Fire/3D/fire_3d.png"
+  },
+  {
+    "slug": "orange-circle",
+    "name": "Оранжевый круг",
+    "source": "assets/Orange circle/3D/orange_circle_3d.png"
+  },
+  {
+    "slug": "chestnut",
+    "name": "Орех",
+    "source": "assets/Chestnut/3D/chestnut_3d.png"
+  },
+  {
+    "slug": "tear-off-calendar",
+    "name": "Отрывной календарь",
+    "source": "assets/Tear-off calendar/3D/tear-off_calendar_3d.png"
+  },
+  {
+    "slug": "office-building",
+    "name": "Офис",
+    "source": "assets/Office building/3D/office_building_3d.png"
+  },
+  {
+    "slug": "coat",
+    "name": "Пальто",
+    "source": "assets/Coat/3D/coat_3d.png"
+  },
+  {
+    "slug": "panda",
+    "name": "Панда",
+    "source": "assets/Panda/3D/panda_3d.png"
+  },
+  {
+    "slug": "hot-springs",
+    "name": "Пар",
+    "source": "assets/Hot springs/3D/hot_springs_3d.png"
+  },
+  {
+    "slug": "feather",
+    "name": "Перо",
+    "source": "assets/Feather/3D/feather_3d.png"
+  },
+  {
+    "slug": "gloves",
+    "name": "Перчатки",
+    "source": "assets/Gloves/3D/gloves_3d.png"
+  },
+  {
+    "slug": "hourglass-done",
+    "name": "Песочные часы",
+    "source": "assets/Hourglass done/3D/hourglass_done_3d.png"
+  },
+  {
+    "slug": "cookie",
+    "name": "Печенье",
+    "source": "assets/Cookie/3D/cookie_3d.png"
+  },
+  {
+    "slug": "carpentry-saw",
+    "name": "Пила",
+    "source": "assets/Carpentry saw/3D/carpentry_saw_3d.png"
+  },
+  {
+    "slug": "penguin",
+    "name": "Пингвин",
+    "source": "assets/Penguin/3D/penguin_3d.png"
+  },
+  {
+    "slug": "wrapped-gift",
+    "name": "Подарок",
+    "source": "assets/Wrapped gift/3D/wrapped_gift_3d.png"
+  },
+  {
+    "slug": "gift",
+    "name": "Подарок",
+    "source": "assets/Wrapped gift/3D/wrapped_gift_3d.png"
+  },
+  {
+    "slug": "train",
+    "name": "Поезд",
+    "source": "assets/Train/3D/train_3d.png"
+  },
+  {
+    "slug": "package",
+    "name": "Посылка",
+    "source": "assets/Package/3D/package_3d.png"
+  },
+  {
+    "slug": "film-projector",
+    "name": "Проектор",
+    "source": "assets/Film projector/3D/film_projector_3d.png"
+  },
+  {
+    "slug": "rocket",
+    "name": "Ракета",
+    "source": "assets/Rocket/3D/rocket_3d.png"
+  },
+  {
+    "slug": "hand",
+    "name": "Рука",
+    "source": "assets/Waving hand/Default/3D/waving_hand_3d_default.png"
+  },
+  {
+    "slug": "fish",
+    "name": "Рыба",
+    "source": "assets/Fish/3D/fish_3d.png"
+  },
+  {
+    "slug": "airplane",
+    "name": "Самолёт",
+    "source": "assets/Airplane/3D/airplane_3d.png"
+  },
+  {
+    "slug": "sled",
+    "name": "Санки",
+    "source": "assets/Sled/3D/sled_3d.png"
+  },
+  {
+    "slug": "candle",
+    "name": "Свеча",
+    "source": "assets/Candle/3D/candle_3d.png"
+  },
+  {
+    "slug": "stopwatch",
+    "name": "Секундомер",
+    "source": "assets/Stopwatch/3D/stopwatch_3d.png"
+  },
+  {
+    "slug": "red-heart",
+    "name": "Сердце",
+    "source": "assets/Red heart/3D/red_heart_3d.png"
+  },
+  {
+    "slug": "blue-circle",
+    "name": "Синий круг",
+    "source": "assets/Blue circle/3D/blue_circle_3d.png"
+  },
+  {
+    "slug": "cooking",
+    "name": "Сковорода",
+    "source": "assets/Cooking/3D/cooking_3d.png"
+  },
+  {
+    "slug": "stove",
+    "name": "Сковорода",
+    "source": "assets/Cooking/3D/cooking_3d.png"
+  },
+  {
+    "slug": "elephant",
+    "name": "Слон",
+    "source": "assets/Elephant/3D/elephant_3d.png"
+  },
+  {
+    "slug": "snowman",
+    "name": "Снеговик",
+    "source": "assets/Snowman/3D/snowman_3d.png"
+  },
+  {
+    "slug": "snowflake",
+    "name": "Снежинка",
+    "source": "assets/Snowflake/3D/snowflake_3d.png"
+  },
+  {
+    "slug": "dog",
+    "name": "Собака",
+    "source": "assets/Dog/3D/dog_3d.png"
+  },
+  {
+    "slug": "owl",
+    "name": "Сова",
+    "source": "assets/Owl/3D/owl_3d.png"
+  },
+  {
+    "slug": "fork-and-knife-with-plate",
+    "name": "Тарелка",
+    "source": "assets/Fork and knife with plate/3D/fork_and_knife_with_plate_3d.png"
+  },
+  {
+    "slug": "mobile-phone",
+    "name": "Телефон",
+    "source": "assets/Mobile phone/3D/mobile_phone_3d.png"
+  },
+  {
+    "slug": "telephone",
+    "name": "Телефон",
+    "source": "assets/Telephone/3D/telephone_3d.png"
+  },
+  {
+    "slug": "phone",
+    "name": "Телефон",
+    "source": "assets/Mobile phone/3D/mobile_phone_3d.png"
+  },
+  {
+    "slug": "high-heeled-shoe",
+    "name": "Туфелька",
+    "source": "assets/High-heeled shoe/3D/high-heeled_shoe_3d.png"
+  },
+  {
+    "slug": "fireworks",
+    "name": "Фейерверк",
+    "source": "assets/Fireworks/3D/fireworks_3d.png"
+  },
+  {
+    "slug": "skull",
+    "name": "Череп",
+    "source": "assets/Skull/3D/skull_3d.png"
+  },
+  {
+    "slug": "turtle",
+    "name": "Черепаха",
+    "source": "assets/Turtle/3D/turtle_3d.png"
+  },
+  {
+    "slug": "scarf",
+    "name": "Шарф",
+    "source": "assets/Scarf/3D/scarf_3d.png"
+  },
+  {
+    "slug": "chess-pawn",
+    "name": "Шахматная пешка",
+    "source": "assets/Chess pawn/3D/chess_pawn_3d.png"
+  },
+  {
+    "slug": "thong-sandal",
+    "name": "Шлёпок",
+    "source": "assets/Thong sandal/3D/thong_sandal_3d.png"
+  }
+]
