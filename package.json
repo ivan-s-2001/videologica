@@ -1,6 +1,6 @@
 {
   "name": "videologica",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,7 +16,8 @@
     "test:avatar": "node scripts/test-avatar-browser.mjs",
     "test:clues": "node scripts/test-clue-browser.mjs",
     "test:recovery": "node scripts/test-recovery-browser.mjs",
-    "test:creative": "node scripts/test-creative-browser.mjs"
+    "test:creative": "node scripts/test-creative-browser.mjs",
+    "test:stand": "node scripts/test-stand-browser.mjs"
   },
   "dependencies": {
     "@dicebear/core": "9.4.3",

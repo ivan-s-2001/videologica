@@ -10,10 +10,11 @@ const params=new URLSearchParams(location.search), joinPage=location.pathname===
 let hostMode=!joinPage, reconnecting=false, checkingSession=false, joining=false,leaving=false,networkBusy=false,networkNotice="";
 const stageAudio=new StageAudio();
 const soundButton=()=>`<button id="sound" aria-label="${stageAudio.enabled?"Выключить звук":"Включить звук"}" title="${stageAudio.enabled?"Выключить звук":"Включить звук"}" aria-pressed="${stageAudio.enabled}"><svg class="vl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9Z" />${stageAudio.enabled?'<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>':'<path d="m16 9 5 6m0-6-5 6"/>'}</svg></button>`;
-const stored=key=>{try{return sessionStorage.getItem(key)}catch{return null}};
-const save=(key,v)=>{try{sessionStorage.setItem(key,v)}catch{}};
+let storagePrefix="";
+const stored=key=>{try{return sessionStorage.getItem(storagePrefix+key)}catch{return null}};
+const save=(key,v)=>{try{sessionStorage.setItem(storagePrefix+key,v)}catch{}};
 // Только локальный браузер, одна последняя комната; новая вкладка предлагает, но не навязывает вход.
-const RESUME_KEY="video-player-resume-v1";
+let RESUME_KEY="video-player-resume-v1";
 function savedResume(){try{const r=JSON.parse(localStorage.getItem(RESUME_KEY)||"null");return r&&/^[A-F0-9]{6}$/.test(r.code)&&/^[a-f0-9]{48}$/.test(r.token)&&typeof r.id==="string"&&Date.now()-r.savedAt<24*3600000&&Date.now()>=r.savedAt?r:null}catch{return null}}
 function forgetResume(credential){try{const r=savedResume();if(!credential||r?.token===credential)localStorage.removeItem(RESUME_KEY)}catch{}}
 function rememberPlayer(view){
@@ -325,6 +326,6 @@ async function main(){
   try{boot=await api("/api/bootstrap")}catch(e){if(e.status!==403)throw e;hostMode=false}
   if(hostMode){token=boot.hostToken;games=boot.games;packId=games[0]?.id??"";interfaceIp=boot.addresses[0]??"127.0.0.1";try{qr=await fetchQR(interfaceIp)}catch{networkNotice="Не удалось получить QR. Проверьте сеть."}connect();return}
  }
- const info=await api("/api/lobby");const previous=stored("video-player");const requested=params.get("room")?.toUpperCase();if(previous&&(!requested||requested===info.code)){token=previous;connect()}else{await findResume(info);renderJoin(info)}
+ const info=await api("/api/lobby");if(info.testMode&&/^[1-5]$/.test(params.get("slot")??"")){storagePrefix="test-"+info.code+"-"+params.get("slot")+"-";RESUME_KEY=storagePrefix+RESUME_KEY}const previous=stored("video-player");const requested=params.get("room")?.toUpperCase();if(previous&&(!requested||requested===info.code)){token=previous;connect()}else{await findResume(info);renderJoin(info)}
 }
 main().catch(e=>{app.innerHTML=`<div class="loading">${esc(e.message)}<button onclick="location.reload()">Повторить</button></div>`});

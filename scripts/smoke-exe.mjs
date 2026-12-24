@@ -13,3 +13,13 @@ try{
  if(!portrait.ok||!(await portrait.text()).startsWith("<svg"))throw Error("Offline avatar generator failed");
  console.log("Executable starts its own server and serves bundled assets.");
 }finally{proc.kill();await new Promise(r=>{if(proc.exitCode!==null)r();else proc.once("exit",r)});fs.rmSync(dir,{recursive:true,force:true})}
+const standDir=fs.mkdtempSync(path.join(os.tmpdir(),"video-stand-exe-"));
+const stand=spawn(exe,["--test-mode","--no-open"],{env:{...process.env,VIDEOLOGICA_DATA:standDir},stdio:["ignore","pipe","pipe"]});stand.stderr.pipe(process.stderr);
+try{
+ const base=await new Promise((resolve,reject)=>{let buf="";const timer=setTimeout(()=>reject(Error("Тестовый EXE не запустился")),20000);stand.stdout.on("data",d=>{buf+=d;const m=buf.match(/ТВ: (http:\/\/127\.0\.0\.1:\d+)/);if(m){clearTimeout(timer);resolve(m[1])}});stand.once("exit",()=>reject(Error("Тестовый EXE завершился")))});
+ const lobby=await(await fetch(base+"/api/lobby")).json();
+ if(!lobby.testMode||lobby.testPorts.length!==2||new Set(lobby.testPorts).size!==2)throw Error("Не запущены независимые пульты");
+ for(const u of [base+"/test",base+"/test.js",base+"/test.css",...lobby.testPorts.map(p=>"http://127.0.0.1:"+p+"/join")])if(!(await fetch(u)).ok)throw Error("Нет ресурса стенда: "+u);
+ if(fs.readdirSync(standDir).length)throw Error("Тестовый режим изменил данные");
+ console.log("Тестовый EXE поднимает изолированную комнату, пять пультов и ТВ.");
+}finally{stand.kill();await new Promise(r=>{if(stand.exitCode!==null)r();else stand.once("exit",r)});fs.rmSync(standDir,{recursive:true,force:true})}

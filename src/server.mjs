@@ -12,7 +12,7 @@ import {Game,validatePack} from "./engine.mjs";
 import {starter} from "./packs.mjs";
 import studioDemo from "../packs/community/studio-demo.json" with {type:"json"};
 import friendsNight from "../packs/community/friends-night.json" with {type:"json"};
-const args=process.argv.slice(2);
+const args=process.argv.slice(2),testMode=args.includes("--test-mode");
 const dataDir=path.resolve(process.env.VIDEOLOGICA_DATA??(process.platform==="win32"?path.join(process.env.LOCALAPPDATA??os.homedir(),"Videologica"):path.join(os.homedir(),".local","share","videologica")));
 const publicDir=path.resolve("public");
 const embedded=isSea()?new Set(getAssetKeys()):null;
@@ -26,13 +26,13 @@ const catalog=JSON.parse(asset("assets/logic/catalog.json").toString("utf8"));
 const knownAssets=new Set(catalog.map(x=>x.slug));
 const game=new Game(), builtin=validatePack(starter,{assets:knownAssets}),demo=validatePack(studioDemo,{assets:knownAssets});
 const builtins=[demo,validatePack(friendsNight,{assets:knownAssets}),builtin],builtinIds=new Set(builtins.map(p=>p.id));
-fs.mkdirSync(dataDir,{recursive:true});
+if(!testMode)fs.mkdirSync(dataDir,{recursive:true});
 const editorTokenFile=path.join(dataDir,"editor-token");
 let editorToken;
-try{editorToken=fs.readFileSync(editorTokenFile,"utf8").trim();if(!/^[a-f0-9]{24}$/.test(editorToken))throw Error()}catch{editorToken=randomBytes(12).toString("hex");fs.writeFileSync(editorTokenFile,editorToken,{mode:0o600})}
+if(testMode)editorToken=randomBytes(12).toString("hex");else try{editorToken=fs.readFileSync(editorTokenFile,"utf8").trim();if(!/^[a-f0-9]{24}$/.test(editorToken))throw Error()}catch{editorToken=randomBytes(12).toString("hex");fs.writeFileSync(editorTokenFile,editorToken,{mode:0o600})}
 const gamesFile=path.join(dataDir,"games.json");
 let library=[];
-try{if(fs.existsSync(gamesFile)){const raw=JSON.parse(fs.readFileSync(gamesFile,"utf8"));library=raw.map(p=>validatePack(p,{assets:knownAssets}));}}catch(e){console.error("Не удалось прочитать библиотеку, исходный файл сохранён:",e.message);process.exit(1)}
+try{if(!testMode&&fs.existsSync(gamesFile)){const raw=JSON.parse(fs.readFileSync(gamesFile,"utf8"));library=raw.map(p=>validatePack(p,{assets:knownAssets}));}}catch(e){console.error("Не удалось прочитать библиотеку, исходный файл сохранён:",e.message);process.exit(1)}
 const allGames=()=>[...builtins,...library.filter(p=>!builtinIds.has(p.id))];
 const meta=()=>allGames().map(p=>({id:p.id,title:p.title,description:p.description,theme:p.theme,count:p.items.length,builtin:builtinIds.has(p.id)}));
 const getPack=id=>allGames().find(p=>p.id===id);
@@ -54,18 +54,22 @@ function loopback(req){
 const bearer=req=>String(req.headers.authorization??"").replace(/^Bearer /,"");
 function editorAuthorized(req){const a=Buffer.from(bearer(req)),b=Buffer.from(editorToken);return a.length===b.length&&timingSafeEqual(a,b)}
 async function body(req,limit=16384){const parts=[];let size=0;for await(const part of req){size+=part.length;if(size>limit)throw Error("Слишком большой файл");parts.push(part)}return JSON.parse(Buffer.concat(parts).toString("utf8"))}
-function currentNetwork(){try{return networkInfo(os.networkInterfaces())}catch{return {addresses:[],networks:[]}}}
+function currentNetwork(){if(testMode)return {addresses:[],networks:[]};try{return networkInfo(os.networkInterfaces())}catch{return {addresses:[],networks:[]}}}
 const addrList=()=>currentNetwork().addresses;
 function savePack(p){
  if(builtinIds.has(p.id))throw Error("Скопируйте встроенный набор под новым ID");
  const next=library.filter(x=>x.id!==p.id);next.push(p);const text=JSON.stringify(next);
  if(next.length>100||Buffer.byteLength(text)>40*1024*1024)throw Error("Локальная библиотека заполнена");
+ if(testMode){library=next;return}
  const temp=gamesFile+".tmp";fs.writeFileSync(temp,text,{mode:0o600});fs.renameSync(temp,gamesFile);library=next;
 }
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".ogg":"audio/ogg",".webp":"image/webp",".png":"image/png",".woff2":"font/woff2",".svg":"image/svg+xml",".webmanifest":"application/manifest+json",".txt":"text/plain; charset=utf-8"};
-const server=http.createServer(async(req,res)=>{
+const testPorts=[];
+async function handler(req,res){
  try{
  const u=new URL(req.url,"http://local"),p=u.pathname;
+ if(testMode&&!loopback(req)){json(res,403,{error:"Стенд доступен только на этом компьютере"});return}
+ if((p==="/test"||p==="/test.html")&&!testMode){res.writeHead(404);res.end("Не найдено");return}
  if(req.method!=="GET"&&req.headers.origin){let origin;try{origin=new URL(req.headers.origin).host}catch{throw Error("Неверный origin")};if(origin!==req.headers.host){json(res,403,{error:"Только локальная игра"});return}}
  if(p==="/api/avatar.svg"&&req.method==="GET"){
   const base=u.searchParams.get("base"),pose=u.searchParams.get("pose");
@@ -77,7 +81,7 @@ const server=http.createServer(async(req,res)=>{
  if(p==="/api/health"){json(res,200,{ok:true});return}
  if(p==="/api/bootstrap"&&req.method==="GET"){if(!loopback(req)){json(res,403,{error:"Откройте экран на компьютере"});return}json(res,200,{hostToken:game.host,editorToken,code:game.code,...currentNetwork(),games:meta()});return}
  if(p==="/api/network"&&req.method==="GET"){if(!loopback(req)||bearer(req)!==game.host){json(res,403,{error:"Только ТВ"});return}json(res,200,currentNetwork());return}
- if(p==="/api/lobby"&&req.method==="GET"){json(res,200,{code:game.code,phase:game.phase,avatars:game.players.map(x=>x.avatar)});return}
+ if(p==="/api/lobby"&&req.method==="GET"){json(res,200,{code:game.code,phase:game.phase,avatars:game.players.map(x=>x.avatar),...(testMode?{testMode:true,testPorts}:{})});return}
  if(p==="/api/games"&&req.method==="GET"){json(res,200,{games:meta()});return}
  if(p==="/api/join"&&req.method==="POST"){const b=await body(req);if(String(b.code??"").toUpperCase()!==game.code)throw Error("Неверный код комнаты");const player=game.join(b.name,b.avatar,b.look);broadcast();json(res,200,{token:player.token,id:player.id});return}
  if(p==="/api/action"&&req.method==="POST"){const a=await body(req);game.action(bearer(req),a,getPack);broadcast();json(res,200,{ok:true});return}
@@ -109,14 +113,20 @@ const server=http.createServer(async(req,res)=>{
  }
  if(req.method!=="GET"){json(res,405,{error:"Метод не поддерживается"});return}
  if(p.startsWith("/api/")){json(res,404,{error:"Не найдено"});return}
- const key=p==="/"||p==="/join"?"index.html":p==="/editor"?"logic-editor.html":p.replace(/^\/festival\/logic\//,"/assets/logic/").slice(1);
+ const key=p==="/"||p==="/join"?"index.html":p==="/editor"?"logic-editor.html":p==="/test"?"test.html":p.replace(/^\/festival\/logic\//,"/assets/logic/").slice(1);
  const bytes=asset(key);if(!bytes){res.writeHead(404);res.end("Не найдено");return}
  res.writeHead(200,{"Content-Type":mime[path.extname(key)]??"application/octet-stream","X-Content-Type-Options":"nosniff","Cache-Control":key.startsWith("assets/")?"public, max-age=86400":"no-cache"});res.end(bytes)
  }catch(e){if(!res.headersSent)json(res,400,{error:e.message||"Не удалось выполнить действие"});else res.end()}
-});
+}
+const server=http.createServer(handler);
 const tick=setInterval(()=>{game.tick();broadcast()},200);tick.unref();
 const pulse=setInterval(()=>{for(const {res} of clients)res.write(": keepalive\n\n")},15000);pulse.unref();
-const portArg=args.find(x=>x.startsWith("--port="));const requested=portArg?Number(portArg.split("=")[1]):Number(process.env.PORT??8787);
-function launch(){const port=server.address().port,url="http://127.0.0.1:"+port;console.log("\nВидеологика — локальная игра\nТВ: "+url+"\nКабинет: "+url+"/editor\nПароль кабинета: "+editorToken+"\nПодключение телефонов: "+(addrList().map(ip=>"http://"+ip+":"+port+"/join?room="+game.code).join(" или ")||"Нет локальной сети. Подключитесь к Wi-Fi и обновите сеть на экране ТВ.")+"\nОстановка: Ctrl+C\n");if(process.platform==="win32"&&!args.includes("--no-open"))spawn("cmd.exe",["/c","start","",url],{detached:true,stdio:"ignore",windowsHide:true}).unref()}
-server.once("error",e=>{if(e.code==="EADDRINUSE"&&!portArg){server.listen(0,"0.0.0.0",launch)}else{console.error(e.message);process.exit(1)}});
-server.listen(requested,"0.0.0.0",launch);
+const portArg=args.find(x=>x.startsWith("--port="));const requested=testMode?0:portArg?Number(portArg.split("=")[1]):Number(process.env.PORT??8787);
+const bind=testMode?"127.0.0.1":"0.0.0.0";
+async function launch(){
+ // Браузер ограничивает HTTP/1.1 шестью соединениями на origin. Разносим
+ // пять пультов по двум дополнительным loopback-портам, иначе SSE блокирует запросы.
+ if(testMode)for(let i=0;i<2;i++){const endpoint=http.createServer(handler);await new Promise((resolve,reject)=>{endpoint.once("error",reject);endpoint.listen(0,"127.0.0.1",resolve)});testPorts.push(endpoint.address().port)}
+ const port=server.address().port,url="http://127.0.0.1:"+port;if(testMode)console.log("Тестовый стенд: "+url+"/test (данные только в памяти)");console.log("\nВидеологика — локальная игра\nТВ: "+url+"\nКабинет: "+url+"/editor\nПароль кабинета: "+editorToken+"\nПодключение телефонов: "+(addrList().map(ip=>"http://"+ip+":"+port+"/join?room="+game.code).join(" или ")||"Нет локальной сети. Подключитесь к Wi-Fi и обновите сеть на экране ТВ.")+"\nОстановка: Ctrl+C\n");if(process.platform==="win32"&&!args.includes("--no-open"))spawn("cmd.exe",["/c","start","",url+(testMode?"/test":"")],{detached:true,stdio:"ignore",windowsHide:true}).unref()}
+server.once("error",e=>{if(e.code==="EADDRINUSE"&&!portArg){server.listen(0,bind,launch)}else{console.error(e.message);process.exit(1)}});
+server.listen(requested,bind,launch);

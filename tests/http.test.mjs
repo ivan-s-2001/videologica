@@ -10,6 +10,7 @@ test("real HTTP server: password protection, multiple game packs, QR, 5 player a
   const port=await new Promise((resolve,reject)=>{let buf="";const timer=setTimeout(()=>reject(Error("server did not start")),10000);child.stdout.on("data",d=>{buf+=d.toString();const m=buf.match(/ТВ: http:\/\/127\.0\.0\.1:(\d+)/);if(m){clearTimeout(timer);resolve(m[1])}});child.on("exit",()=>reject(Error("server exited")))});
   const base="http://127.0.0.1:"+port;const api=async(url,token,body)=>{const res=await fetch(base+url,{headers:{...(token?{Authorization:"Bearer "+token}:{}),...(body?{"Content-Type":"application/json"}:{})},...(body?{method:"POST",body:JSON.stringify(body)}:{})});return [res.status,await res.json()]};
   const [status,b]=await api("/api/bootstrap");assert.equal(status,200);
+  assert.equal((await fetch(base+"/test")).status,404);assert.equal((await api("/api/lobby"))[1].testMode,undefined);
   assert.equal((await api("/api/logic-editor"))[0],401);
   assert.equal((await api("/api/network"))[0],403);const [netStatus,net]=await api("/api/network",b.hostToken);assert.equal(netStatus,200);assert.deepEqual(net.addresses,net.networks.map(n=>n.address));
   assert.equal(await new Promise((resolve,reject)=>http.get(base+"/api/bootstrap",{headers:{Host:"untrusted.example"}},res=>{res.resume();resolve(res.statusCode)}).on("error",reject)),403);
