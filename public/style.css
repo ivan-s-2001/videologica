@@ -645,3 +645,18 @@
 .question:not(.reveal) .challenge-body.paged-clues.wide-answers .answer-field .tv-option{min-height:3.05cqw;padding:.3cqw .85cqw}
 .question:not(.reveal) .challenge-body.paged-clues.wide-answers .answer-field .tv-option strong{font-size:1.12cqw;line-height:1.15}
 .question:not(.reveal) .challenge-body.paged-clues .clue-symbol{font-size:1.2cqw;line-height:1.17}
+
+/* Возвращаем именно своего игрока, а не создаём дубликат после закрытия браузера. */
+.resume-card{display:grid;gap:8px;padding:13px 15px 10px;background:#dce8dd;border-radius:15px;min-width:0}
+.resume-person{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:10px}
+.resume-person .puppet{width:58px;height:58px;object-fit:contain;background:none;filter:none}
+.resume-person small{display:block;color:#365b49;font-size:12px;font-weight:650;line-height:1.2}
+.resume-person strong{display:block;color:#17252f;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+.phone .resume-card .primary{margin:0;min-height:44px;background:#245747;font-size:15px}
+.phone .resume-card .primary:hover{background:#1d4437}
+.resume-dismiss{border:0;background:transparent;color:#365b49;font-size:13px;font-weight:650;min-height:38px;cursor:pointer}
+.join-phone form[hidden]{display:none}
+#resumeError{color:#8e342b;font-size:13px;font-weight:650}
+#resumeError:empty{display:none}
+.phone .leave-room{border:0;background:#e8e4d7;color:#526063;padding:9px 16px;min-height:44px;font:650 14px/1.2 var(--vl-font);border-radius:8px;margin-top:8px}
+.phone .leave-room:hover{background:#e2d9cb;color:#17252f}

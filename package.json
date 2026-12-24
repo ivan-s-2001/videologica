@@ -14,7 +14,8 @@
     "test:hotspot": "node scripts/test-hotspot-browser.mjs",
     "test:stress": "node scripts/test-stress-browser.mjs",
     "test:avatar": "node scripts/test-avatar-browser.mjs",
-    "test:clues": "node scripts/test-clue-browser.mjs"
+    "test:clues": "node scripts/test-clue-browser.mjs",
+    "test:recovery": "node scripts/test-recovery-browser.mjs"
   },
   "dependencies": {
     "@dicebear/core": "9.4.3",

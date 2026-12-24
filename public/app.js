@@ -4,14 +4,41 @@ import { AVATARS, answerLetter } from "./assets/avatar-roster.js";
 import {visualCluePages} from "./assets/clue-pages.js";
 import {PRESET_LOOKS,HEADS,ACCESSORIES,FACIAL_HAIR,SKINS,HAIRS,SHIRTS,normalizeLook,customAvatarUrl} from "./assets/avatar-options.js";
 const names=AVATARS.map(a=>a.name);
-let token=null,state=null,boot=null,qr=null,packId="",limit=99,interfaceIp="",order=[],selected=[],matches=[],fillDraft=[],ratingDraft=0,hotspotDraft=null,draft="",cluesShown=false,answerPending=false,notice="",source=null,joinAvatar=0,games=[],settingsOpen=false,revealPage="answer",joinLook=null,joinPoll=null,lobbyInfo=null,pollBusy=false,cluePage=0;
+let token=null,state=null,boot=null,qr=null,packId="",limit=99,interfaceIp="",order=[],selected=[],matches=[],fillDraft=[],ratingDraft=0,hotspotDraft=null,draft="",cluesShown=false,answerPending=false,notice="",source=null,joinAvatar=0,games=[],settingsOpen=false,revealPage="answer",joinLook=null,joinPoll=null,lobbyInfo=null,pollBusy=false,cluePage=0,resumeInfo=null;
 const params=new URLSearchParams(location.search), joinPage=location.pathname==="/join";
-let hostMode=!joinPage, reconnecting=false, checkingSession=false, joining=false;
+let hostMode=!joinPage, reconnecting=false, checkingSession=false, joining=false,leaving=false;
 const stored=key=>{try{return sessionStorage.getItem(key)}catch{return null}};
 const save=(key,v)=>{try{sessionStorage.setItem(key,v)}catch{}};
+// Только локальный браузер, одна последняя комната; новая вкладка предлагает, но не навязывает вход.
+const RESUME_KEY="video-player-resume-v1";
+function savedResume(){try{const r=JSON.parse(localStorage.getItem(RESUME_KEY)||"null");return r&&/^[A-F0-9]{6}$/.test(r.code)&&/^[a-f0-9]{48}$/.test(r.token)&&typeof r.id==="string"&&Date.now()-r.savedAt<24*3600000&&Date.now()>=r.savedAt?r:null}catch{return null}}
+function forgetResume(credential){try{const r=savedResume();if(!credential||r?.token===credential)localStorage.removeItem(RESUME_KEY)}catch{}}
+function rememberPlayer(view){
+ if(hostMode||!token||!view.you)return;const me=view.players.find(p=>p.id===view.you);if(!me)return;
+ const prior=savedResume();if(prior?.token===token&&prior.id===me.id&&prior.code===view.code&&Date.now()-prior.savedAt<60000)return;
+ try{localStorage.setItem(RESUME_KEY,JSON.stringify({code:view.code,token,id:me.id,savedAt:Date.now()}))}catch{}
+}
+async function findResume(info){
+ resumeInfo=null;const r=savedResume();if(!r)return;
+ if(r.code!==info.code){forgetResume(r.token);return}
+ const requested=params.get("room")?.toUpperCase();if(requested&&requested!==info.code)return;
+ try{const response=await api("/api/session",null,r.token);
+  if(response.code===info.code&&response.player?.id===r.id)resumeInfo={...response.player,token:r.token,code:r.code};else forgetResume(r.token)
+ }catch(e){if(e.status===401)forgetResume(r.token)}
+}
+async function restorePlayer(){
+ if(!resumeInfo||joining)return;joining=true;const r=resumeInfo,button=$("#resumePlayer");button.disabled=true;notice="";
+ try{const response=await api("/api/session",null,r.token);if(response.code!==r.code||response.player?.id!==r.id)throw Object.assign(Error("Сессия истекла"),{status:401});
+  token=r.token;save("video-player",token);resumeInfo=null;connect();
+ }catch(e){joining=false;if(e.status===401){forgetResume(r.token);resumeInfo=null;$("#resumeCard")?.remove();$("#joinForm").hidden=false;$("#joinError").textContent="Эта сессия завершена. Подключитесь заново."}else{button.disabled=false;$("#resumeError").textContent="Не удалось восстановить связь. Попробуйте ещё раз."}updateJoinAvailability()}
+}
+
 async function api(url,body=null,credential=null){
- const options={cache:"no-store",headers:{...(credential?{Authorization:"Bearer "+credential}:{}),...(body!==null?{"Content-Type":"application/json"}:{})},...(body!==null?{method:"POST",body:JSON.stringify(body)}:{})};
- const r=await fetch(url,options),data=await r.json();if(!r.ok){const e=Error(data.error||"Ошибка сервера");e.status=r.status;throw e}return data;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+ const options={cache:"no-store",signal:controller.signal,headers:{...(credential?{Authorization:"Bearer "+credential}:{}),...(body!==null?{"Content-Type":"application/json"}:{})},...(body!==null?{method:"POST",body:JSON.stringify(body)}:{})};
+ try{
+  const r=await fetch(url,options),data=await r.json();if(!r.ok){const e=Error(data.error||"Ошибка сервера");e.status=r.status;throw e}return data;
+ }catch(e){if(e.name==="AbortError"||e instanceof TypeError)throw Error("Нет связи с компьютером. Проверьте Wi-Fi.");throw e}finally{clearTimeout(timeout)}
 }
 function puppet(n,action="idle",label="",look=null){const avatar=AVATARS[n]??AVATARS[0],pose=["think","ready","cheer","miss"].includes(action)?action:"idle";return `<img class="puppet ${pose}" alt="${esc(label||avatar.name)}" src="${esc(customAvatarUrl(Number(avatar.asset),pose,look))}" draggable="false">`}
 function img(token){if(token.startsWith("@"))return `<img alt="${esc(token.slice(1).replaceAll("-"," "))}" src="/assets/logic/${esc(token.slice(1))}.svg" draggable="false">`;if(token.startsWith("data:image/webp;base64,"))return `<img alt="Фото загадки" src="${esc(token)}" draggable="false">`;return `<span class="clue-symbol">${esc(token)}</span>`}
@@ -137,6 +164,7 @@ function renderHost(){
  if($("#revealDetails"))$("#revealDetails").onclick=()=>{revealPage=revealPage==="details"?"answer":"details";renderHost();$("#revealDetails")?.focus({preventScroll:true})};
  if($("#finish"))$("#finish").onclick=()=>act({type:"finish"});
  if($("#abort"))$("#abort").onclick=()=>{if(confirm("Остановить игру и вернуться в меню?"))act({type:"abort"})};
+ if(reconnecting)for(const b of app.querySelectorAll("#start,#next,#finish,#abort,[data-remove]"))b.disabled=true;
  for(const b of app.querySelectorAll("[data-remove]"))b.onclick=()=>{if(confirm("Убрать игрока из комнаты?"))act({type:"remove",playerId:b.dataset.remove})};
 }
 function openAvatarDialog(){
@@ -182,14 +210,14 @@ function renderJoin(info={avatars:[],code:""}){
  app.className="phone";joining=false;const code=params.get("room")??"",taken=info.avatars??[];
  try{const saved=JSON.parse(stored("video-avatar-draft")??"null");if(saved&&Number.isInteger(saved.avatar)&&PRESET_LOOKS[saved.avatar]){joinAvatar=saved.avatar;joinLook=normalizeLook(joinAvatar,saved.look)}}catch{}
  if(taken.includes(joinAvatar)){joinAvatar=Array.from({length:names.length},(_,i)=>i).find(i=>!taken.includes(i))??0;joinLook=null}
- app.innerHTML=`<section class="join-phone"><div class="phone-brand"><img src="/assets/logo.svg" alt=""><b>Видеологика</b></div><h1>В игру!</h1><p>Введите код с телевизора и выберите героя.</p><form id="joinForm"><label for="code">Код комнаты</label><input id="code" maxlength="6" value="${esc(code)}" placeholder="ABC123" autocapitalize="characters" autocomplete="off" required><label for="name">Твоё имя</label><input id="name" maxlength="24" placeholder="Введите имя" autocomplete="nickname" required><label>Персонаж</label><div class="avatars">${names.map((name,i)=>`<button type="button" aria-pressed="${joinAvatar===i}" class="avatar-choice ${joinAvatar===i?"picked":""}" data-avatar="${i}" ${taken.includes(i)?"disabled":""}>${puppet(i,"",name,joinAvatar===i?joinLook:null)}<span>${esc(name)}</span></button>`).join("")}</div><button type="button" id="customizeAvatar" class="avatar-customize">${joinLook?"Изменить свой образ":"Настроить выбранного героя"}</button><button class="primary">Подключиться →</button><div id="joinAvailability" role="status"></div><div id="joinError" role="status">${esc(notice)}</div></form><dialog class="avatar-dialog" id="avatarDialog" aria-label="Настройка персонажа"></dialog></section>`;
+ app.innerHTML=`<section class="join-phone"><div class="phone-brand"><img src="/assets/logo.svg" alt=""><b>Видеологика</b></div><h1>В игру!</h1><p>Введите код с телевизора и выберите героя.</p>${resumeInfo?`<aside class="resume-card" id="resumeCard"><div class="resume-person">${puppet(resumeInfo.avatar,"idle",resumeInfo.name,resumeInfo.look)}<div><small>Вы уже в этой комнате</small><strong>${esc(resumeInfo.name)}</strong></div></div><button id="resumePlayer" class="primary" type="button">Вернуться в игру</button><button type="button" class="resume-dismiss" id="dismissResume">Другой игрок</button><div id="resumeError" role="status"></div></aside>`:""}<form id="joinForm" ${resumeInfo?"hidden":""}><label for="code">Код комнаты</label><input id="code" maxlength="6" value="${esc(code)}" placeholder="ABC123" autocapitalize="characters" autocomplete="off" required><label for="name">Твоё имя</label><input id="name" maxlength="24" value="${esc(stored("video-player-name-draft")??"")}" placeholder="Введите имя" autocomplete="nickname" required><label>Персонаж</label><div class="avatars">${names.map((name,i)=>`<button type="button" aria-pressed="${joinAvatar===i}" class="avatar-choice ${joinAvatar===i?"picked":""}" data-avatar="${i}" ${taken.includes(i)?"disabled":""}>${puppet(i,"",name,joinAvatar===i?joinLook:null)}<span>${esc(name)}</span></button>`).join("")}</div><button type="button" id="customizeAvatar" class="avatar-customize">${joinLook?"Изменить свой образ":"Настроить выбранного героя"}</button><button class="primary">Подключиться →</button><div id="joinAvailability" role="status"></div><div id="joinError" role="status">${esc(notice)}</div></form><dialog class="avatar-dialog" id="avatarDialog" aria-label="Настройка персонажа"></dialog></section>`;
  app.querySelectorAll("[data-avatar]").forEach(b=>b.onclick=()=>{const next=Number(b.dataset.avatar);if(next!==joinAvatar){joinAvatar=next;joinLook=null}updateJoinAvatar()});
- $("#customizeAvatar").onclick=openAvatarDialog;updateJoinAvailability(info);watchJoin();
- $("#joinForm").onsubmit=async e=>{e.preventDefault();if(joining)return;joining=true;let joined=false;const button=e.currentTarget.querySelector("button.primary");button.disabled=true;try{const result=await api("/api/join",{code:$("#code").value,name:$("#name").value,avatar:joinAvatar,...(joinLook?{look:joinLook}:{})});token=result.token;joined=true;save("video-player",token);notice="";connect();}catch(e){$("#joinError").textContent=e.message;try{updateJoinAvailability(await api("/api/lobby"))}catch{}}finally{if(!joined)joining=false;updateJoinAvailability()}};
+ $("#name").oninput=e=>save("video-player-name-draft",e.target.value);$("#customizeAvatar").onclick=openAvatarDialog;if($("#resumePlayer"))$("#resumePlayer").onclick=restorePlayer;if($("#dismissResume"))$("#dismissResume").onclick=()=>{resumeInfo=null;$("#resumeCard").remove();$("#joinForm").hidden=false;$("#name").focus()};updateJoinAvailability(info);watchJoin();
+ $("#joinForm").onsubmit=async e=>{e.preventDefault();if(joining)return;joining=true;let joined=false;const button=e.currentTarget.querySelector("button.primary");button.disabled=true;try{const result=await api("/api/join",{code:$("#code").value,name:$("#name").value,avatar:joinAvatar,...(joinLook?{look:joinLook}:{})});token=result.token;joined=true;save("video-player-name-draft",$("#name").value);save("video-player",token);notice="";connect();}catch(e){$("#joinError").textContent=e.message;try{updateJoinAvailability(await api("/api/lobby"))}catch{}}finally{if(!joined)joining=false;updateJoinAvailability()}};
 }
 function phoneContent(){
  const me=state.players.find(x=>x.id===state.you);
- if(state.phase==="lobby")return `<div class="wait">${puppet(me?.avatar??0,"cheer",me?.name,me?.look)}<h1>Ты в игре!</h1><p>${esc(me?.name)} · ${esc(state.code)}</p><p>Ждём начала на телевизоре.</p></div>`;
+ if(state.phase==="lobby")return `<div class="wait">${puppet(me?.avatar??0,"cheer",me?.name,me?.look)}<h1>Ты в игре!</h1><p>${esc(me?.name)} · ${esc(state.code)}</p><p>Ждём начала на телевизоре.</p><button id="leaveRoom" class="secondary leave-room" type="button">Выйти из комнаты</button></div>`;
  if(state.phase==="intro")return `<div class="wait"><div class="eyebrow">Раунд</div><h1>${esc(state.modeTitle)}</h1><p>Смотри на ТВ.</p>${state.vip?nextButton("Начать"):''}</div>`;
  if(state.phase==="final")return `<div class="wait">${puppet(me?.avatar??0,"cheer",me?.name,me?.look)}<h1>${me?.score??0}</h1><p>Твои очки</p><p>Итоги на телевизоре.</p></div>`;
  const q=state.question;
@@ -207,8 +235,10 @@ function phoneContent(){
  return `<div class="phone-question" data-input="${q.input}"><div class="eyebrow">${esc(state.modeTitle)} · ${["poll","rating"].includes(q.input)?"Без очков":q.points+" очков"}</div><h1>${esc(q.prompt)}</h1>${q.rows.length&&q.input!=="hotspot"?`<button class="clue-toggle" id="toggleClues">${cluesShown?"Скрыть":"Показать"} подсказки</button>${cluesShown?clueRows(q):""}`:""}${q.input==="order"?"<p>Нажми варианты в правильном порядке.</p>":q.input==="multiple"?"<p>Отметь все подходящие варианты.</p>":""}${input}</div>`
 }
 function renderPhone(){
- const prior=document.activeElement, focusKey=prior?.matches?.("[data-opt]")?["data-opt",prior.dataset.opt]:prior?.matches?.("[data-rating]")?["data-rating",prior.dataset.rating]:prior?.matches?.("[data-match]")?["data-match",prior.dataset.match]:null;
+ const prior=document.activeElement, focusKey=prior?.matches?.("[data-opt]")?["data-opt",prior.dataset.opt]:prior?.matches?.("[data-rating]")?["data-rating",prior.dataset.rating]:prior?.matches?.("[data-match]")?["data-match",prior.dataset.match]:prior?.matches?.("[data-gap]")?["data-gap",prior.dataset.gap]:prior?.matches?.("#answer")?["id","answer"]:null;
+ const caret=prior?.matches?.("input,textarea")&&typeof prior.selectionStart==="number"?[prior.selectionStart,prior.selectionEnd]:null;
  app.className="phone";app.innerHTML=`<header class="phone-strip"><img src="/assets/logo.svg" alt=""><b>Видеологика</b><span>${state.phase==="question"?`<span id="timer">${timerText()}</span>`:state.number?state.number+" / "+state.total:state.code}</span></header><section class="phone-body">${phoneContent()}${notice?`<div role="status" class="notice">${esc(notice)}</div>`:""}</section>`;
+ if($("#leaveRoom"))$("#leaveRoom").onclick=async()=>{if(reconnecting||leaving||!confirm("Выйти из комнаты? Можно подключиться заново."))return;leaving=true;$("#leaveRoom").disabled=true;try{await api("/api/action",{type:"leave"},token);if(state&&leaving)await returnToJoin("Вы вышли из комнаты.")}catch(e){if(state){leaving=false;notice=e.message;renderPhone()}}};
  if($("#next"))$("#next").onclick=()=>act({type:"next",phase:state.phase,roundId:state.roundId});
  if($("#toggleClues"))$("#toggleClues").onclick=()=>{cluesShown=!cluesShown;renderPhone()};
  if($("#answer"))$("#answer").oninput=e=>draft=e.target.value;
@@ -222,13 +252,14 @@ function renderPhone(){
  map.onclick=e=>{const r=image.getBoundingClientRect();if(r.width&&r.height&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)update({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height})};map.onkeydown=e=>{const d={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]}[e.key];if(d){e.preventDefault();const p=hotspotDraft??{x:.5,y:.5};update({x:p.x+d[0],y:p.y+d[1]})}};
  $("#spotSet").onclick=()=>{const x=$("#spotX"),y=$("#spotY");if(x.value!==""&&y.value!==""&&x.checkValidity()&&y.checkValidity())update({x:Number(x.value)/100,y:Number(y.value)/100})};}
  if($("#submit"))$("#submit").onclick=()=>sendAnswer(state.question.input==="hotspot"?hotspotDraft:state.question.input==="rating"?ratingDraft:state.question.input==="match"?matches:state.question.input==="order"?order:selected);
- if(focusKey){const next=[...app.querySelectorAll("["+focusKey[0]+"]")].find(el=>el.getAttribute(focusKey[0])===focusKey[1]);next?.focus({preventScroll:true})}
+ if(reconnecting)for(const button of app.querySelectorAll("#leaveRoom,#next,#submit,[data-opt],[data-rating],#answerForm button,#fillForm button,#spotSet"))button.disabled=true;
+ if(focusKey){const next=[...app.querySelectorAll("["+focusKey[0]+"]")].find(el=>el.getAttribute(focusKey[0])===focusKey[1]);next?.focus({preventScroll:true});if(next&&caret&&typeof next.setSelectionRange==="function")try{next.setSelectionRange(...caret)}catch{}}
 }
-function sendAnswer(value){if(answerPending)return;answerPending=true;renderPhone();act({type:"answer",roundId:state.roundId,value}).catch(()=>{answerPending=false;renderPhone()})}
-async function act(a){try{await api("/api/action",a,token);notice=""}catch(e){notice=e.message;hostMode?renderHost():renderPhone();if(a.type==="answer")throw e}}
+function sendAnswer(value){if(answerPending||reconnecting||!state)return;const round=state.roundId;answerPending=true;renderPhone();act({type:"answer",roundId:round,value}).catch(()=>{if(state?.roundId===round){answerPending=false;renderPhone()}})}
+async function act(a){if(reconnecting){if(a.type==="answer")throw Error("Связь прервалась");return}try{await api("/api/action",a,token);if(state&&(!a.roundId||a.roundId===state.roundId))notice=""}catch(e){if(state&&(!a.roundId||a.roundId===state.roundId)){notice=e.message;hostMode?renderHost():renderPhone()}if(a.type==="answer")throw e}}
 let baseNow=Date.now(),serverNow=Date.now();
 async function returnToJoin(message){
- source?.close();source=null;state=null;token=null;reconnecting=false;answerPending=false;save("video-player","");notice=message;
+ const invalid=token;source?.close();source=null;state=null;token=null;resumeInfo=null;forgetResume(invalid);reconnecting=false;answerPending=false;leaving=false;save("video-player","");notice=message;
  try{renderJoin(await api("/api/lobby"))}catch{renderJoin()}
 }
 async function checkSession(active){
@@ -241,14 +272,14 @@ async function checkSession(active){
 function connect(){
  clearInterval(joinPoll);joinPoll=null;
  if(source)source.close();
- source=new EventSource("/api/events?token="+encodeURIComponent(token));const active=source;source.addEventListener("revoked",()=>{if(source===active&&!hostMode)returnToJoin("Ведущий отключил вас от комнаты. Можно подключиться снова.")});source.onmessage=event=>{if(source!==active)return;const next=JSON.parse(event.data),changed=state?.roundId!==next.roundId||state?.phase!==next.phase;const old=state,recovered=reconnecting;state=next;reconnecting=false;if(notice.startsWith("Связь прервалась"))notice="";baseNow=Date.now();serverNow=state.serverNow;if(changed){revealPage="answer";cluePage=0;order=[];selected=[];matches=[];fillDraft=[];ratingDraft=0;hotspotDraft=null;draft="";cluesShown=false;answerPending=false;notice=""}if(hostMode){if(changed||!old||recovered){renderHost()}else if(state.phase==="lobby"){patchRoster();const count=$("#lobbyCount");if(count)count.textContent=state.players.length+" из 8 участников";const start=$("#start");if(start){start.disabled=state.players.length<2;start.innerHTML=(state.players.length<2?"Ждём игроков":"Начать шоу")+' <svg class="vl-icon"><use href="/assets/icons.svg#i-play"/></svg>'}for(const b of app.querySelectorAll("[data-remove]"))b.onclick=()=>{if(confirm("Убрать игрока из комнаты?"))act({type:"remove",playerId:b.dataset.remove})};}else if(state.phase==="question"){patchRoster();const count=$("#answerCount");if(count)count.textContent=state.players.filter(p=>p.done).length+" / "+state.players.length+" ответили";}}else if(changed||!old||recovered||old.mine!==next.mine||old.phase==="lobby"||old.phase==="reveal"||old.phase==="final"){renderPhone()}if(hostMode&&state.phase==="lobby"&&old?.phase==="final")refreshPacks().then(renderHost);};
- source.onerror=()=>{if(source!==active)return;reconnecting=true;notice="Связь прервалась. Восстанавливаем…";if(state){hostMode?renderHost():renderPhone()}else{app.innerHTML='<div class="loading">Связь прервалась<span>Восстанавливаем подключение…</span></div>';}if(active.readyState===EventSource.CLOSED)checkSession(active)};
+ source=new EventSource("/api/events?token="+encodeURIComponent(token));const active=source;source.addEventListener("revoked",()=>{if(source===active&&!hostMode)returnToJoin(leaving?"Вы вышли из комнаты.":"Ведущий отключил вас от комнаты. Можно подключиться снова.")});source.onmessage=event=>{if(source!==active)return;const next=JSON.parse(event.data),changed=state?.roundId!==next.roundId||state?.phase!==next.phase;const old=state,recovered=reconnecting;state=next;reconnecting=false;rememberPlayer(next);if(recovered||notice.startsWith("Связь прервалась"))notice="";baseNow=Date.now();serverNow=state.serverNow;if(changed){revealPage="answer";cluePage=0;order=[];selected=[];matches=[];fillDraft=[];ratingDraft=0;hotspotDraft=null;draft="";cluesShown=false;answerPending=false;notice=""}if(hostMode){if(changed||!old||recovered){renderHost()}else if(state.phase==="lobby"){patchRoster();const count=$("#lobbyCount");if(count)count.textContent=state.players.length+" из 8 участников";const start=$("#start");if(start){start.disabled=state.players.length<2;start.innerHTML=(state.players.length<2?"Ждём игроков":"Начать шоу")+' <svg class="vl-icon"><use href="/assets/icons.svg#i-play"/></svg>'}for(const b of app.querySelectorAll("[data-remove]"))b.onclick=()=>{if(confirm("Убрать игрока из комнаты?"))act({type:"remove",playerId:b.dataset.remove})};}else if(state.phase==="question"){patchRoster();const count=$("#answerCount");if(count)count.textContent=state.players.filter(p=>p.done).length+" / "+state.players.length+" ответили";}}else if(changed||!old||recovered||old.mine!==next.mine||old.phase==="lobby"||old.phase==="reveal"||old.phase==="final"){renderPhone()}if(hostMode&&state.phase==="lobby"&&old?.phase==="final")refreshPacks().then(renderHost);};
+ source.onerror=()=>{if(source!==active)return;const first=!reconnecting;reconnecting=true;notice="Связь прервалась. Восстанавливаем…";if(state){if(first)hostMode?renderHost():renderPhone()}else{app.innerHTML='<div class="loading">Связь прервалась<span>Восстанавливаем подключение…</span></div>';}if(active.readyState===EventSource.CLOSED)checkSession(active)};
 }
 setInterval(()=>{const el=$("#timer");if(el&&state?.deadline){let n=Math.max(0,Math.ceil((state.deadline-serverNow-(Date.now()-baseNow))/1000));el.textContent=String(n).padStart(2,"0");el.classList.toggle("urgent",n<=5);const bar=$("#countdownBar");if(bar&&state.question){bar.style.transform="scaleX("+Math.max(0,Math.min(1,(state.deadline-serverNow-(Date.now()-baseNow))/(state.question.seconds*1000)))+")";bar.classList.toggle("urgent",n<=5)}}},100)
 async function refreshPacks(){games=(await api("/api/games")).games;if(!games.some(x=>x.id===packId))packId=games[0]?.id??""}
 async function refreshQR(){qr=await api("/api/qr?token="+encodeURIComponent(token)+"&ip="+encodeURIComponent(interfaceIp||"127.0.0.1"))}
 async function main(){
  if(hostMode){try{boot=await api("/api/bootstrap");token=boot.hostToken;games=boot.games;packId=games[0]?.id??"";interfaceIp=boot.addresses[0]??"127.0.0.1";await refreshQR();connect();return}catch{hostMode=false;}}
- const info=await api("/api/lobby");const previous=stored("video-player");if(previous){token=previous;connect()}else renderJoin(info)
+ const info=await api("/api/lobby");const previous=stored("video-player");const requested=params.get("room")?.toUpperCase();if(previous&&(!requested||requested===info.code)){token=previous;connect()}else{await findResume(info);renderJoin(info)}
 }
 main().catch(e=>{app.innerHTML=`<div class="loading">${esc(e.message)}<button onclick="location.reload()">Повторить</button></div>`});

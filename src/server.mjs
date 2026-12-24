@@ -77,7 +77,11 @@ const server=http.createServer(async(req,res)=>{
  if(p==="/api/games"&&req.method==="GET"){json(res,200,{games:meta()});return}
  if(p==="/api/join"&&req.method==="POST"){const b=await body(req);if(String(b.code??"").toUpperCase()!==game.code)throw Error("Неверный код комнаты");const player=game.join(b.name,b.avatar,b.look);broadcast();json(res,200,{token:player.token,id:player.id});return}
  if(p==="/api/action"&&req.method==="POST"){const a=await body(req);game.action(bearer(req),a,getPack);broadcast();json(res,200,{ok:true});return}
- if(p==="/api/session"&&req.method==="GET"){json(res,game.role(bearer(req))?200:401,{valid:!!game.role(bearer(req))});return}
+ if(p==="/api/session"&&req.method==="GET"){
+  const role=game.role(bearer(req));if(!role){json(res,401,{valid:false});return}
+  const me=role.player?game.players.find(p=>p.id===role.player):null;
+  json(res,200,{valid:true,code:game.code,...(me?{player:{id:me.id,name:me.name,avatar:me.avatar,...(me.look?{look:me.look}:{})}}:{})});return
+ }
  if(p==="/api/events"&&req.method==="GET"){
   const token=u.searchParams.get("token")??"";if(!game.role(token)){json(res,401,{error:"Подключитесь повторно"});return}
   if(clients.size>=60){json(res,503,{error:"Слишком много подключений"});return}

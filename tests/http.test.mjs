@@ -20,6 +20,9 @@ test("real HTTP server: password protection, multiple game packs, QR, 5 player a
   assert.equal((await api("/api/logic-editor?id=test-1",b.editorToken))[1].items[0].correct,1);assert.equal((await api("/api/games"))[1].games[1].items,undefined);
   const [,qr]=await api("/api/qr?token="+b.hostToken+"&ip=127.0.0.1");assert(qr.qr.startsWith("data:image/png;base64,"));
   const players=[];for(let i=0;i<5;i++){const [s,p]=await api("/api/join",null,{code:b.code,name:"Игрок "+i,avatar:i});assert.equal(s,200);players.push(p.token)}
+  const [selfStatus,self]=await api("/api/join",null,{code:b.code,name:"Сам вышел",avatar:14});assert.equal(selfStatus,200);
+  const [sessionStatus,session]=await api("/api/session",self.token);assert.equal(sessionStatus,200);assert.equal(session.code,b.code);assert.equal(session.player.id,self.id);assert.equal(session.player.name,"Сам вышел");assert.equal(session.player.token,undefined);
+  assert.equal((await api("/api/action",self.token,{type:"leave",playerId:"someone-else"}))[0],200);assert.equal((await api("/api/session",self.token))[0],401);
   const [extraStatus,extra]=await api("/api/join",null,{code:b.code,name:"Удаляемый",avatar:15});assert.equal(extraStatus,200);
   const revoked=await fetch(base+"/api/events?token="+extra.token);const revReader=revoked.body.getReader();
   await revReader.read();
