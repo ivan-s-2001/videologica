@@ -1,4 +1,4 @@
-name: Publish game catalogue
+name: Публикация библиотеки игр
 on:
   push:
     branches: [main]
@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    name: Сборка библиотеки
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +27,7 @@ jobs:
         with:
           path: site
   deploy:
+    name: Публикация на GitHub Pages
     needs: build
     runs-on: ubuntu-latest
     environment:

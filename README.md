@@ -30,4 +30,6 @@
 - Студия создана для Видеологики в Blender, исходный сценографический скрипт `scripts/render-studio.py`.
 - Код игры новый, не форк Party Pack, Jackbox или OpenPartyGames. Музыка не включена.
 
-Дизайн-система: [Studio & Broadcast](design-system/MASTER.md).
+Дизайн-система: [Редактор и игровая сцена](design-system/MASTER.md).
+
+Контроль качества: [дизайн-навыки и визуальные проверки](design-system/QUALITY.md). Исходный код и исходники ассетов хранятся на GitHub, готовые EXE и контрольные суммы — исключительно в [релизах](https://github.com/ivan-s-2001/videologica/releases).
