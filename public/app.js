@@ -7,7 +7,7 @@ import {PRESET_LOOKS,HEADS,ACCESSORIES,FACIAL_HAIR,SKINS,HAIRS,SHIRTS,normalizeL
 const names=AVATARS.map(a=>a.name);
 let token=null,state=null,boot=null,qr=null,packId="",limit=99,interfaceIp="",order=[],selected=[],matches=[],fillDraft=[],ratingDraft=0,hotspotDraft=null,draft="",cluesShown=false,answerPending=false,notice="",source=null,joinAvatar=0,games=[],settingsOpen=false,revealPage="answer",joinLook=null,joinPoll=null,lobbyInfo=null,pollBusy=false,cluePage=0,resumeInfo=null,creativeVoteDraft=null;
 const params=new URLSearchParams(location.search), joinPage=location.pathname==="/join";
-let hostMode=!joinPage, reconnecting=false, checkingSession=false, joining=false,leaving=false;
+let hostMode=!joinPage, reconnecting=false, checkingSession=false, joining=false,leaving=false,networkBusy=false,networkNotice="";
 const stageAudio=new StageAudio();
 const soundButton=()=>`<button id="sound" aria-label="${stageAudio.enabled?"Выключить звук":"Включить звук"}" title="${stageAudio.enabled?"Выключить звук":"Включить звук"}" aria-pressed="${stageAudio.enabled}"><svg class="vl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9Z" />${stageAudio.enabled?'<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>':'<path d="m16 9 5 6m0-6-5 6"/>'}</svg></button>`;
 const stored=key=>{try{return sessionStorage.getItem(key)}catch{return null}};
@@ -105,7 +105,7 @@ function hostLobby(){
  return `<section class="lobby"><div class="lobby-copy"><div class="eyebrow"><span class="live-dot"></span> Игра готова к эфиру</div><h1>${esc(g?.title??"Видеологика")}</h1><p class="lobby-desc">${esc(g?.description??"Подключите телефоны и начните шоу.")}</p><div class="lobby-summary"><span><svg class="vl-icon"><use href="/assets/icons.svg#i-list-numbers"/></svg>${g?.count??0} заданий в наборе</span><span><svg class="vl-icon"><use href="/assets/icons.svg#i-monitor"/></svg>${g?.theme==="newyear"?"Новогодняя студия":"Универсальная студия"}</span></div>
  <button class="primary" id="start" ${state.players.length<2?"disabled":""}>${state.players.length<2?"Ждём игроков":"Начать шоу"} <svg class="vl-icon"><use href="/assets/icons.svg#i-play"/></svg></button>
  <details id="lobbySettings" ${settingsOpen?"open":""} class="control settings-controls"><summary><svg class="vl-icon"><use href="/assets/icons.svg#i-sliders"/></svg> Настройки игры</summary><label for="pack">Выберите набор</label><select id="pack">${games.map(g=>`<option value="${esc(g.id)}" ${g.id===packId?"selected":""}>${esc(g.title)} · ${g.count} заданий</option>`).join("")}</select>${g?.id==="newyear-2027"?'<label for="length">Количество заданий</label><select id="length"><option value="2">Коротко · 2 на категорию</option><option value="3">Стандарт · 3 на категорию</option><option value="4">Подольше · 4 на категорию</option><option value="99">Все задания</option></select>':''}<div class="links"><a href="/editor" target="_blank" rel="noopener">Открыть редактор ↗</a><button id="refreshGames">Обновить список</button><a href="/assets/logic/illustrations-sources.html" target="_blank" rel="noopener">Авторы графики ↗</a></div><details><summary>Пароль для редактора</summary><code>${esc(boot.editorToken)}</code></details></details>
- </div><div class="join-board"><div class="eyebrow">Подключите телефон</div>${qr?`<img class="qr" src="${qr.qr}" alt="QR код подключения"><p class="join-url">${esc(qr.join)}</p>`:"<p>Готовим QR-код…</p>"}<div class="roomcode">${state.code}</div><p id="lobbyCount">${state.players.length} из 8 участников</p><p class="join-hint">Одна сеть Wi-Fi</p>${boot.addresses.length>1?`<select id="interface" aria-label="Сеть для подключения">${boot.addresses.map(ip=>`<option ${ip===interfaceIp?"selected":""}>${esc(ip)}</option>`).join("")}</select>`:""}</div></section>`
+ </div><div class="join-board"><div class="eyebrow">${interfaceIp==="127.0.0.1"?"Тест на этом ПК":"Подключите телефон"}</div>${qr?`<img class="qr" src="${qr.qr}" alt="QR код подключения"><a class="join-url" href="${esc(qr.join)}" target="_blank" rel="noopener">${esc(qr.join)}</a>`:'<div class="qr-placeholder">QR недоступен</div>'}<div class="roomcode">${state.code}</div><p id="lobbyCount">${state.players.length} из 8 участников</p><p class="join-hint">${interfaceIp==="127.0.0.1"?(boot.addresses.length?"Локальный тест: QR только для этого ПК.":"Нет локальной сети. Подключитесь к Wi-Fi."):"Телефоны и компьютер в одной сети Wi-Fi"}</p><div class="network-controls">${boot.addresses.length?`<select id="interface" aria-label="Сеть для подключения" ${networkBusy?"disabled":""}>${(boot.networks??boot.addresses.map(address=>({address,name:address}))).map(n=>`<option value="${esc(n.address)}" ${n.address===interfaceIp?"selected":""}>${esc(n.name===n.address?n.address:n.name+" · "+n.address)}</option>`).join("")}<option value="127.0.0.1" ${interfaceIp==="127.0.0.1"?"selected":""}>Тест на этом ПК</option></select>`:""}<button id="refreshNetwork" type="button" ${networkBusy?"disabled":""}>${networkBusy?"Проверяем…":"Проверить сеть"}</button></div>${networkNotice?`<p class="network-notice" role="status">${esc(networkNotice)}</p>`:""}</div></section>`
 }
 // Длинный разбор получает собственный кадр: сохраняем крупный ответ, полный текст и игроков.
 function revealRows(q){return `<div class="reveal-answer-row" ${q.input==="hotspot"?'hidden style="display:none"':""}>${state.players.map(p=>`<div class="${["poll","rating"].includes(q.input)?"neutral":p.result?.correct?"yes":"no"}"><b>${esc(p.name)}</b><span>${esc(personalTV(q,p.result?.answer))}</span>${["poll","rating"].includes(q.input)?"":`<i aria-label="${p.result?.correct?"Верно":"Неверно"}">${p.result?.correct?"✓":"–"}</i>`}</div>`).join("")}</div>`}
@@ -182,7 +182,8 @@ function renderHost(){
  if($("#length")){$("#length").value=String(limit);$("#length").onchange=e=>limit=Number(e.target.value)}
  if($("#start"))$("#start").onclick=()=>{settingsOpen=false;act({type:"start",packId,limit})};
  if($("#refreshGames"))$("#refreshGames").onclick=async()=>{await refreshPacks();renderHost()};
- if($("#interface"))$("#interface").onchange=async e=>{interfaceIp=e.target.value;await refreshQR();renderHost()};
+ if($("#interface"))$("#interface").onchange=e=>refreshNetwork(e.target.value);
+ if($("#refreshNetwork"))$("#refreshNetwork").onclick=()=>refreshNetwork();
  if($("#next"))$("#next").onclick=()=>act({type:"next",phase:state.phase,roundId:state.roundId});
  if($("#revealDetails"))$("#revealDetails").onclick=()=>{revealPage=revealPage==="details"?"answer":"details";renderHost();$("#revealDetails")?.focus({preventScroll:true})};
  if($("#finish"))$("#finish").onclick=()=>act({type:"finish"});
@@ -308,9 +309,22 @@ function connect(){
 }
 setInterval(()=>{const el=$("#timer");if(el&&state?.deadline){let n=Math.max(0,Math.ceil((state.deadline-serverNow-(Date.now()-baseNow))/1000));el.textContent=String(n).padStart(2,"0");el.classList.toggle("urgent",n<=5);const bar=$("#countdownBar");if(bar&&state.question){bar.style.transform="scaleX("+Math.max(0,Math.min(1,(state.deadline-serverNow-(Date.now()-baseNow))/((state.phase==="creative-vote"?state.question.voteSeconds:state.question.seconds)*1000)))+")";bar.classList.toggle("urgent",n<=5)}}},100)
 async function refreshPacks(){games=(await api("/api/games")).games;if(!games.some(x=>x.id===packId))packId=games[0]?.id??""}
-async function refreshQR(){qr=await api("/api/qr?token="+encodeURIComponent(token)+"&ip="+encodeURIComponent(interfaceIp||"127.0.0.1"))}
+async function fetchQR(ip){return api("/api/qr?token="+encodeURIComponent(token)+"&ip="+encodeURIComponent(ip||"127.0.0.1"))}
+async function refreshNetwork(requested){
+ if(networkBusy||state?.phase!=="lobby")return;
+ networkBusy=true;networkNotice="";renderHost();
+ try{
+  const fresh=await api("/api/network",null,token);
+  const preferred=requested==="127.0.0.1"||fresh.addresses.includes(requested)?requested:fresh.addresses.includes(interfaceIp)?interfaceIp:fresh.addresses[0]??"127.0.0.1";
+  const next=await fetchQR(preferred);boot.addresses=fresh.addresses;boot.networks=fresh.networks;interfaceIp=preferred;qr=next;
+ }catch(e){networkNotice="Не удалось обновить сеть. Повторите проверку."}
+ finally{networkBusy=false;if(state?.phase==="lobby")renderHost()}
+}
 async function main(){
- if(hostMode){try{boot=await api("/api/bootstrap");token=boot.hostToken;games=boot.games;packId=games[0]?.id??"";interfaceIp=boot.addresses[0]??"127.0.0.1";await refreshQR();connect();return}catch{hostMode=false;}}
+ if(hostMode){
+  try{boot=await api("/api/bootstrap")}catch(e){if(e.status!==403)throw e;hostMode=false}
+  if(hostMode){token=boot.hostToken;games=boot.games;packId=games[0]?.id??"";interfaceIp=boot.addresses[0]??"127.0.0.1";try{qr=await fetchQR(interfaceIp)}catch{networkNotice="Не удалось получить QR. Проверьте сеть."}connect();return}
+ }
  const info=await api("/api/lobby");const previous=stored("video-player");const requested=params.get("room")?.toUpperCase();if(previous&&(!requested||requested===info.code)){token=previous;connect()}else{await findResume(info);renderJoin(info)}
 }
 main().catch(e=>{app.innerHTML=`<div class="loading">${esc(e.message)}<button onclick="location.reload()">Повторить</button></div>`});

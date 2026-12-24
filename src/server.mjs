@@ -6,6 +6,7 @@ import {spawn} from "node:child_process";
 import {randomBytes,timingSafeEqual} from "node:crypto";
 import {isSea,getAsset,getAssetKeys} from "node:sea";
 import QRCode from "qrcode";
+import {networkInfo} from "./network.mjs";
 import {renderAvatar} from './avatar.mjs';
 import {Game,validatePack} from "./engine.mjs";
 import {starter} from "./packs.mjs";
@@ -53,7 +54,8 @@ function loopback(req){
 const bearer=req=>String(req.headers.authorization??"").replace(/^Bearer /,"");
 function editorAuthorized(req){const a=Buffer.from(bearer(req)),b=Buffer.from(editorToken);return a.length===b.length&&timingSafeEqual(a,b)}
 async function body(req,limit=16384){const parts=[];let size=0;for await(const part of req){size+=part.length;if(size>limit)throw Error("Слишком большой файл");parts.push(part)}return JSON.parse(Buffer.concat(parts).toString("utf8"))}
-function addrList(){try{return Array.from(new Set(Object.entries(os.networkInterfaces()).flatMap(([name,list])=>(list??[]).map(a=>({...a,name}))).filter(a=>a&&a.family==="IPv4"&&!a.internal&&!a.address.startsWith("169.254.")).sort((a,b)=>{const rank=n=>/wi.?fi|wireless|беспровод|wlan/i.test(n)?0:/vpn|wireguard|wg\d|hyper-v|vmware|virtual|vethernet|tun|tap/i.test(n)?3:1;return rank(a.name)-rank(b.name)}).map(a=>a.address)))}catch{return []}}
+function currentNetwork(){try{return networkInfo(os.networkInterfaces())}catch{return {addresses:[],networks:[]}}}
+const addrList=()=>currentNetwork().addresses;
 function savePack(p){
  if(builtinIds.has(p.id))throw Error("Скопируйте встроенный набор под новым ID");
  const next=library.filter(x=>x.id!==p.id);next.push(p);const text=JSON.stringify(next);
@@ -73,7 +75,8 @@ const server=http.createServer(async(req,res)=>{
   res.writeHead(200,{"Content-Type":"image/svg+xml; charset=utf-8","Cache-Control":"public, max-age=86400","X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'"});res.end(svg);return;
  }
  if(p==="/api/health"){json(res,200,{ok:true});return}
- if(p==="/api/bootstrap"&&req.method==="GET"){if(!loopback(req)){json(res,403,{error:"Откройте экран на компьютере"});return}json(res,200,{hostToken:game.host,editorToken,code:game.code,addresses:addrList(),games:meta()});return}
+ if(p==="/api/bootstrap"&&req.method==="GET"){if(!loopback(req)){json(res,403,{error:"Откройте экран на компьютере"});return}json(res,200,{hostToken:game.host,editorToken,code:game.code,...currentNetwork(),games:meta()});return}
+ if(p==="/api/network"&&req.method==="GET"){if(!loopback(req)||bearer(req)!==game.host){json(res,403,{error:"Только ТВ"});return}json(res,200,currentNetwork());return}
  if(p==="/api/lobby"&&req.method==="GET"){json(res,200,{code:game.code,phase:game.phase,avatars:game.players.map(x=>x.avatar)});return}
  if(p==="/api/games"&&req.method==="GET"){json(res,200,{games:meta()});return}
  if(p==="/api/join"&&req.method==="POST"){const b=await body(req);if(String(b.code??"").toUpperCase()!==game.code)throw Error("Неверный код комнаты");const player=game.join(b.name,b.avatar,b.look);broadcast();json(res,200,{token:player.token,id:player.id});return}
@@ -91,9 +94,9 @@ const server=http.createServer(async(req,res)=>{
  }
  if(p==="/api/qr"&&req.method==="GET"){
   if(u.searchParams.get("token")!==game.host){json(res,403,{error:"Только ТВ"});return}
-  const address=u.searchParams.get("ip")??addrList()[0]??"127.0.0.1";if(address!=="127.0.0.1"&&!addrList().includes(address))throw Error("Выберите локальный IP");
+  const addresses=addrList(),address=u.searchParams.get("ip")??addresses[0]??"127.0.0.1";if(address!=="127.0.0.1"&&!addresses.includes(address))throw Error("Выберите локальный IP");
   const join="http://"+address+":"+server.address().port+"/join?room="+game.code;
-  json(res,200,{join,qr:await QRCode.toDataURL(join,{margin:2,width:360,errorCorrectionLevel:"M",color:{dark:"#102235",light:"#ffffff"}})});return
+  json(res,200,{join,localOnly:address==="127.0.0.1",qr:await QRCode.toDataURL(join,{margin:2,width:360,errorCorrectionLevel:"M",color:{dark:"#102235",light:"#ffffff"}})});return
  }
  if(p==="/api/logic-editor"){
   if(!editorAuthorized(req)){json(res,401,{error:"Неверный пароль кабинета"});return}
@@ -114,6 +117,6 @@ const server=http.createServer(async(req,res)=>{
 const tick=setInterval(()=>{game.tick();broadcast()},200);tick.unref();
 const pulse=setInterval(()=>{for(const {res} of clients)res.write(": keepalive\n\n")},15000);pulse.unref();
 const portArg=args.find(x=>x.startsWith("--port="));const requested=portArg?Number(portArg.split("=")[1]):Number(process.env.PORT??8787);
-function launch(){const port=server.address().port,url="http://127.0.0.1:"+port;console.log("\nВидеологика — локальная игра\nТВ: "+url+"\nКабинет: "+url+"/editor\nПароль кабинета: "+editorToken+"\nПодключение телефонов: "+addrList().map(ip=>"http://"+ip+":"+port+"/join?room="+game.code).join(" или ")+"\nОстановка: Ctrl+C\n");if(process.platform==="win32"&&!args.includes("--no-open"))spawn("cmd.exe",["/c","start","",url],{detached:true,stdio:"ignore",windowsHide:true}).unref()}
+function launch(){const port=server.address().port,url="http://127.0.0.1:"+port;console.log("\nВидеологика — локальная игра\nТВ: "+url+"\nКабинет: "+url+"/editor\nПароль кабинета: "+editorToken+"\nПодключение телефонов: "+(addrList().map(ip=>"http://"+ip+":"+port+"/join?room="+game.code).join(" или ")||"Нет локальной сети. Подключитесь к Wi-Fi и обновите сеть на экране ТВ.")+"\nОстановка: Ctrl+C\n");if(process.platform==="win32"&&!args.includes("--no-open"))spawn("cmd.exe",["/c","start","",url],{detached:true,stdio:"ignore",windowsHide:true}).unref()}
 server.once("error",e=>{if(e.code==="EADDRINUSE"&&!portArg){server.listen(0,"0.0.0.0",launch)}else{console.error(e.message);process.exit(1)}});
 server.listen(requested,"0.0.0.0",launch);

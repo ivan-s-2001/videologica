@@ -729,3 +729,10 @@
 
 /* Неброский отдельный звук общего экрана. */
 #sound .vl-icon{fill:none}#sound[aria-pressed=true]{color:#176440;background:#d9e8d6}
+/* Сетевой адрес и повторная проверка не смешиваются с кнопкой запуска игры. */
+.join-board .join-url{display:block;color:#34474a;text-decoration:underline;text-underline-offset:.18em}
+.network-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45cqw;max-width:100%;min-width:0}
+.network-controls select{max-width:min(100%,21cqw);font-size:.92cqw;border:0;border-radius:.4cqw;padding:.36cqw .5cqw}
+.network-controls button{border:0;background:transparent;color:#a9362b;font-size:.95cqw;font-weight:700;padding:.36cqw .5cqw;white-space:nowrap}
+.join-board .network-notice{margin:0;color:#a9362b;font-size:.92cqw;max-width:100%}
+.qr-placeholder{width:15.5cqw;height:15.5cqw;display:grid;place-items:center;background:#e8e4d7;color:#505d60;border-radius:1cqw;font-size:1.2cqw}

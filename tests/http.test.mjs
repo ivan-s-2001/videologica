@@ -11,6 +11,7 @@ test("real HTTP server: password protection, multiple game packs, QR, 5 player a
   const base="http://127.0.0.1:"+port;const api=async(url,token,body)=>{const res=await fetch(base+url,{headers:{...(token?{Authorization:"Bearer "+token}:{}),...(body?{"Content-Type":"application/json"}:{})},...(body?{method:"POST",body:JSON.stringify(body)}:{})});return [res.status,await res.json()]};
   const [status,b]=await api("/api/bootstrap");assert.equal(status,200);
   assert.equal((await api("/api/logic-editor"))[0],401);
+  assert.equal((await api("/api/network"))[0],403);const [netStatus,net]=await api("/api/network",b.hostToken);assert.equal(netStatus,200);assert.deepEqual(net.addresses,net.networks.map(n=>n.address));
   assert.equal(await new Promise((resolve,reject)=>http.get(base+"/api/bootstrap",{headers:{Host:"untrusted.example"}},res=>{res.resume();resolve(res.statusCode)}).on("error",reject)),403);
   assert.equal((await api("/api/session"))[0],401);
   assert.equal((await api("/api/session",b.hostToken))[0],200);
@@ -18,7 +19,7 @@ test("real HTTP server: password protection, multiple game packs, QR, 5 player a
   for(let i=1;i<=2;i++){const pack={version:1,id:"test-"+i,title:"Моя игра "+i,description:"",theme:"studio",items:[q]};assert.equal((await api("/api/logic-editor",b.editorToken,pack))[0],200)}
   const [,list]=await api("/api/logic-editor?list=1",b.editorToken);assert.equal(list.games.length,5);assert(list.games.some(x=>x.id==="friends-night"&&x.builtin&&x.count===16));assert(list.games.some(x=>x.id==="videologica-studio-demo"&&x.builtin&&x.count===12));assert.equal(list.games.filter(x=>x.id.startsWith("test-")).length,2);
   assert.equal((await api("/api/logic-editor?id=test-1",b.editorToken))[1].items[0].correct,1);assert.equal((await api("/api/games"))[1].games[1].items,undefined);
-  const [,qr]=await api("/api/qr?token="+b.hostToken+"&ip=127.0.0.1");assert(qr.qr.startsWith("data:image/png;base64,"));
+  const [,qr]=await api("/api/qr?token="+b.hostToken+"&ip=127.0.0.1");assert(qr.qr.startsWith("data:image/png;base64,"));assert.equal(qr.localOnly,true);assert.match(qr.join,/127\.0\.0\.1/);assert.equal((await api("/api/qr?token="+b.hostToken+"&ip=203.0.113.1"))[0],400);
   const players=[];for(let i=0;i<5;i++){const [s,p]=await api("/api/join",null,{code:b.code,name:"Игрок "+i,avatar:i});assert.equal(s,200);players.push(p.token)}
   const [selfStatus,self]=await api("/api/join",null,{code:b.code,name:"Сам вышел",avatar:14});assert.equal(selfStatus,200);
   const [sessionStatus,session]=await api("/api/session",self.token);assert.equal(sessionStatus,200);assert.equal(session.code,b.code);assert.equal(session.player.id,self.id);assert.equal(session.player.name,"Сам вышел");assert.equal(session.player.token,undefined);
