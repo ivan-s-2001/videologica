@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s), app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 import { AVATARS, answerLetter } from "./assets/avatar-roster.js";
 const names=AVATARS.map(a=>a.name);
-let token=null,state=null,boot=null,qr=null,packId="",limit=3,interfaceIp="",order=[],selected=[],matches=[],fillDraft=[],ratingDraft=0,draft="",cluesShown=false,answerPending=false,notice="",source=null,joinAvatar=0,games=[],settingsOpen=false;
+let token=null,state=null,boot=null,qr=null,packId="",limit=99,interfaceIp="",order=[],selected=[],matches=[],fillDraft=[],ratingDraft=0,draft="",cluesShown=false,answerPending=false,notice="",source=null,joinAvatar=0,games=[],settingsOpen=false;
 const params=new URLSearchParams(location.search), joinPage=location.pathname==="/join";
 let hostMode=!joinPage;
 const stored=key=>{try{return sessionStorage.getItem(key)}catch{return null}};
@@ -46,7 +46,7 @@ function hostLobby(){
  const g=games.find(x=>x.id===packId)??games[0];
  return `<section class="lobby"><div class="lobby-copy"><div class="eyebrow"><span class="live-dot"></span> Игра готова к эфиру</div><h1>${esc(g?.title??"Видеологика")}</h1><p class="lobby-desc">${esc(g?.description??"Подключите телефоны и начните шоу.")}</p><div class="lobby-summary"><span><svg class="vl-icon"><use href="/assets/icons.svg#i-list-numbers"/></svg>${g?.count??0} заданий в наборе</span><span><svg class="vl-icon"><use href="/assets/icons.svg#i-monitor"/></svg>${g?.theme==="newyear"?"Новогодняя студия":"Универсальная студия"}</span></div>
  <button class="primary" id="start" ${state.players.length<2?"disabled":""}>${state.players.length<2?"Ждём игроков":"Начать шоу"} <svg class="vl-icon"><use href="/assets/icons.svg#i-play"/></svg></button>
- <details id="lobbySettings" ${settingsOpen?"open":""} class="control settings-controls"><summary><svg class="vl-icon"><use href="/assets/icons.svg#i-sliders"/></svg> Настройки игры</summary><label for="pack">Выберите набор</label><select id="pack">${games.map(g=>`<option value="${esc(g.id)}" ${g.id===packId?"selected":""}>${esc(g.title)} · ${g.count} заданий</option>`).join("")}</select><label for="length">Количество заданий</label><select id="length"><option value="2">Коротко · 2 на категорию</option><option value="3">Стандарт · 3 на категорию</option><option value="4">Подольше · 4 на категорию</option><option value="99">Все задания</option></select><div class="links"><a href="/editor" target="_blank" rel="noopener">Открыть редактор ↗</a><button id="refreshGames">Обновить список</button><a href="/assets/logic/illustrations-sources.html" target="_blank" rel="noopener">Авторы графики ↗</a></div><details><summary>Пароль для редактора</summary><code>${esc(boot.editorToken)}</code></details></details>
+ <details id="lobbySettings" ${settingsOpen?"open":""} class="control settings-controls"><summary><svg class="vl-icon"><use href="/assets/icons.svg#i-sliders"/></svg> Настройки игры</summary><label for="pack">Выберите набор</label><select id="pack">${games.map(g=>`<option value="${esc(g.id)}" ${g.id===packId?"selected":""}>${esc(g.title)} · ${g.count} заданий</option>`).join("")}</select>${g?.id==="newyear-2027"?'<label for="length">Количество заданий</label><select id="length"><option value="2">Коротко · 2 на категорию</option><option value="3">Стандарт · 3 на категорию</option><option value="4">Подольше · 4 на категорию</option><option value="99">Все задания</option></select>':''}<div class="links"><a href="/editor" target="_blank" rel="noopener">Открыть редактор ↗</a><button id="refreshGames">Обновить список</button><a href="/assets/logic/illustrations-sources.html" target="_blank" rel="noopener">Авторы графики ↗</a></div><details><summary>Пароль для редактора</summary><code>${esc(boot.editorToken)}</code></details></details>
  </div><div class="join-board"><div class="eyebrow">Подключите телефон</div>${qr?`<img class="qr" src="${qr.qr}" alt="QR код подключения"><p class="join-url">${esc(qr.join)}</p>`:"<p>Готовим QR-код…</p>"}<div class="roomcode">${state.code}</div><p id="lobbyCount">${state.players.length} из 8 участников</p><p class="join-hint">Одна сеть Wi-Fi</p>${boot.addresses.length>1?`<select id="interface" aria-label="Сеть для подключения">${boot.addresses.map(ip=>`<option ${ip===interfaceIp?"selected":""}>${esc(ip)}</option>`).join("")}</select>`:""}</div></section>`
 }
 function hostContent(){
@@ -90,7 +90,7 @@ function renderHost(){
  }
  $("#full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
  if($("#lobbySettings"))$("#lobbySettings").ontoggle=e=>{settingsOpen=e.target.open};
- if($("#pack"))$("#pack").onchange=e=>{packId=e.target.value;limit=games.find(g=>g.id===packId)?.builtin?3:99;renderHost()};
+ if($("#pack"))$("#pack").onchange=e=>{packId=e.target.value;limit=packId==="newyear-2027"?3:99;renderHost()};
  if($("#length")){$("#length").value=String(limit);$("#length").onchange=e=>limit=Number(e.target.value)}
  if($("#start"))$("#start").onclick=()=>{settingsOpen=false;act({type:"start",packId,limit})};
  if($("#refreshGames"))$("#refreshGames").onclick=async()=>{await refreshPacks();renderHost()};

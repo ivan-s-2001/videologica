@@ -9,7 +9,8 @@
     "build:exe": "node scripts/build-sea.mjs",
     "test:exe": "node scripts/smoke-exe.mjs",
     "pages": "node scripts/build-pages.mjs",
-    "test:visual": "node scripts/test-browser.mjs"
+    "test:visual": "node scripts/test-browser.mjs",
+    "test:mechanics": "node scripts/test-mechanics-browser.mjs"
   },
   "dependencies": {
     "qrcode": "^1.5.4"

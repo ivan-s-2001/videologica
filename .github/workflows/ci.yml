@@ -23,12 +23,16 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Проверка экранов телевизора, телефонов и редактора
         run: npm run test:visual
+      - name: Проверка новых механик, переподключения и редактора
+        run: npm run test:mechanics
       - name: Сохранение скриншотов проверки
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Videologica-visual-audit
-          path: dist/visual-audit/
+          path: |
+            dist/visual-audit/
+            dist/mechanics/
           if-no-files-found: warn
   windows:
     name: Сборка и проверка EXE

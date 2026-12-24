@@ -8,6 +8,7 @@ import {isSea,getAsset,getAssetKeys} from "node:sea";
 import QRCode from "qrcode";
 import {Game,validatePack} from "./engine.mjs";
 import {starter} from "./packs.mjs";
+import studioDemo from "../packs/community/studio-demo.json" with {type:"json"};
 const args=process.argv.slice(2);
 const dataDir=path.resolve(process.env.VIDEOLOGICA_DATA??(process.platform==="win32"?path.join(process.env.LOCALAPPDATA??os.homedir(),"Videologica"):path.join(os.homedir(),".local","share","videologica")));
 const publicDir=path.resolve("public");
@@ -20,7 +21,8 @@ const asset=(key)=>{
 };
 const catalog=JSON.parse(asset("assets/logic/catalog.json").toString("utf8"));
 const knownAssets=new Set(catalog.map(x=>x.slug));
-const game=new Game(), builtin=validatePack(starter,{assets:knownAssets});
+const game=new Game(), builtin=validatePack(starter,{assets:knownAssets}),demo=validatePack(studioDemo,{assets:knownAssets});
+const builtins=[demo,builtin],builtinIds=new Set(builtins.map(p=>p.id));
 fs.mkdirSync(dataDir,{recursive:true});
 const editorTokenFile=path.join(dataDir,"editor-token");
 let editorToken;
@@ -28,8 +30,8 @@ try{editorToken=fs.readFileSync(editorTokenFile,"utf8").trim();if(!/^[a-f0-9]{24
 const gamesFile=path.join(dataDir,"games.json");
 let library=[];
 try{if(fs.existsSync(gamesFile)){const raw=JSON.parse(fs.readFileSync(gamesFile,"utf8"));library=raw.map(p=>validatePack(p,{assets:knownAssets}));}}catch(e){console.error("Не удалось прочитать библиотеку, исходный файл сохранён:",e.message);process.exit(1)}
-const allGames=()=>[builtin,...library];
-const meta=()=>allGames().map(p=>({id:p.id,title:p.title,description:p.description,theme:p.theme,count:p.items.length,builtin:p.id===builtin.id}));
+const allGames=()=>[...builtins,...library.filter(p=>!builtinIds.has(p.id))];
+const meta=()=>allGames().map(p=>({id:p.id,title:p.title,description:p.description,theme:p.theme,count:p.items.length,builtin:builtinIds.has(p.id)}));
 const getPack=id=>allGames().find(p=>p.id===id);
 const clients=new Set();
 let lastRev=game.revision;
@@ -44,7 +46,7 @@ function editorAuthorized(req){const a=Buffer.from(bearer(req)),b=Buffer.from(ed
 async function body(req,limit=16384){const parts=[];let size=0;for await(const part of req){size+=part.length;if(size>limit)throw Error("Слишком большой файл");parts.push(part)}return JSON.parse(Buffer.concat(parts).toString("utf8"))}
 function addrList(){try{return Array.from(new Set(Object.entries(os.networkInterfaces()).flatMap(([name,list])=>(list??[]).map(a=>({...a,name}))).filter(a=>a&&a.family==="IPv4"&&!a.internal&&!a.address.startsWith("169.254.")).sort((a,b)=>{const rank=n=>/wi.?fi|wireless|беспровод|wlan/i.test(n)?0:/vpn|wireguard|wg\d|hyper-v|vmware|virtual|vethernet|tun|tap/i.test(n)?3:1;return rank(a.name)-rank(b.name)}).map(a=>a.address)))}catch{return []}}
 function savePack(p){
- if(p.id===builtin.id)throw Error("Скопируйте встроенный набор под новым ID");
+ if(builtinIds.has(p.id))throw Error("Скопируйте встроенный набор под новым ID");
  const next=library.filter(x=>x.id!==p.id);next.push(p);const text=JSON.stringify(next);
  if(next.length>100||Buffer.byteLength(text)>40*1024*1024)throw Error("Локальная библиотека заполнена");
  const temp=gamesFile+".tmp";fs.writeFileSync(temp,text,{mode:0o600});fs.renameSync(temp,gamesFile);library=next;
@@ -76,7 +78,7 @@ const server=http.createServer(async(req,res)=>{
   if(!editorAuthorized(req)){json(res,401,{error:"Неверный пароль кабинета"});return}
   if(req.method==="GET"){
    if(u.searchParams.has("list")){json(res,200,{games:meta()});return}
-   const requested=u.searchParams.get("id"),pack=requested?getPack(requested):library.at(-1)??builtin;
+   const requested=u.searchParams.get("id"),pack=requested?getPack(requested):library.at(-1)??demo;
    if(!pack){json(res,404,{error:"Игра не найдена"});return}json(res,200,pack);return
   }
   if(req.method==="POST"){const pack=validatePack(await body(req,4*1024*1024),{assets:knownAssets});savePack(pack);json(res,200,{ok:true,id:pack.id,count:pack.items.length});return}

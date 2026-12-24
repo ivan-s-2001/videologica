@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "id": "videologica-studio-demo",
+  "title": "Пробный эфир",
+  "description": "Универсальная игра на компанию: логика, ребусы, неожиданная эрудиция и мнения друзей. По одному примеру каждого способа ответа.",
+  "theme": "studio",
+  "roundTitles": {
+    "rebus": "Разогрев",
+    "common": "Связи",
+    "odd": "Взгляни внимательнее",
+    "phrase": "Игра слов",
+    "logic": "Последний вопрос"
+  },
+  "items": [
+    {
+      "id": "demo-choice",
+      "mode": "rebus",
+      "input": "choice",
+      "prompt": "Какой фильм зашифрован?",
+      "rows": [
+        [
+          "@gem-stone",
+          "+",
+          "@hand"
+        ]
+      ],
+      "options": [
+        "Бриллиантовая рука",
+        "Золотой телёнок",
+        "Любовь и голуби",
+        "Служебный роман"
+      ],
+      "correct": 0,
+      "explanation": "Бриллиант и рука.",
+      "seconds": 25,
+      "points": 100
+    },
+    {
+      "id": "demo-true",
+      "mode": "rebus",
+      "input": "boolean",
+      "prompt": "У осьминога три сердца?",
+      "rows": [],
+      "options": [
+        "Верно",
+        "Неверно"
+      ],
+      "correct": 0,
+      "explanation": "Два сердца снабжают кровью жабры, третье — остальное тело.",
+      "seconds": 20,
+      "points": 100
+    },
+    {
+      "id": "demo-many",
+      "mode": "odd",
+      "input": "multiple",
+      "prompt": "Какие слова одинаково читаются в обе стороны?",
+      "rows": [],
+      "options": [
+        "Топот",
+        "Караул",
+        "Радар",
+        "Казак",
+        "Диван",
+        "Мороз"
+      ],
+      "correctChoices": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Топот, радар и казак — палиндромы.",
+      "seconds": 35,
+      "points": 150
+    },
+    {
+      "id": "demo-text",
+      "mode": "common",
+      "input": "text",
+      "prompt": "Какое слово объединяет эти предметы?",
+      "rows": [
+        [
+          "@deciduous-tree",
+          "@open-book",
+          "@tear-off-calendar"
+        ]
+      ],
+      "acceptedTexts": [
+        "лист",
+        "листья",
+        "листок"
+      ],
+      "options": [],
+      "explanation": "У дерева есть лист, в книге и календаре — листы.",
+      "seconds": 35,
+      "points": 150
+    },
+    {
+      "id": "demo-pairs",
+      "mode": "common",
+      "input": "match",
+      "prompt": "Соедини столицу и страну.",
+      "rows": [],
+      "options": [
+        "Рим",
+        "Токио",
+        "Каир",
+        "Оттава"
+      ],
+      "matchOptions": [
+        "Италия",
+        "Япония",
+        "Египет",
+        "Канада"
+      ],
+      "correctMatch": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Каждая пара — столица и её страна.",
+      "seconds": 45,
+      "points": 180
+    },
+    {
+      "id": "demo-order",
+      "mode": "logic",
+      "input": "order",
+      "prompt": "Расположи планеты от Солнца к внешней границе.",
+      "rows": [],
+      "options": [
+        "Земля",
+        "Меркурий",
+        "Марс",
+        "Венера"
+      ],
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explanation": "Меркурий, Венера, Земля, Марс.",
+      "seconds": 40,
+      "points": 200
+    },
+    {
+      "id": "demo-finish",
+      "mode": "phrase",
+      "input": "fill",
+      "prompt": "Восстанови пословицу.",
+      "rows": [],
+      "options": [],
+      "segments": [
+        "Без ",
+        " не вытащишь и ",
+        " из пруда."
+      ],
+      "gaps": [
+        [
+          "труда"
+        ],
+        [
+          "рыбку",
+          "рыбу"
+        ]
+      ],
+      "explanation": "Без труда не вытащишь и рыбку из пруда.",
+      "seconds": 40,
+      "points": 180
+    },
+    {
+      "id": "demo-number",
+      "mode": "logic",
+      "input": "number",
+      "prompt": "Сколько минут в трёх полных сутках?",
+      "rows": [
+        [
+          "@alarm-clock",
+          "×",
+          "3"
+        ]
+      ],
+      "targetNumber": 4320,
+      "options": [],
+      "explanation": "3 × 24 × 60 = 4320 минут.",
+      "seconds": 30,
+      "points": 200
+    },
+    {
+      "id": "demo-poll",
+      "mode": "logic",
+      "input": "poll",
+      "prompt": "Какую суперспособность ты бы выбрал на один день?",
+      "rows": [],
+      "options": [
+        "Телепортация",
+        "Понимать животных",
+        "Останавливать время",
+        "Невидимость",
+        "Всё помнить"
+      ],
+      "explanation": "Обсудите результат: у каждой способности есть свои сюрпризы.",
+      "seconds": 30,
+      "points": 0
+    },
+    {
+      "id": "demo-rating",
+      "mode": "logic",
+      "input": "rating",
+      "prompt": "Насколько мы готовы сыграть ещё один раунд?",
+      "rows": [],
+      "options": [],
+      "explanation": "Сравним настроения компании.",
+      "seconds": 25,
+      "points": 0
+    }
+  ]
+}
