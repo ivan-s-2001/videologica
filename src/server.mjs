@@ -6,6 +6,7 @@ import {spawn} from "node:child_process";
 import {randomBytes,timingSafeEqual} from "node:crypto";
 import {isSea,getAsset,getAssetKeys} from "node:sea";
 import QRCode from "qrcode";
+import {renderAvatar} from './avatar.mjs';
 import {Game,validatePack} from "./engine.mjs";
 import {starter} from "./packs.mjs";
 import studioDemo from "../packs/community/studio-demo.json" with {type:"json"};
@@ -63,11 +64,18 @@ const server=http.createServer(async(req,res)=>{
  try{
  const u=new URL(req.url,"http://local"),p=u.pathname;
  if(req.method!=="GET"&&req.headers.origin){let origin;try{origin=new URL(req.headers.origin).host}catch{throw Error("Неверный origin")};if(origin!==req.headers.host){json(res,403,{error:"Только локальная игра"});return}}
+ if(p==="/api/avatar.svg"&&req.method==="GET"){
+  const base=u.searchParams.get("base"),pose=u.searchParams.get("pose");
+  if(!/^(?:[0-9]|1[0-5])$/.test(base??"")||[...u.searchParams.keys()].length!==8)throw Error("Некорректный персонаж");
+  const raw=Object.fromEntries([...u.searchParams].filter(([key])=>key!=="base"&&key!=="pose"));
+  const svg=renderAvatar(Number(base),pose,raw);
+  res.writeHead(200,{"Content-Type":"image/svg+xml; charset=utf-8","Cache-Control":"public, max-age=86400","X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'"});res.end(svg);return;
+ }
  if(p==="/api/health"){json(res,200,{ok:true});return}
  if(p==="/api/bootstrap"&&req.method==="GET"){if(!loopback(req)){json(res,403,{error:"Откройте экран на компьютере"});return}json(res,200,{hostToken:game.host,editorToken,code:game.code,addresses:addrList(),games:meta()});return}
  if(p==="/api/lobby"&&req.method==="GET"){json(res,200,{code:game.code,phase:game.phase,avatars:game.players.map(x=>x.avatar)});return}
  if(p==="/api/games"&&req.method==="GET"){json(res,200,{games:meta()});return}
- if(p==="/api/join"&&req.method==="POST"){const b=await body(req);if(String(b.code??"").toUpperCase()!==game.code)throw Error("Неверный код комнаты");const player=game.join(b.name,b.avatar);broadcast();json(res,200,{token:player.token,id:player.id});return}
+ if(p==="/api/join"&&req.method==="POST"){const b=await body(req);if(String(b.code??"").toUpperCase()!==game.code)throw Error("Неверный код комнаты");const player=game.join(b.name,b.avatar,b.look);broadcast();json(res,200,{token:player.token,id:player.id});return}
  if(p==="/api/action"&&req.method==="POST"){const a=await body(req);game.action(bearer(req),a,getPack);broadcast();json(res,200,{ok:true});return}
  if(p==="/api/session"&&req.method==="GET"){json(res,game.role(bearer(req))?200:401,{valid:!!game.role(bearer(req))});return}
  if(p==="/api/events"&&req.method==="GET"){

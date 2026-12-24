@@ -1,8 +1,9 @@
 const $=s=>document.querySelector(s), app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 import { AVATARS, answerLetter } from "./assets/avatar-roster.js";
+import {PRESET_LOOKS,HEADS,ACCESSORIES,FACIAL_HAIR,SKINS,HAIRS,SHIRTS,normalizeLook,customAvatarUrl} from "./assets/avatar-options.js";
 const names=AVATARS.map(a=>a.name);
-let token=null,state=null,boot=null,qr=null,packId="",limit=99,interfaceIp="",order=[],selected=[],matches=[],fillDraft=[],ratingDraft=0,hotspotDraft=null,draft="",cluesShown=false,answerPending=false,notice="",source=null,joinAvatar=0,games=[],settingsOpen=false,revealPage="answer";
+let token=null,state=null,boot=null,qr=null,packId="",limit=99,interfaceIp="",order=[],selected=[],matches=[],fillDraft=[],ratingDraft=0,hotspotDraft=null,draft="",cluesShown=false,answerPending=false,notice="",source=null,joinAvatar=0,games=[],settingsOpen=false,revealPage="answer",joinLook=null,joinPoll=null,lobbyInfo=null,pollBusy=false;
 const params=new URLSearchParams(location.search), joinPage=location.pathname==="/join";
 let hostMode=!joinPage, reconnecting=false, checkingSession=false, joining=false;
 const stored=key=>{try{return sessionStorage.getItem(key)}catch{return null}};
@@ -11,7 +12,7 @@ async function api(url,body=null,credential=null){
  const options={cache:"no-store",headers:{...(credential?{Authorization:"Bearer "+credential}:{}),...(body!==null?{"Content-Type":"application/json"}:{})},...(body!==null?{method:"POST",body:JSON.stringify(body)}:{})};
  const r=await fetch(url,options),data=await r.json();if(!r.ok){const e=Error(data.error||"Ошибка сервера");e.status=r.status;throw e}return data;
 }
-function puppet(n,action="idle",label=""){const avatar=AVATARS[n]??AVATARS[0],pose=["think","ready","cheer","miss"].includes(action)?action:"idle";return `<img class="puppet ${pose}" alt="${esc(label||avatar.name)}" src="/assets/characters/${avatar.asset}-${pose}.svg" draggable="false">`}
+function puppet(n,action="idle",label="",look=null){const avatar=AVATARS[n]??AVATARS[0],pose=["think","ready","cheer","miss"].includes(action)?action:"idle";return `<img class="puppet ${pose}" alt="${esc(label||avatar.name)}" src="${esc(customAvatarUrl(Number(avatar.asset),pose,look))}" draggable="false">`}
 function img(token){if(token.startsWith("@"))return `<img alt="${esc(token.slice(1).replaceAll("-"," "))}" src="/assets/logic/${esc(token.slice(1))}.svg" draggable="false">`;if(token.startsWith("data:image/webp;base64,"))return `<img alt="Фото загадки" src="${esc(token)}" draggable="false">`;return `<span class="clue-symbol">${esc(token)}</span>`}
 function clueRows(q){return `<div class="clues ${q.rows.length>1?"multi-row":""} ${q.mode==="odd"?"odd":""}">${q.rows.map((row,ri)=>`<div class="clue-line">${row.map((t,i)=>`<div class="clue-token">${img(t)}${q.mode==="odd"?`<small>${i+1}</small>`:""}</div>`).join("")}</div>`).join("")}</div>`}
 const correct=q=>q.input==="hotspot"?"Правильная область":q.input==="fill"?q.segments.map((x,i)=>x+(q.gaps[i]?.[0]??"")).join(""):q.input==="rating"?"Оценки приняты":q.input==="match"?q.correctMatch.map((x,i)=>answerLetter(i)+" — "+(x+1)).join(" · "):q.input==="poll"?"Голоса приняты":q.input==="text"?q.acceptedTexts.join(" / "):q.input==="number"?String(q.targetNumber):q.input==="order"?q.correctOrder.map(x=>q.options[x]).join(" → "):q.input==="multiple"?q.correctChoices.map(x=>q.options[x]).join(" · "):q.options[q.correct];
@@ -51,7 +52,7 @@ function challengeBody(q,reveal=false){
  const size=q.rows.length>3?"crowded":q.rows.length>1?"multi":q.rows.some(r=>r.length>6)?"wide":"";
  return `<div class="challenge-body ${hasArt?"has-art":"no-art"} ${picture?"visual-choices":""} ${open?"open-task":""} ${size} ${lengthy?"wide-answers":""}" data-input="${q.input}">${hasArt?`<div class="challenge-art">${clueRows(q)}</div>`:""}${optionsTV(q,reveal)}</div>`
 }
-function scoreboard(reveal=false){return `<div class="roster" style="--count:${Math.max(state.players.length,2)}">${state.players.map(p=>`<div data-player="${esc(p.id)}" class="contestant ${p.done?"is-done":""} ${p.result?.correct?"is-correct":""}">${puppet(p.avatar,p.result?(p.result.correct===null?"idle":p.result.correct?"cheer":"miss"):state.phase==="question"?(p.done?"ready":"think"):"idle",p.name)}<div class="desk"><span>${esc(p.name)}</span>${state.phase==="lobby"?"":`<b>${p.score}${reveal&&p.result?.points?`<small>+${p.result.points}</small>`:""}</b>`}</div>${state.phase==="question"?`<div class="status-light ${p.done?"ready":""}" role="img" aria-label="${p.done?"Ответ принят":"Ждём ответ"}"></div>`:state.phase==="lobby"?`<button class="remove-player" data-remove="${esc(p.id)}" aria-label="Убрать ${esc(p.name)}">×</button>`:""}</div>`).join("")}</div>`}
+function scoreboard(reveal=false){return `<div class="roster" style="--count:${Math.max(state.players.length,2)}">${state.players.map(p=>`<div data-player="${esc(p.id)}" class="contestant ${p.done?"is-done":""} ${p.result?.correct?"is-correct":""}">${puppet(p.avatar,p.result?(p.result.correct===null?"idle":p.result.correct?"cheer":"miss"):state.phase==="question"?(p.done?"ready":"think"):"idle",p.name,p.look)}<div class="desk"><span>${esc(p.name)}</span>${state.phase==="lobby"?"":`<b>${p.score}${reveal&&p.result?.points?`<small>+${p.result.points}</small>`:""}</b>`}</div>${state.phase==="question"?`<div class="status-light ${p.done?"ready":""}" role="img" aria-label="${p.done?"Ответ принят":"Ждём ответ"}"></div>`:state.phase==="lobby"?`<button class="remove-player" data-remove="${esc(p.id)}" aria-label="Убрать ${esc(p.name)}">×</button>`:""}</div>`).join("")}</div>`}
 function nextButton(label){return `<button class="primary next" id="next">${label} <span>→</span></button>`}
 const timerText=()=>String(Math.max(0,Math.ceil(((state?.deadline??serverNow)-serverNow-(Date.now()-baseNow))/1000))).padStart(2,"0");
 function hostLobby(){
@@ -76,7 +77,7 @@ function hostContent(){
  if(state.phase==="intro")return `<section class="intro"><div class="eyebrow">Раунд · ${state.number} / ${state.total}</div><h1>${esc(state.modeTitle)}</h1><div class="intro-art" data-mode="${esc(state.mode)}" aria-hidden="true">${(({rebus:["film-frames","film-projector"],common:["key","calendar","feather"],odd:["lemon","carrot","coin"],phrase:["open-book","ribbon"],logic:["chess-pawn","compass","coin"]})[state.mode]??["gem-stone","hand"]).map((asset,i)=>`<span class="intro-print print-${i}"><img src="/assets/logic/${asset}.svg" alt=""></span>`).join("")}</div><p>Смотрите на большой экран. Ответы отправляйте с телефона.</p>${nextButton("Начать раунд")}</section>`;
  if(state.phase==="final"){
   const ranks=[...state.players].sort((a,b)=>b.score-a.score),winnerCount=ranks.filter(p=>p.score===ranks[0]?.score).length,single=winnerCount===1;
-  const rank=(p,i)=>{const place=ranks.findIndex(r=>r.score===p.score)+1,winning=place===1;return `<div class="rank ${winning?"winner":""}"><strong class="place">${place}<small>место</small></strong><div class="rank-portrait">${puppet(p.avatar,winning?"cheer":"idle",p.name)}</div><div class="rank-info"><b>${esc(p.name)}</b><span>${p.score} очков</span></div></div>`};
+  const rank=(p,i)=>{const place=ranks.findIndex(r=>r.score===p.score)+1,winning=place===1;return `<div class="rank ${winning?"winner":""}"><strong class="place">${place}<small>место</small></strong><div class="rank-portrait">${puppet(p.avatar,winning?"cheer":"idle",p.name,p.look)}</div><div class="rank-info"><b>${esc(p.name)}</b><span>${p.score} очков</span></div></div>`};
   return `<section class="final ${single?"single-winner":"multi-winner"}"><div class="final-heading"><div class="eyebrow">Финал игры</div><h1>${single?"У нас победитель!":winnerCount===ranks.length?"Победили все!":"У нас несколько победителей!"}</h1></div>${single?`<div class="podium single"><div class="winner-stage">${rank(ranks[0],0)}</div><div class="ranking-list">${ranks.slice(1).map((p,i)=>rank(p,i+1)).join("")}</div></div>`:`<div class="podium shared" style="--rank-cols:${Math.min(4,Math.max(2,ranks.length))}">${ranks.map(rank).join("")}</div>`}<button class="primary" id="finish">В меню</button></section>`;
  }
  const q=state.question;if(!q)return "<p>Загрузка…</p>";
@@ -123,18 +124,59 @@ function renderHost(){
  if($("#abort"))$("#abort").onclick=()=>{if(confirm("Остановить игру и вернуться в меню?"))act({type:"abort"})};
  for(const b of app.querySelectorAll("[data-remove]"))b.onclick=()=>{if(confirm("Убрать игрока из комнаты?"))act({type:"remove",playerId:b.dataset.remove})};
 }
+function openAvatarDialog(){
+ const dialog=$("#avatarDialog");let draft={...PRESET_LOOKS[joinAvatar],...joinLook};
+ const select=(key,label,values)=>`<label class="avatar-field">${label}<select data-feature="${key}">${values.map(([value,name])=>`<option value="${value}" ${draft[key]===value?"selected":""}>${esc(name)}</option>`).join("")}</select></label>`;
+ const colors=(key,label,values)=>`<fieldset class="avatar-colors" data-color-group="${key}"><legend>${label}</legend><div class="avatar-swatches">${values.map(([value,name])=>`<button type="button" class="avatar-swatch" data-color="${key}" data-value="${value}" aria-label="${esc(label+": "+name)}" aria-pressed="${draft[key]===value}" style="--swatch:#${value}"></button>`).join("")}</div></fieldset>`;
+ dialog.innerHTML=`<div class="avatar-dialog-top"><h2>Свой персонаж</h2><button class="avatar-close" id="avatarCancel" type="button" aria-label="Закрыть">×</button></div><div class="avatar-preview"><div id="avatarPreview">${puppet(joinAvatar,"cheer","Предпросмотр",normalizeLook(joinAvatar,draft))}</div><div><strong>Твой герой</strong><small>Та же внешность во всех раундах</small><button type="button" class="avatar-random" id="avatarRandom">Случайный образ</button></div></div><div class="avatar-fields">${select("head","Причёска и головной убор",HEADS)}${select("accessory","Очки и аксессуары",ACCESSORIES)}${select("beard","Борода и усы",FACIAL_HAIR)}${colors("skin","Оттенок кожи",SKINS)}${colors("hair","Цвет волос",HAIRS)}${colors("shirt","Цвет одежды",SHIRTS)}</div><div class="avatar-dialog-actions"><button type="button" id="avatarReset" class="secondary">Сбросить</button><button type="button" id="avatarApply" class="primary">Выбрать героя</button></div>`;
+ const refresh=()=>{
+  $("#avatarPreview img").src=customAvatarUrl(joinAvatar,"cheer",normalizeLook(joinAvatar,draft));
+  const hair=dialog.querySelector('[data-color-group="hair"]');hair.hidden=["noHair1","hatBeanie","hatHip","hijab","turban","bear"].includes(draft.head)&&draft.beard==="none";
+  for(const el of dialog.querySelectorAll("[data-feature]"))el.value=draft[el.dataset.feature];
+  for(const el of dialog.querySelectorAll("[data-color]"))el.setAttribute("aria-pressed",String(draft[el.dataset.color]===el.dataset.value));
+ };
+ for(const el of dialog.querySelectorAll("[data-feature]"))el.onchange=()=>{draft[el.dataset.feature]=el.value;refresh()};
+ for(const el of dialog.querySelectorAll("[data-color]"))el.onclick=()=>{draft[el.dataset.color]=el.dataset.value;refresh()};
+ $("#avatarReset").onclick=()=>{draft={...PRESET_LOOKS[joinAvatar]};refresh()};
+ $("#avatarRandom").onclick=()=>{const pick=xs=>xs[Math.floor(Math.random()*xs.length)][0];draft={head:pick(HEADS),accessory:pick(ACCESSORIES),beard:Math.random()<.25?pick(FACIAL_HAIR):"none",skin:pick(SKINS),hair:pick(HAIRS),shirt:pick(SHIRTS)};refresh()};
+ $("#avatarCancel").onclick=()=>dialog.close();
+ $("#avatarApply").onclick=()=>{joinLook=normalizeLook(joinAvatar,draft);dialog.close();updateJoinAvatar()};
+ refresh();dialog.showModal();
+}
+function updateJoinAvailability(info=lobbyInfo){
+ if(!info||!$("#joinForm"))return;lobbyInfo=info;
+ const taken=info.avatars??[],locked=info.phase&&info.phase!=="lobby",full=taken.length>=8;
+ for(const b of app.querySelectorAll("[data-avatar]"))b.disabled=taken.includes(Number(b.dataset.avatar));
+ const unavailable=taken.includes(joinAvatar);
+ $("#customizeAvatar").disabled=unavailable||locked||full;
+ $("#joinForm button.primary").disabled=joining||unavailable||locked||full;
+ const hint=$("#joinAvailability");if(hint)hint.textContent=locked?"Игра уже началась. Можно подключиться после завершения.":full?"Комната заполнена.":unavailable?"Этот герой уже занят. Выбери другого.":"";
+}
+function watchJoin(){
+ clearInterval(joinPoll);joinPoll=setInterval(async()=>{if(!$("#joinForm")){clearInterval(joinPoll);joinPoll=null;return}if(pollBusy)return;pollBusy=true;try{const info=await api("/api/lobby");updateJoinAvailability(info)}catch{}finally{pollBusy=false}},1800);
+}
+function updateJoinAvatar(){
+ for(const b of app.querySelectorAll("[data-avatar]")){
+  const picked=Number(b.dataset.avatar)===joinAvatar;b.classList.toggle("picked",picked);b.setAttribute("aria-pressed",String(picked));
+  b.querySelector("img").src=customAvatarUrl(Number(b.dataset.avatar),"idle",picked?joinLook:null);
+ }
+ const btn=$("#customizeAvatar");if(btn)btn.textContent=joinLook?"Изменить свой образ":"Настроить выбранного героя";
+ save("video-avatar-draft",JSON.stringify({avatar:joinAvatar,look:joinLook}));updateJoinAvailability();
+}
 function renderJoin(info={avatars:[],code:""}){
- app.className="phone";const code=params.get("room")??"",taken=info.avatars??[];
- if(taken.includes(joinAvatar))joinAvatar=Array.from({length:names.length},(_,i)=>i).find(i=>!taken.includes(i))??0;
- app.innerHTML=`<section class="join-phone"><div class="phone-brand"><img src="/assets/logo.svg" alt=""><b>Видеологика</b></div><h1>В игру!</h1><p>Введите код с телевизора и выберите героя.</p><form id="joinForm"><label for="code">Код комнаты</label><input id="code" maxlength="6" value="${esc(code)}" placeholder="ABC123" autocapitalize="characters" autocomplete="off" required><label for="name">Твоё имя</label><input id="name" maxlength="24" placeholder="Введите имя" autocomplete="nickname" required><label>Персонаж</label><div class="avatars">${names.map((name,i)=>`<button type="button" aria-pressed="${joinAvatar===i}" class="avatar-choice ${joinAvatar===i?"picked":""}" data-avatar="${i}" ${taken.includes(i)?"disabled":""}>${puppet(i,"",name)}<span>${esc(name)}</span></button>`).join("")}</div><button class="primary">Подключиться →</button><div id="joinError" role="status">${esc(notice)}</div></form></section>`;
- app.querySelectorAll("[data-avatar]").forEach(b=>b.onclick=()=>{joinAvatar=Number(b.dataset.avatar);app.querySelectorAll("[data-avatar]").forEach(x=>{x.classList.toggle("picked",x===b);x.setAttribute("aria-pressed",String(x===b))})});
- $("#joinForm").onsubmit=async e=>{e.preventDefault();if(joining)return;joining=true;const button=e.currentTarget.querySelector("button.primary");button.disabled=true;try{const result=await api("/api/join",{code:$("#code").value,name:$("#name").value,avatar:joinAvatar});token=result.token;save("video-player",token);notice="";connect();}catch(e){$("#joinError").textContent=e.message;try{const info=await api("/api/lobby");for(const b of app.querySelectorAll("[data-avatar]"))b.disabled=info.avatars.includes(Number(b.dataset.avatar));}catch{}}finally{joining=false;button.disabled=false}};
+ app.className="phone";joining=false;const code=params.get("room")??"",taken=info.avatars??[];
+ try{const saved=JSON.parse(stored("video-avatar-draft")??"null");if(saved&&Number.isInteger(saved.avatar)&&PRESET_LOOKS[saved.avatar]){joinAvatar=saved.avatar;joinLook=normalizeLook(joinAvatar,saved.look)}}catch{}
+ if(taken.includes(joinAvatar)){joinAvatar=Array.from({length:names.length},(_,i)=>i).find(i=>!taken.includes(i))??0;joinLook=null}
+ app.innerHTML=`<section class="join-phone"><div class="phone-brand"><img src="/assets/logo.svg" alt=""><b>Видеологика</b></div><h1>В игру!</h1><p>Введите код с телевизора и выберите героя.</p><form id="joinForm"><label for="code">Код комнаты</label><input id="code" maxlength="6" value="${esc(code)}" placeholder="ABC123" autocapitalize="characters" autocomplete="off" required><label for="name">Твоё имя</label><input id="name" maxlength="24" placeholder="Введите имя" autocomplete="nickname" required><label>Персонаж</label><div class="avatars">${names.map((name,i)=>`<button type="button" aria-pressed="${joinAvatar===i}" class="avatar-choice ${joinAvatar===i?"picked":""}" data-avatar="${i}" ${taken.includes(i)?"disabled":""}>${puppet(i,"",name,joinAvatar===i?joinLook:null)}<span>${esc(name)}</span></button>`).join("")}</div><button type="button" id="customizeAvatar" class="avatar-customize">${joinLook?"Изменить свой образ":"Настроить выбранного героя"}</button><button class="primary">Подключиться →</button><div id="joinAvailability" role="status"></div><div id="joinError" role="status">${esc(notice)}</div></form><dialog class="avatar-dialog" id="avatarDialog" aria-label="Настройка персонажа"></dialog></section>`;
+ app.querySelectorAll("[data-avatar]").forEach(b=>b.onclick=()=>{const next=Number(b.dataset.avatar);if(next!==joinAvatar){joinAvatar=next;joinLook=null}updateJoinAvatar()});
+ $("#customizeAvatar").onclick=openAvatarDialog;updateJoinAvailability(info);watchJoin();
+ $("#joinForm").onsubmit=async e=>{e.preventDefault();if(joining)return;joining=true;let joined=false;const button=e.currentTarget.querySelector("button.primary");button.disabled=true;try{const result=await api("/api/join",{code:$("#code").value,name:$("#name").value,avatar:joinAvatar,...(joinLook?{look:joinLook}:{})});token=result.token;joined=true;save("video-player",token);notice="";connect();}catch(e){$("#joinError").textContent=e.message;try{updateJoinAvailability(await api("/api/lobby"))}catch{}}finally{if(!joined)joining=false;updateJoinAvailability()}};
 }
 function phoneContent(){
  const me=state.players.find(x=>x.id===state.you);
- if(state.phase==="lobby")return `<div class="wait">${puppet(me?.avatar??0,"cheer")}<h1>Ты в игре!</h1><p>${esc(me?.name)} · ${esc(state.code)}</p><p>Ждём начала на телевизоре.</p></div>`;
+ if(state.phase==="lobby")return `<div class="wait">${puppet(me?.avatar??0,"cheer",me?.name,me?.look)}<h1>Ты в игре!</h1><p>${esc(me?.name)} · ${esc(state.code)}</p><p>Ждём начала на телевизоре.</p></div>`;
  if(state.phase==="intro")return `<div class="wait"><div class="eyebrow">Раунд</div><h1>${esc(state.modeTitle)}</h1><p>Смотри на ТВ.</p>${state.vip?nextButton("Начать"):''}</div>`;
- if(state.phase==="final")return `<div class="wait">${puppet(me?.avatar??0,"cheer")}<h1>${me?.score??0}</h1><p>Твои очки</p><p>Итоги на телевизоре.</p></div>`;
+ if(state.phase==="final")return `<div class="wait">${puppet(me?.avatar??0,"cheer",me?.name,me?.look)}<h1>${me?.score??0}</h1><p>Твои очки</p><p>Итоги на телевизоре.</p></div>`;
  const q=state.question;
  if(state.phase==="reveal"&&["poll","rating"].includes(q.input))return `<div class="wait"><div class="eyebrow">${q.input==="rating"?"Оценки собраны":"Опрос завершён"}</div><h1>Вот как решили!</h1>${optionsTV(q,true)}${state.vip?nextButton("Дальше"):"<p>Ждём продолжения</p>"}</div>`;
  if(state.phase==="reveal"&&q.input==="hotspot")return `<div class="wait"><div class="eyebrow">${me?.result?.correct?"В точку!":"Правильная область"}</div>${spotMap(q,{target:true,marks:me?.result?.answer?[{point:me.result.answer,label:"Я",correct:me.result.correct}]:[]})}<p>${esc(q.explanation)}</p><div class="phone-score">+${me?.result?.points??0} <small>Всего ${me?.score??0}</small></div>${state.vip?nextButton("Дальше"):"<p>Ждём продолжения</p>"}</div>`;
@@ -182,6 +224,7 @@ async function checkSession(active){
  }catch(e){if(source!==active)return;if(e.status===401){if(hostMode){location.reload()}else await returnToJoin("Вы больше не в комнате. Подключитесь снова.")}else if(active.readyState===EventSource.CLOSED){setTimeout(()=>{if(source===active)connect()},1500)}}finally{checkingSession=false}
 }
 function connect(){
+ clearInterval(joinPoll);joinPoll=null;
  if(source)source.close();
  source=new EventSource("/api/events?token="+encodeURIComponent(token));const active=source;source.addEventListener("revoked",()=>{if(source===active&&!hostMode)returnToJoin("Ведущий отключил вас от комнаты. Можно подключиться снова.")});source.onmessage=event=>{if(source!==active)return;const next=JSON.parse(event.data),changed=state?.roundId!==next.roundId||state?.phase!==next.phase;const old=state,recovered=reconnecting;state=next;reconnecting=false;if(notice.startsWith("Связь прервалась"))notice="";baseNow=Date.now();serverNow=state.serverNow;if(changed){revealPage="answer";order=[];selected=[];matches=[];fillDraft=[];ratingDraft=0;hotspotDraft=null;draft="";cluesShown=false;answerPending=false;notice=""}if(hostMode){if(changed||!old||recovered){renderHost()}else if(state.phase==="lobby"){patchRoster();const count=$("#lobbyCount");if(count)count.textContent=state.players.length+" из 8 участников";const start=$("#start");if(start){start.disabled=state.players.length<2;start.innerHTML=(state.players.length<2?"Ждём игроков":"Начать шоу")+' <svg class="vl-icon"><use href="/assets/icons.svg#i-play"/></svg>'}for(const b of app.querySelectorAll("[data-remove]"))b.onclick=()=>{if(confirm("Убрать игрока из комнаты?"))act({type:"remove",playerId:b.dataset.remove})};}else if(state.phase==="question"){patchRoster();const count=$("#answerCount");if(count)count.textContent=state.players.filter(p=>p.done).length+" / "+state.players.length+" ответили";}}else if(changed||!old||recovered||old.mine!==next.mine||old.phase==="lobby"||old.phase==="reveal"||old.phase==="final"){renderPhone()}if(hostMode&&state.phase==="lobby"&&old?.phase==="final")refreshPacks().then(renderHost);};
  source.onerror=()=>{if(source!==active)return;reconnecting=true;notice="Связь прервалась. Восстанавливаем…";if(state){hostMode?renderHost():renderPhone()}else{app.innerHTML='<div class="loading">Связь прервалась<span>Восстанавливаем подключение…</span></div>';}if(active.readyState===EventSource.CLOSED)checkSession(active)};

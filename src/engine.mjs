@@ -1,4 +1,5 @@
 import {randomBytes,randomInt,randomUUID} from "node:crypto";
+import {normalizeLook} from '../public/assets/avatar-options.js';
 import {modeTitles} from "./packs.mjs";
 const inputs=new Set(["choice","text","number","order","multiple","boolean","match","poll","fill","rating","hotspot"]);
 const safeId=/^[a-zA-Z0-9_-]{1,80}$/;
@@ -82,11 +83,11 @@ function reorderOptions(q){
 }
 export class Game{
  constructor({now=()=>Date.now()}={}){this.now=now;this.code=randomBytes(3).toString("hex").toUpperCase();this.host=randomBytes(24).toString("hex");this.players=[];this.phase="lobby";this.used=new Map();this.revision=0;this.roundId=null;this.answers={};this.scores={};this.results={};}
- join(name,avatar){
+ join(name,avatar,rawLook=null){
   if(this.phase!=="lobby"||this.players.length>=8)throw Error("Игра уже началась или нет мест");
   const n=String(name??"").trim();if(!n||n.length>24||this.players.some(p=>norm(p.name)===norm(n)))throw Error("Введите уникальное имя (до 24 символов)");
   if(!Number.isInteger(avatar)||avatar<0||avatar>15||this.players.some(p=>p.avatar===avatar))throw Error("Этот персонаж уже занят");
-  const p={id:randomUUID(),name:n,avatar,token:randomBytes(24).toString("hex")};this.players.push(p);this.revision++;return p;
+  const look=normalizeLook(avatar,rawLook);const p={id:randomUUID(),name:n,avatar,...(look?{look}:{}),token:randomBytes(24).toString("hex")};this.players.push(p);this.revision++;return p;
  }
  role(token){if(token===this.host)return {host:true};const p=this.players.find(x=>x.token===token);return p?{player:p.id,vip:p===this.players[0]}:null}
  start(pack,{limit=3}={}){
@@ -124,6 +125,6 @@ export class Game{
   const role=this.role(token);if(!role)throw Error("Подключитесь повторно");
   const q=this.current(),reveal=this.phase==="reveal";
   const question=q&&["question","reveal"].includes(this.phase)?{id:q.id,mode:q.mode,input:q.input,prompt:q.prompt,rows:q.rows,options:q.options,matchOptions:q.matchOptions,segments:q.segments,seconds:q.seconds,points:q.points,...(reveal?{correct:["poll","rating","fill","hotspot"].includes(q.input)?undefined:q.correct,hotspot:q.hotspot,gaps:q.gaps,ratingCounts:q.input==="rating"?Array.from({length:5},(_,i)=>Object.values(this.answers).filter(a=>a===i+1).length):undefined,correctMatch:q.correctMatch,pollCounts:q.input==="poll"?q.options.map((_,i)=>Object.values(this.answers).filter(a=>a===i).length):undefined,acceptedTexts:q.acceptedTexts,targetNumber:q.targetNumber,correctOrder:q.correctOrder,correctChoices:q.correctChoices,explanation:q.explanation}:{})}:null;
-  return {code:this.code,phase:this.phase,revision:this.revision,roundId:this.roundId,serverNow:this.now(),deadline:this.deadline,host:!!role.host,vip:!!role.vip,you:role.player??null,players:this.players.map(({id,name,avatar})=>({id,name,avatar,score:this.scores[id]??0,done:Object.hasOwn(this.answers,id),...(reveal?{result:this.results[id]}:{})})),title:this.pack?.title??"Видеологика",theme:this.pack?.theme??"studio",mode:q?.mode??null,modeTitle:this.pack?.roundTitles?.[q?.mode]??modeTitles[q?.mode]??"",number:Math.min((this.index??0)+1,this.questions?.length??0),total:this.questions?.length??0,question,mine:role.player&&Object.hasOwn(this.answers,role.player)?this.answers[role.player]:null};
+  return {code:this.code,phase:this.phase,revision:this.revision,roundId:this.roundId,serverNow:this.now(),deadline:this.deadline,host:!!role.host,vip:!!role.vip,you:role.player??null,players:this.players.map(({id,name,avatar,look})=>({id,name,avatar,...(look?{look}:{}),score:this.scores[id]??0,done:Object.hasOwn(this.answers,id),...(reveal?{result:this.results[id]}:{})})),title:this.pack?.title??"Видеологика",theme:this.pack?.theme??"studio",mode:q?.mode??null,modeTitle:this.pack?.roundTitles?.[q?.mode]??modeTitles[q?.mode]??"",number:Math.min((this.index??0)+1,this.questions?.length??0),total:this.questions?.length??0,question,mine:role.player&&Object.hasOwn(this.answers,role.player)?this.answers[role.player]:null};
  }
 }
