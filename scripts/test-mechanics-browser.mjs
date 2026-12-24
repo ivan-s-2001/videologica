@@ -60,5 +60,18 @@ try {
   await editor.reload();assert.equal(await editor.locator('#inputType').inputValue(),kind);
  }
  const newDl=editor.waitForEvent('download');await editor.locator('#exportBtn').click();const saved=await newDl;const exported=JSON.parse(await readFile(await saved.path(),'utf8'));assert.deepEqual(exported.items.map(q=>q.input),['boolean','match','poll','fill','rating']);await api('/api/logic-editor',exported,b.editorToken);const fetched=await api('/api/logic-editor?id='+exported.id,undefined,b.editorToken);assert.deepEqual(fetched.items.map(x=>x.input),exported.items.map(x=>x.input));
+ // Открытие нужного набора напрямую из библиотеки с пустого черновика.
+ await editor.locator('#newGame').click();await editor.locator('#gameLoad').click();
+ await editor.locator('#gamesDialog').waitFor();await editor.locator('#serverPack').selectOption({value:'videologica-studio-demo'});
+ await editor.locator('#gamesDialog button[value="ok"]').click();
+ await editor.waitForFunction(()=>document.querySelector('#packTitle').value.includes('(копия)'));
+ assert.match(await editor.locator('#packTitle').inputValue(),/Пробный эфир/);
+ await editor.locator('#gameSave').click();await editor.waitForFunction(()=>document.querySelector('#saveStatus').textContent==='Набор сохранён в игре',null,{timeout:10000}).catch(async e=>{throw Error('Сохранение: '+await editor.locator('#toast').textContent()+'; '+await editor.locator('#validation').textContent()+'; '+e.message)});
+ const savedList=await api('/api/logic-editor?list=1',undefined,b.editorToken);assert(savedList.games.some(g=>!g.builtin&&g.title.includes('Пробный эфир')&&g.count===11));
+ const damaged='{"library":[{"version":1,"id":"old-draft","items":[{"id":"invalid"}]}],"activeId":"old-draft"}';
+ await editor.evaluate(raw=>localStorage.setItem('videologica-editor-v1',raw),damaged);
+ await editor.reload();await editor.locator('#recoverDraft').waitFor();
+ assert.equal(await editor.evaluate(()=>localStorage.getItem('videologica-editor-v1-recovery')),damaged);
+ const recoveryDl=editor.waitForEvent('download');await editor.locator('#recoverDraft').click();const recovered=await recoveryDl;assert.equal(await readFile(await recovered.path(),'utf8'),damaged);
  assert.deepEqual(errors,[]);console.log('Новые механики: реальные ТВ, телефоны, редактор, импорт, экспорт и повторное подключение проверены.');
 }finally{await browser?.close();server.kill();await rm(data,{recursive:true,force:true})}
