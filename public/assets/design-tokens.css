@@ -1,0 +1,10 @@
+/* One product foundation. The show uses its own dark broadcast surface, the authoring workspace is neutral. */
+@font-face{font-family:Golos;src:url('GolosText.woff2') format('woff2');font-weight:400 900;font-display:swap}
+:root{
+ --vl-font:Golos,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --vl-ink:#17243a;--vl-muted:#64748b;--vl-canvas:#f2f4f8;--vl-surface:#fff;--vl-line:#e1e6ee;
+ --vl-accent:#315bd6;--vl-accent-soft:#eaf0ff;--vl-success:#167b58;--vl-danger:#b63c47;
+ --vl-show:#101a30;--vl-show-gold:#ffcd79;--vl-show-cyan:#70dce8;
+ --vl-r1:8px;--vl-r2:12px;--vl-r3:18px;--vl-space-1:4px;--vl-space-2:8px;--vl-space-3:12px;--vl-space-4:16px;--vl-space-5:24px;
+}
+.vl-icon{width:20px;height:20px;fill:currentColor;flex:none;display:inline-block;vertical-align:middle}

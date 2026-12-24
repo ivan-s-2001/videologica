@@ -25,6 +25,9 @@
 
 - Microsoft [Fluent UI Emoji](https://github.com/microsoft/fluentui-emoji), MIT, ревизия `1ffb34c752ecf5d402f04cfb4b392c77f57c54bc`, исходные имена в `public/assets/logic/catalog.json`; WebP-конверсия.
 - Фетровые персонажи [Ho Ho Huh?](https://github.com/dvanders/ho-ho-huh), MIT, оригинальные авторские спрайты Dan van der Ster.
+- [Phosphor Icons](https://github.com/phosphor-icons/core), набор Regular, MIT.
 - Golos Text, SIL OFL. Все исходные лицензии в `LICENSES/`.
 - Студия создана для Видеологики в Blender, исходный сценографический скрипт `scripts/render-studio.py`.
 - Код игры новый, не форк Party Pack, Jackbox или OpenPartyGames. Музыка не включена.
+
+Дизайн-система: [Studio & Broadcast](design-system/MASTER.md).
