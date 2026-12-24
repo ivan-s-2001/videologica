@@ -60,7 +60,7 @@ function savePack(p){
  if(next.length>100||Buffer.byteLength(text)>40*1024*1024)throw Error("Локальная библиотека заполнена");
  const temp=gamesFile+".tmp";fs.writeFileSync(temp,text,{mode:0o600});fs.renameSync(temp,gamesFile);library=next;
 }
-const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".webp":"image/webp",".png":"image/png",".woff2":"font/woff2",".svg":"image/svg+xml",".webmanifest":"application/manifest+json",".txt":"text/plain; charset=utf-8"};
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".ogg":"audio/ogg",".webp":"image/webp",".png":"image/png",".woff2":"font/woff2",".svg":"image/svg+xml",".webmanifest":"application/manifest+json",".txt":"text/plain; charset=utf-8"};
 const server=http.createServer(async(req,res)=>{
  try{
  const u=new URL(req.url,"http://local"),p=u.pathname;

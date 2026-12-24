@@ -726,3 +726,6 @@
 }
 /* Сохраняем контраст белого текста при наведении на тёмные кнопки эфира. */
 .tv .reveal .next:hover:not(:disabled),.tv .intro .next:hover:not(:disabled){background:#2d6555;color:#fffdf6}
+
+/* Неброский отдельный звук общего экрана. */
+#sound .vl-icon{fill:none}#sound[aria-pressed=true]{color:#176440;background:#d9e8d6}

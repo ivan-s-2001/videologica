@@ -23,3 +23,7 @@
 - [Rubik](https://github.com/googlefonts/rubik) и [Dela Gothic One](https://github.com/syakuzen/DelaGothic) — открытые шрифты SIL OFL. Файлы Fontsource 5.3.1; лицензии `LICENSES/Rubik-OFL.txt` и `LICENSES/DelaGothicOne-OFL.txt`.
 - [Nunito](https://github.com/googlefonts/nunito) — SIL OFL 1.1, Fontsource 5.3.1, кириллица/латиница и расширения. Лицензия `LICENSES/Nunito-OFL.txt`.
 - [Shantell Sans](https://github.com/arrowtype/shantell-sans) — SIL OFL 1.1, кириллица Ани Даниловой. Оригинальный variable font проекта Google Fonts упакован в WOFF2 без изменения контуров. `LICENSES/ShantellSans-OFL.txt`. Акцидентный, вопросы.
+
+### Звуковые эффекты
+
+Kenney, UI Audio: немелодические щелчки и переключения (`click1.ogg`, `click2.ogg`, `rollover1.ogg`, `switch1.ogg`, `switch5.ogg`), CC0 1.0, [оригинальная коллекция](https://kenney.nl/assets/ui-audio). Оригинальные файлы и текст лицензии получены из [зеркала](https://github.com/GeorgeQLe/assets-sfx-ui/tree/760afd035e8fc3cd7fb5bc58d49a967649875e3e); лицензия `LICENSES/kenney-ui-audio-cc0.txt`. Звуки не музыкальные, без фоновой музыки.
