@@ -424,3 +424,100 @@
 .question .wide-answers .match-column>div{font-size:1.05cqw;min-height:2cqw;line-height:1.1;padding:.28cqw .65cqw}
 .question .wide-answers .match-column>div b{font-size:1.5cqw}
 .question .wide-answers .poll-line{font-size:1.15cqw;line-height:1.1}
+
+/* Фраза с пропусками: бумажная строка, места для слов и живой ответ. */
+.fill-stage{width:min(84cqw,100%);text-align:center;padding:1.2cqw 2cqw}
+.fill-text{font:800 3.2cqw/1.65 var(--vl-headline);white-space:pre-wrap;overflow-wrap:anywhere;color:#17252f}
+.fill-gap{display:inline-flex;min-width:9cqw;max-width:100%;position:relative;padding:.05cqw 1cqw;margin:0 .4cqw .15cqw;align-items:center;justify-content:center;line-height:1.1;color:#90502f;background:#f1dfb8;clip-path:polygon(0 5%,99% 0,100% 93%,1% 100%);vertical-align:baseline}
+.fill-gap small{font-size:1.2cqw;position:absolute;left:.35cqw;top:.3cqw}
+.fill-gap.solved{background:#dcece0;color:#207b60;min-width:0}
+.reveal .fill-text{font-size:2.4cqw;line-height:1.5}
+.phone .fill-stage{width:100%;padding:8px 0}
+.phone .fill-text{font-size:23px;line-height:1.65}
+.phone .fill-gap{font-size:24px;padding:3px 20px;min-width:85px;margin:0 4px;line-height:1.2}
+.phone .fill-gap small{font-size:11px;left:5px;top:3px}
+.fill-field{display:grid;gap:6px;margin:12px 0;text-align:left}
+.fill-field input{width:100%;min-width:0}
+
+/* Шкала мнений: визуальный результат вместо начисления баллов. */
+.rating-stage{width:min(68cqw,100%);display:grid;gap:1cqw;text-align:center;align-content:center}
+.rating-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.35cqw;align-items:end}
+.rating-tick{display:grid;gap:.45cqw;justify-items:center}
+.rating-tick strong{font:1000 2.5cqw/1 var(--vl-headline);color:#90502f}
+.rating-bar{position:relative;display:grid;align-items:end;justify-items:center;width:100%;height:7cqw;isolation:isolate}
+.rating-bar::before{content:"";position:absolute;inset:auto 0 0;height:100%;background:#ecd3a2;clip-path:polygon(3% 3%,97% 0,100% 97%,1% 100%);z-index:-1}
+.rating-tick:nth-child(2n) .rating-bar::before{background:#e8c1aa}
+.rating-bar span{align-self:center;font-size:4cqw;color:#a65532}
+.rating-result .rating-bar::before{height:calc(var(--height,0)*100%);background:#8cbb9d}
+.rating-result .rating-bar b{position:absolute;bottom:calc(var(--height,0)*100% + .35cqw);font-size:1.5cqw;color:#246548}
+.rating-average{display:grid;justify-items:center;gap:.3cqw;color:#246548}
+.rating-average strong{font:1000 4.5cqw/.9 var(--vl-headline)}
+.rating-average span,.rating-labels{font-size:1.25cqw;font-weight:650}
+.rating-labels{display:flex;justify-content:space-between;gap:1em;color:#526063}
+.phone-rating{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:18px 0 6px}
+.phone-rating button{min-width:0;display:grid;justify-items:center;padding:9px 0;background:#f2e7d5;color:#904e2e;border:0;border-radius:10px;font:900 23px var(--vl-headline)}
+.phone-rating button span{font-size:16px}
+.phone-rating button.chosen{color:#fff;background:#33715c}
+.phone .rating-labels{font-size:12px;margin-bottom:16px}
+.phone .rating-stage{width:100%;gap:12px}
+.phone .rating-bar{height:100px}
+.phone .rating-bar b,.phone .rating-tick strong{font-size:16px}
+.phone .rating-average strong{font-size:54px}.phone .rating-average span{font-size:13px}
+.question[data-input=rating] .challenge-body.has-art .clue-token img,.question[data-input=fill] .challenge-body.has-art .clue-token img{max-height:5cqw;width:5cqw}
+.fill-stage.medium .fill-text{font-size:2.4cqw;line-height:1.55}
+.fill-stage.compact .fill-text{font-size:1.65cqw;line-height:1.42}
+.fill-stage.compact .fill-gap{min-width:5cqw;padding:.05cqw .65cqw}
+.reveal .fill-stage.compact .fill-text{font-size:1.38cqw}
+.phone .fill-stage.medium .fill-text,.phone .fill-stage.compact .fill-text{font-size:19px;line-height:1.65}
+.phone .fill-stage.compact .fill-gap{min-width:80px;padding:2px 15px}
+.rating-result .rating-tick:nth-child(2n) .rating-bar::before{background:#8cbb9d}
+.rating-star{display:block;width:4.2cqw;height:4.2cqw;background:currentColor;clip-path:polygon(50% 0,64% 34%,100% 38%,72% 61%,81% 100%,50% 80%,19% 100%,28% 61%,0 38%,36% 34%)}
+.phone-rating .rating-star{width:18px;height:18px;margin-top:3px}
+/* Типографика афиши не переносится на мелкие метки, счёт или буквы вариантов. */
+.intro h1,.final h1,.lobby h1{font-family:var(--vl-art-display);font-weight:800;font-variation-settings:"BNCE" 40;font-synthesis:none;letter-spacing:0;line-height:1.04}
+.challenge-scene>h1,.reveal-header h1{font-weight:800;font-variation-settings:"BNCE" 40;letter-spacing:0;font-synthesis:none}
+.challenge-scene>h1{font-size:3.85cqw}
+.question:not(.reveal) .round-caption .eyebrow,.answer-field .tv-option>span.answer-index,.picture-option .answer-index,.phone-question .phone-option span{font-family:var(--vl-font);font-weight:850;font-variation-settings:normal}
+.truth-choice span,.truth-choice b,.match-column b,.match-threads,.poll-line b{font-weight:800}
+
+
+/* Сцена и зрительский ряд: одна декорация, но отдельные планы глубины. */
+.roster{isolation:isolate;padding-top:.45cqw}
+.roster::before{content:"";position:absolute;inset:.22cqw -.8cqw -.2cqw;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#f9f6ebbb,#e8e4d7e8);border-radius:1.75cqw 2.3cqw 0 0/1.1cqw 1.4cqw 0 0;box-shadow:0 -.25cqw 1.2cqw #28382f0c}
+.contestant .puppet{filter:drop-shadow(.08cqw .22cqw .12cqw #25251915)}
+/* Верхняя ось неизменна. Вопрос всегда над сценой, не меняет позицию от высоты ответов. */
+.question:not(.reveal)>.challenge-scene{grid-template-rows:auto minmax(0,1fr);align-content:stretch;align-items:center;gap:.45cqw;padding-top:.55cqw}
+.challenge-scene>h1{align-self:start;max-width:89cqw;text-wrap:balance}
+.question:not(.reveal)>.challenge-scene .challenge-body{align-self:center;justify-self:stretch}
+.question:not(.reveal)>.challenge-scene .challenge-body.no-art{align-content:center}
+.challenge-scene .answer-field{width:min(87cqw,100%)}
+.challenge-scene .answer-field .answer-kicker{font-family:var(--vl-font);font-weight:690;font-size:1.12cqw;letter-spacing:.035em}
+.challenge-scene .open-answer{gap:1.1cqw}
+.question:not(.reveal) .challenge-scene .challenge-body.open-task .clue-token img{width:15cqw;height:15cqw}
+.question:not(.reveal) .challenge-scene .challenge-body.open-task .multi-row .clue-token img{width:5.65cqw;height:5.65cqw}
+.question:not(.reveal) .challenge-scene .challenge-body.open-task.crowded .multi-row .clue-token img{width:2.7cqw;height:2.7cqw}
+/* Упорядочивание не выглядит обычной викториной: ряд отдельных бумажных фишек. */
+.question .answer-field[data-input=order]:not(.dense) .tv-options{grid-template-columns:repeat(var(--answer-count),minmax(0,1fr));gap:1.2cqw}
+.question .answer-field[data-input=order]:not(.dense) .tv-option{display:grid;grid-template-rows:auto 1fr;align-items:center;justify-items:center;text-align:center;min-height:6.7cqw;padding:.7cqw .8cqw;gap:.15cqw}
+.question .answer-field[data-input=order]:not(.dense) .tv-option>span.answer-index{font-size:1.75cqw;width:2.3cqw;height:2.3cqw;line-height:1;align-self:center}
+.question .answer-field[data-input=order]:not(.dense) .tv-option strong{padding:.1cqw 0;justify-self:center;align-self:start;font-size:1.7cqw;line-height:1.12}
+.question.reveal .answer-field[data-input=order]:not(.dense) .tv-option{min-height:4.7cqw;padding:.3cqw .6cqw}
+.question.reveal .answer-field[data-input=order]:not(.dense) .tv-option strong{font-size:1.28cqw}
+.question.reveal .answer-field[data-input=order]:not(.dense) .tv-option>span.answer-index{font-size:1.3cqw;width:1.9cqw;height:1.9cqw}
+
+/* Режиссура живого шоу: сцена входит слоями, результат — спокойно, без мигания. */
+@media(prefers-reduced-motion:no-preference){
+ .studio .led>section{animation:scene-arrive .32s cubic-bezier(.2,.8,.2,1) both}
+ .question:not(.reveal) .challenge-scene>h1{animation:title-arrive .33s ease-out both}
+ .question:not(.reveal) .challenge-art,.question:not(.reveal) .picture-art{animation:prop-arrive .39s .07s cubic-bezier(.2,.8,.2,1) both}
+ .question:not(.reveal) .answer-field,.question:not(.reveal) .truth-stage,.question:not(.reveal) .match-stage,.question:not(.reveal) .poll-stage,.question:not(.reveal) .rating-stage,.question:not(.reveal) .fill-stage,.question:not(.reveal) .open-answer{animation:props-arrive .3s .11s ease-out both}
+ .question.reveal .correct,.question.reveal .answer-hero,.question.reveal .rating-average{animation:reveal-mark .48s cubic-bezier(.17,.8,.3,1) both}
+ .contestant.is-done .status-light.ready{animation:ready-light .32s ease-out both}
+ .contestant.is-correct .puppet{animation:celebrate .55s ease-out 1}
+ @keyframes scene-arrive{from{opacity:.55;translate:0 .22cqw}to{opacity:1;translate:0 0}}
+ @keyframes title-arrive{from{opacity:.35;translate:0 -.38cqw}to{opacity:1;translate:0 0}}
+ @keyframes prop-arrive{from{opacity:.25;scale:.96}to{opacity:1;scale:1}}
+ @keyframes props-arrive{from{opacity:.3;translate:0 .48cqw}to{opacity:1;translate:0 0}}
+ @keyframes reveal-mark{0%{scale:.98;opacity:.72}60%{scale:1.025;opacity:1}100%{scale:1;opacity:1}}
+ @keyframes ready-light{from{scale:.7;opacity:.55}to{scale:1;opacity:1}}
+}

@@ -176,3 +176,13 @@
 }
 
 :root{--vl-headline:"Nunito Variable",var(--vl-font);--vl-art-display:"Nunito Variable",var(--vl-headline)}
+
+/* Shantell Sans: живой маркер для игровых заголовков, Golos — для коротких надписей. */
+@font-face {
+  font-family: 'Shantell Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url(type/shantell-sans-variable.woff2) format('woff2');
+}
+:root{--vl-headline:"Shantell Sans",var(--vl-font);--vl-art-display:"Shantell Sans",var(--vl-font)}

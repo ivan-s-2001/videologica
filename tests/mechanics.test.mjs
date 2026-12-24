@@ -31,3 +31,23 @@ test("правда/ложь, пары, опрос: валидация, секр�
  act(ps[0],1);act(ps[1],1);act(ps[2],0);act(ps[3],2);act(ps[4],1);
  assert.deepEqual(g.view(g.host).question.pollCounts,[1,3,1]);assert.equal(g.view(g.host).question.correct,undefined);assert.equal(g.results[ps[0].id].correct,null);assert.equal(g.scores[ps[0].id],200);
 });
+test("несколько пропусков и оценка: точная проверка, тайное раскрытие, отсутствие баллов",()=>{
+ const f=make("fill",{segments:["Снег ",". Ёлка ",". ", ""],gaps:[["белый","белоснежный"],["зелёная"],["Новый год!"]]});
+ const r=make("rating",{points:0});
+ const p=pack(f,r);
+ assert.deepEqual(p.items[0].options,[]);
+ for(const patch of [{segments:[""]},{segments:["","",""]},{gaps:[["A"],[],["C"]]},{gaps:[["а","А!"],["Б"],["В"]]}])assert.throws(()=>pack({...f,...patch}));
+ let now=0;const g=new Game({now:()=>now});const ps=Array.from({length:5},(_,i)=>g.join("Участник "+i,i));g.start(p);g.begin();
+ const act=(player,value)=>g.action(player.token,{type:"answer",roundId:g.roundId,value},()=>p);
+ assert.equal(g.view(g.host).question.gaps,undefined);
+ assert.throws(()=>act(ps[0],["белый","зелёная"]));assert.throws(()=>act(ps[0],["белый","зелёная",42]));
+ act(ps[0],["БЕЛЫЙ!","зеленая","новый год"]);assert.deepEqual(g.view(ps[0].token).mine,["БЕЛЫЙ!","зеленая","новый год"]);
+ act(ps[1],["Белоснежный","зелёная","новый год"]);act(ps[2],["белый","красная","новый год"]);
+ now=5000;g.tick();assert.equal(g.phase,"reveal");assert.equal(g.scores[ps[0].id],100);assert.equal(g.scores[ps[1].id],100);assert.equal(g.scores[ps[2].id],0);
+ assert.deepEqual(g.view(g.host).question.gaps,f.gaps);
+ g.action(g.host,{type:"next",phase:g.phase,roundId:g.roundId},()=>p);
+ assert.equal(g.view(g.host).question.ratingCounts,undefined);
+ for(const wrong of [0,6,2.5,"5",null])assert.throws(()=>act(ps[0],wrong));
+ act(ps[0],5);act(ps[1],5);act(ps[2],2);
+ now=11000;g.tick();assert.equal(g.phase,"reveal");assert.deepEqual(g.view(g.host).question.ratingCounts,[0,1,0,0,2]);assert.equal(g.scores[ps[0].id],100);assert.equal(g.results[ps[0].id].correct,null);
+});
