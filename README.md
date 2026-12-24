@@ -19,12 +19,12 @@
 
 ### Разработка
 
-`npm test` проверяет игровой движок и форматы. `npm run build:exe` собирает автономное Node SEA-приложение с веб-ресурсами. `npm run test:exe` проверяет запуск сервера из бинарного файла, `npm run pages` генерирует каталог. CI для Windows собирает, проверяет и публикует EXE при изменении версии. Данные и конфигурация локального пользователя исключены из репозитория.
+`npm test` проверяет игровой движок и форматы. `npm run test:visual` (после установки Chromium через `npx playwright install chromium`) проверяет экраны и сохраняет реальные скриншоты. `npm run build:exe` собирает автономное Node SEA-приложение с веб-ресурсами. `npm run test:exe` проверяет запуск сервера из бинарного файла, `npm run pages` генерирует каталог. CI для Windows собирает, проверяет и публикует EXE при изменении версии. Данные и конфигурация локального пользователя исключены из репозитория.
 
 ### Ассеты
 
 - Microsoft [Fluent UI Emoji](https://github.com/microsoft/fluentui-emoji), MIT, ревизия `1ffb34c752ecf5d402f04cfb4b392c77f57c54bc`, исходные имена в `public/assets/logic/catalog.json`; WebP-конверсия.
-- Фетровые персонажи [Ho Ho Huh?](https://github.com/dvanders/ho-ho-huh), MIT, оригинальные авторские спрайты Dan van der Ster.
+- Архивные фетровые персонажи [Ho Ho Huh?](https://github.com/dvanders/ho-ho-huh), MIT, оригинальные авторские спрайты Dan van der Ster.
 - [Phosphor Icons](https://github.com/phosphor-icons/core), набор Regular, MIT.
 - Golos Text, SIL OFL. Все исходные лицензии в `LICENSES/`.
 - Студия создана для Видеологики в Blender, исходный сценографический скрипт `scripts/render-studio.py`.
@@ -32,4 +32,4 @@
 
 Дизайн-система: [Редактор и игровая сцена](design-system/MASTER.md).
 
-Контроль качества: [дизайн-навыки и визуальные проверки](design-system/QUALITY.md). Исходный код и исходники ассетов хранятся на GitHub, готовые EXE и контрольные суммы — исключительно в [релизах](https://github.com/ivan-s-2001/videologica/releases).
+Контроль качества: [дизайн-навыки и визуальные проверки](design-system/QUALITY.md). [План художественных ассетов](design-system/ASSETS.md). Исходный код и исходники ассетов хранятся на GitHub, готовые EXE и контрольные суммы — исключительно в [релизах](https://github.com/ivan-s-2001/videologica/releases).

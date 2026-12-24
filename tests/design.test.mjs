@@ -10,3 +10,10 @@ test("Studio and Broadcast use shared local design resources and complete icon s
  for(const id of ["librarySelect","editor","stage","phone","canvasBoard","packSettings","assetList","revealToggle","previewExpand","exportBtn","gameSave","gameLoad"])assert.match(editor,new RegExp('id="'+id+'"'));
  assert.match(editor,/data-workview="library"/);assert.match(editor,/data-workview="edit"/);assert.match(editor,/data-workview="preview"/);
 });
+
+import {AVATARS,answerLetter} from "../public/assets/avatar-roster.js";
+test("Универсальные персонажи имеют устойчивые ID, русские подписи и локальные изображения",()=>{
+ assert.equal(AVATARS.length,16);assert.equal(new Set(AVATARS.map(a=>a.asset)).size,16);assert.equal(new Set(AVATARS.map(a=>a.name)).size,16);
+ for(const a of AVATARS){assert.match(a.name,/^[А-ЯЁа-яё]+$/);assert(fs.statSync("public/assets/logic/"+a.asset+".webp").size>0);}
+ assert.equal(Array.from({length:6},(_,i)=>answerLetter(i)).join(""),"АБВГДЕ");
+});

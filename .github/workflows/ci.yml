@@ -19,6 +19,17 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run pages
+      - name: Подготовка Chromium для проверки интерфейса
+        run: npx playwright install --with-deps chromium
+      - name: Проверка экранов телевизора, телефонов и редактора
+        run: npm run test:visual
+      - name: Сохранение скриншотов проверки
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Videologica-visual-audit
+          path: dist/visual-audit/
+          if-no-files-found: warn
   windows:
     name: Сборка и проверка EXE
     runs-on: windows-latest
@@ -60,5 +71,5 @@ jobs:
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Версия уже опубликована. Для новой сборки увеличьте номер версии."
           else
-            gh release create "$tag" release/Videologica.exe release/SHA256SUMS --target "$GITHUB_SHA" --title "Видеологика $version" --notes "Windows x64. Самостоятельный EXE запускает локальный сервер, экран ТВ и редактор. Сборка без Authenticode; Windows может показать SmartScreen. Не публикует ваши игры автоматически."
+            gh release create "$tag" release/Videologica.exe release/SHA256SUMS --target "$GITHUB_SHA" --title "Видеологика $version" --notes "Windows x64. Самостоятельный EXE запускает локальный сервер, экран ТВ и редактор. Сборка без Authenticode; Windows может показать SmartScreen. Не публикует ваши игры автоматически. Изменения: https://github.com/ivan-s-2001/videologica/blob/main/CHANGELOG.md"
           fi
