@@ -1,7 +1,7 @@
 import {randomBytes,randomInt,randomUUID} from "node:crypto";
 import {normalizeLook} from '../public/assets/avatar-options.js';
 import {modeTitles} from "./packs.mjs";
-const inputs=new Set(["choice","text","number","order","multiple","boolean","match","poll","fill","rating","hotspot"]);
+const inputs=new Set(["choice","text","number","order","multiple","boolean","match","poll","fill","rating","hotspot","creative"]);
 const safeId=/^[a-zA-Z0-9_-]{1,80}$/;
 const slug=/^@[a-z0-9-]{1,64}$/;
 const image=/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/;
@@ -39,7 +39,7 @@ export function validatePack(p,{assets=null}={}){
    else if(token.startsWith("data:")){if(!image.test(token)||token.length>32790||++pics>2)throw Error("Фото должны быть WebP, до 24 КБ, не больше двух.");const b=Buffer.from(token.split(",")[1],"base64");if(b.length>24576||b.subarray(0,4).toString()!=="RIFF"||b.subarray(8,12).toString()!=="WEBP")throw Error("Неверное фото");}
    else if(!str(token,100))throw Error("Подсказка слишком длинная");
   }
-  const opts=input==="boolean"?["Верно","Неверно"]:["fill","rating","hotspot"].includes(input)?[]:(raw.options??[]);
+  const opts=input==="boolean"?["Верно","Неверно"]:["fill","rating","hotspot","creative"].includes(input)?[]:(raw.options??[]);
   if(!Array.isArray(opts)||opts.length>6||opts.some(x=>!str(x,140))||(["choice","multiple","order","poll","match","boolean"].includes(input)&&(opts.some(x=>!x.trim())||new Set(opts.map(norm)).size!==opts.length)))throw Error("Варианты ответа не должны повторяться");
   const ix=x=>Number.isInteger(x)&&x>=0&&x<opts.length;
   const correct=raw.correct;
@@ -52,8 +52,9 @@ export function validatePack(p,{assets=null}={}){
   if(input==="match"&&(!Array.isArray(raw.matchOptions)||raw.matchOptions.length!==opts.length||raw.matchOptions.some(x=>!str(x,140)||!norm(x))||new Set(raw.matchOptions.map(norm)).size!==opts.length||!Array.isArray(raw.correctMatch)||raw.correctMatch.length!==opts.length||new Set(raw.correctMatch).size!==opts.length||raw.correctMatch.some(x=>!ix(x))))throw Error("Укажите уникальные пары и соответствия");
   if(input==="fill"&&(!Array.isArray(raw.segments)||raw.segments.length<2||raw.segments.length>4||raw.segments.some(x=>!str(x,160))||!raw.segments.some(x=>x.trim())||!Array.isArray(raw.gaps)||raw.gaps.length!==raw.segments.length-1||raw.gaps.some(g=>!Array.isArray(g)||!g.length||g.length>8||g.some(x=>!str(x,60)||!norm(x))||new Set(g.map(norm)).size!==g.length)))throw Error("Укажите 1–3 пропуска, текст и допустимые ответы");
   if(input==="hotspot"){const tokens=raw.rows.flat();if(tokens.length!==1||!slug.test(tokens[0])&&(!image.test(tokens[0])||!validSpotPhoto(tokens[0]))||!area(raw.hotspot))throw Error("Укажите одно изображение, точку и допуск");}
+  if(input==="creative"&&(!Number.isInteger(raw.voteSeconds??30)||(raw.voteSeconds??30)<5||(raw.voteSeconds??30)>180))throw Error("Укажите время голосования от 5 до 180 секунд");
   if(!Number.isInteger(raw.seconds)||raw.seconds<5||raw.seconds>180||!Number.isInteger(raw.points)||raw.points<(["poll","rating"].includes(input)?0:1)||raw.points>10000||!str(raw.explanation??"",500))throw Error("Проверьте время, очки и объяснение");
-  items.push({id:raw.id,mode:raw.mode,prompt:raw.prompt.trim(),rows:raw.rows.filter(row=>row.length>0),options:opts,correct:ix(correct)?correct:0,explanation:raw.explanation??"",seconds:raw.seconds,points:["poll","rating"].includes(input)?0:raw.points,input,...(input==="text"?{acceptedTexts:raw.acceptedTexts}:input==="number"?{targetNumber:raw.targetNumber}:input==="order"?{correctOrder:raw.correctOrder}:input==="multiple"?{correctChoices:raw.correctChoices}:{}),...(input==="match"?{matchOptions:raw.matchOptions,correctMatch:raw.correctMatch}:{}),...(input==="fill"?{segments:raw.segments,gaps:raw.gaps}:{}),...(input==="hotspot"?{hotspot:{x:raw.hotspot.x,y:raw.hotspot.y,rx:raw.hotspot.rx,ry:raw.hotspot.ry}}:{})});
+  items.push({id:raw.id,mode:raw.mode,prompt:raw.prompt.trim(),rows:raw.rows.filter(row=>row.length>0),options:opts,correct:ix(correct)?correct:0,explanation:raw.explanation??"",seconds:raw.seconds,points:["poll","rating"].includes(input)?0:raw.points,input,...(input==="text"?{acceptedTexts:raw.acceptedTexts}:input==="number"?{targetNumber:raw.targetNumber}:input==="order"?{correctOrder:raw.correctOrder}:input==="multiple"?{correctChoices:raw.correctChoices}:{}),...(input==="match"?{matchOptions:raw.matchOptions,correctMatch:raw.correctMatch}:{}),...(input==="fill"?{segments:raw.segments,gaps:raw.gaps}:{}),...(input==="hotspot"?{hotspot:{x:raw.hotspot.x,y:raw.hotspot.y,rx:raw.hotspot.rx,ry:raw.hotspot.ry}}:{}),...(input==="creative"?{voteSeconds:raw.voteSeconds??30}:{})});
  }
  const roundTitles={};for(const k of Object.keys(modeTitles)){const title=p.roundTitles?.[k];if(str(title,70)&&title.trim())roundTitles[k]=title.trim()}
  return {version:1,id:p.id??randomUUID(),title:p.title?.trim()||"Моя игра",description:p.description??"",theme:p.theme==="newyear"?"newyear":"studio",roundTitles,items};
@@ -62,6 +63,7 @@ export function norm(v){return String(v??"").normalize("NFKC").toLowerCase().rep
 const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=randomInt(i+1);[x[i],x[j]]=[x[j],x[i]]}return x};
 function same(a,b){return a.length===b.length&&a.every((x,i)=>x===b[i])}
 function answer(q,a){
+ if(q.input==="creative"){const text=typeof a==="string"&&a.length<=140?a.replace(/[\x00-\x1f\x7f]/g," ").replace(/\s+/g," ").trim():"";return text||null;}
  if(q.input==="hotspot")return point(a)?{x:a.x,y:a.y}:null;
  if(q.input==="rating")return Number.isInteger(a)&&a>=1&&a<=5?a:null;
  if(q.input==="fill")return Array.isArray(a)&&a.length===q.gaps.length&&a.every(x=>typeof x==="string"&&x.length<=60&&norm(x))?a.map(x=>x.trim()):null;
@@ -102,21 +104,44 @@ export class Game{
   this.used.set(pack.id,used);this.questions=questions;this.phase="intro";this.deadline=null;this.roundId=randomUUID();this.revision++;
  }
  current(){return this.questions?.[this.index]??null}
- begin(){this.answers={};this.results={};this.phase="question";this.deadline=this.now()+this.current().seconds*1000;this.roundId=randomUUID();this.revision++}
+ begin(){this.answers={};this.results={};this.ballot=[];this.votes={};this.phase="question";this.deadline=this.now()+this.current().seconds*1000;this.roundId=randomUUID();this.revision++}
  resolve(){
-  if(this.phase!=="question")return;const q=this.current(),values=Object.values(this.answers),nearest=q.input==="number"?Math.min(Infinity,...values.map(x=>Math.abs(x-q.targetNumber))):Infinity;
+  if(this.phase!=="question")return;const q=this.current();
+  if(q.input==="creative"){
+   this.ballot=shuffle(this.players.filter(p=>Object.hasOwn(this.answers,p.id)).map(p=>({id:randomUUID(),author:p.id,text:this.answers[p.id]})));
+   this.votes={};this.phase="creative-ready";this.deadline=null;this.revision++;return;
+  }
+  const values=Object.values(this.answers),nearest=q.input==="number"?Math.min(Infinity,...values.map(x=>Math.abs(x-q.targetNumber))):Infinity;
   for(const p of this.players){const a=this.answers[p.id],ok=right(q,a,nearest);const points=ok?q.points:0;this.results[p.id]={answer:a??null,correct:["poll","rating"].includes(q.input)?null:ok,points};this.scores[p.id]+=points;}
   this.phase="reveal";this.deadline=null;this.revision++;
  }
- tick(){if(this.phase==="question"&&this.now()>=this.deadline)this.resolve()}
- resetLobby(){this.phase="lobby";this.roundId=null;this.deadline=null;this.answers={};this.results={};this.scores={};this.pack=null;this.questions=[];this.index=0;this.revision++}
+ beginVote(){
+  if(this.phase!=="creative-ready")return;
+  if(this.ballot.length<2||this.players.length<3){this.finishVote();return}
+  this.phase="creative-vote";this.deadline=this.now()+this.current().voteSeconds*1000;this.revision++;
+ }
+ finishVote(){
+  if(!["creative-ready","creative-vote"].includes(this.phase))return;const q=this.current(),votes=Object.values(this.votes);
+  const counts=new Map(this.ballot.map(e=>[e.id,votes.filter(id=>id===e.id).length]));
+  for(const p of this.players){const entry=this.ballot.find(e=>e.author===p.id),received=entry?counts.get(entry.id):0,points=received*q.points;
+   this.results[p.id]={answer:this.answers[p.id]??null,correct:null,votes:received,points};this.scores[p.id]+=points;}
+  this.phase="reveal";this.deadline=null;this.revision++;
+ }
+ tick(){if(this.phase==="question"&&this.now()>=this.deadline)this.resolve();else if(this.phase==="creative-vote"&&this.now()>=this.deadline)this.finishVote()}
+
+ resetLobby(){this.phase="lobby";this.roundId=null;this.deadline=null;this.answers={};this.results={};this.ballot=[];this.votes={};this.scores={};this.pack=null;this.questions=[];this.index=0;this.revision++}
  action(token,a,packLookup){
   const role=this.role(token);if(!role)throw Error("Подключитесь повторно");
   this.tick();
   if(a.type==="start"){if(!role.host)throw Error("Только ТВ");const pack=packLookup(a.packId);if(!pack)throw Error("Игра не найдена");this.start(pack,{limit:[2,3,4,99].includes(a.limit)?a.limit:3});}
-  else if(a.type==="next"){if(!role.host&&!role.vip)throw Error("Следующий экран переключает ведущий");if(a.roundId!==this.roundId||a.phase!==this.phase)throw Error("Экран уже сменился");if(this.phase==="intro")this.begin();else if(this.phase==="reveal"){const prev=this.current();if(++this.index>=this.questions.length){this.phase="final";this.roundId=randomUUID();this.revision++;}else if(this.current().mode!==prev.mode){this.phase="intro";this.roundId=randomUUID();this.revision++;}else this.begin();}else throw Error("Сначала завершите вопрос");}
+  else if(a.type==="next"){if(!role.host&&!role.vip)throw Error("Следующий экран переключает ведущий");if(a.roundId!==this.roundId||a.phase!==this.phase)throw Error("Экран уже сменился");if(this.phase==="intro")this.begin();else if(this.phase==="creative-ready")this.beginVote();else if(this.phase==="reveal"){const prev=this.current();if(++this.index>=this.questions.length){this.phase="final";this.roundId=randomUUID();this.revision++;}else if(this.current().mode!==prev.mode){this.phase="intro";this.roundId=randomUUID();this.revision++;}else this.begin();}else throw Error("Сначала завершите вопрос");}
   else if(a.type==="answer"){if(!role.player||this.phase!=="question"||a.roundId!==this.roundId||Object.hasOwn(this.answers,role.player))throw Error("Ответ уже недоступен");const v=answer(this.current(),a.value);if(v===null)throw Error("Некорректный ответ");this.answers[role.player]=v;this.revision++;if(this.players.every(p=>Object.hasOwn(this.answers,p.id)))this.resolve();}
-  else if(a.type==="leave"){if(!role.player||this.phase!=="lobby")throw Error("Выйти из комнаты можно в меню");this.players=this.players.filter(p=>p.id!==role.player);this.revision++;}
+  else if(a.type==="vote"){
+  if(!role.player||this.phase!=="creative-vote"||a.roundId!==this.roundId||Object.hasOwn(this.votes,role.player))throw Error("Голосование уже недоступно");
+  const entry=this.ballot.find(e=>e.id===a.value);if(!entry||entry.author===role.player)throw Error("Нельзя голосовать за себя");
+  this.votes[role.player]=entry.id;this.revision++;if(this.players.every(p=>Object.hasOwn(this.votes,p.id)))this.finishVote();
+ }
+ else if(a.type==="leave"){if(!role.player||this.phase!=="lobby")throw Error("Выйти из комнаты можно в меню");this.players=this.players.filter(p=>p.id!==role.player);this.revision++;}
  else if(a.type==="remove"){if(!role.host||this.phase!=="lobby")throw Error("Удалять игрока можно только в меню");const n=this.players.length;this.players=this.players.filter(p=>p.id!==a.playerId);if(this.players.length===n)throw Error("Игрок уже отключён");this.revision++;}
   else if(a.type==="abort"){if(!role.host||this.phase==="lobby")throw Error("Только ТВ во время игры");this.resetLobby();}
   else if(a.type==="finish"){if(!role.host)throw Error("Только ТВ");if(this.phase!=="final")throw Error("Игра ещё не завершена");this.resetLobby();}
@@ -124,8 +149,14 @@ export class Game{
  }
  view(token){
   const role=this.role(token);if(!role)throw Error("Подключитесь повторно");
-  const q=this.current(),reveal=this.phase==="reveal";
-  const question=q&&["question","reveal"].includes(this.phase)?{id:q.id,mode:q.mode,input:q.input,prompt:q.prompt,rows:q.rows,options:q.options,matchOptions:q.matchOptions,segments:q.segments,seconds:q.seconds,points:q.points,...(reveal?{correct:["poll","rating","fill","hotspot"].includes(q.input)?undefined:q.correct,hotspot:q.hotspot,gaps:q.gaps,ratingCounts:q.input==="rating"?Array.from({length:5},(_,i)=>Object.values(this.answers).filter(a=>a===i+1).length):undefined,correctMatch:q.correctMatch,pollCounts:q.input==="poll"?q.options.map((_,i)=>Object.values(this.answers).filter(a=>a===i).length):undefined,acceptedTexts:q.acceptedTexts,targetNumber:q.targetNumber,correctOrder:q.correctOrder,correctChoices:q.correctChoices,explanation:q.explanation}:{})}:null;
-  return {code:this.code,phase:this.phase,revision:this.revision,roundId:this.roundId,serverNow:this.now(),deadline:this.deadline,host:!!role.host,vip:!!role.vip,you:role.player??null,players:this.players.map(({id,name,avatar,look})=>({id,name,avatar,...(look?{look}:{}),score:this.scores[id]??0,done:Object.hasOwn(this.answers,id),...(reveal?{result:this.results[id]}:{})})),title:this.pack?.title??"Видеологика",theme:this.pack?.theme??"studio",mode:q?.mode??null,modeTitle:this.pack?.roundTitles?.[q?.mode]??modeTitles[q?.mode]??"",number:Math.min((this.index??0)+1,this.questions?.length??0),total:this.questions?.length??0,question,mine:role.player&&Object.hasOwn(this.answers,role.player)?this.answers[role.player]:null};
+  const q=this.current(),reveal=this.phase==="reveal",voting=this.phase==="creative-vote";
+  let creative;
+  if(q?.input==="creative"&&["creative-ready","creative-vote","reveal"].includes(this.phase)){
+   const own=this.ballot.find(e=>e.author===role.player)?.id??null;
+   creative={submitted:this.ballot.length,voted:Object.keys(this.votes).length,ownEntry:own,mineVote:role.player?this.votes[role.player]??null:null,
+    ...(voting||reveal?{entries:this.ballot.map(e=>({id:e.id,text:e.text,...(reveal?{authorId:e.author,votes:this.results[e.author]?.votes??0,points:this.results[e.author]?.points??0}:{})}))}:{})};
+  }
+  const question=q&&["question","creative-ready","creative-vote","reveal"].includes(this.phase)?{id:q.id,mode:q.mode,input:q.input,prompt:q.prompt,rows:q.rows,options:q.options,matchOptions:q.matchOptions,segments:q.segments,seconds:q.seconds,points:q.points,voteSeconds:q.voteSeconds,...(reveal?{correct:["poll","rating","fill","hotspot","creative"].includes(q.input)?undefined:q.correct,hotspot:q.hotspot,gaps:q.gaps,ratingCounts:q.input==="rating"?Array.from({length:5},(_,i)=>Object.values(this.answers).filter(a=>a===i+1).length):undefined,correctMatch:q.correctMatch,pollCounts:q.input==="poll"?q.options.map((_,i)=>Object.values(this.answers).filter(a=>a===i).length):undefined,acceptedTexts:q.acceptedTexts,targetNumber:q.targetNumber,correctOrder:q.correctOrder,correctChoices:q.correctChoices,explanation:q.explanation}:{})}:null;
+  return {code:this.code,phase:this.phase,revision:this.revision,roundId:this.roundId,serverNow:this.now(),deadline:this.deadline,host:!!role.host,vip:!!role.vip,you:role.player??null,players:this.players.map(({id,name,avatar,look})=>({id,name,avatar,...(look?{look}:{}),score:this.scores[id]??0,done:Object.hasOwn(voting?this.votes:this.answers,id),...(reveal?{result:this.results[id]}:{})})),title:this.pack?.title??"Видеологика",theme:this.pack?.theme??"studio",mode:q?.mode??null,modeTitle:this.pack?.roundTitles?.[q?.mode]??modeTitles[q?.mode]??"",number:Math.min((this.index??0)+1,this.questions?.length??0),total:this.questions?.length??0,question,...(creative?{creative}:{}),mine:role.player&&Object.hasOwn(this.answers,role.player)?this.answers[role.player]:null};
  }
 }

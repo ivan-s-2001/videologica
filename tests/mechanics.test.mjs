@@ -52,14 +52,16 @@ test("несколько пропусков и оценка: точная про
  now=11000;g.tick();assert.equal(g.phase,"reveal");assert.deepEqual(g.view(g.host).question.ratingCounts,[0,1,0,0,2]);assert.equal(g.scores[ps[0].id],100);assert.equal(g.results[ps[0].id].correct,null);
 });
 
-test("Универсальный пробный эфир содержит все одиннадцать форматов и завершается с пятью игроками",async()=>{
+test("Универсальный пробный эфир содержит все двенадцать форматов и завершается с пятью игроками",async()=>{
  const {default:demo}=await import("../packs/community/studio-demo.json",{with:{type:"json"}});
- const pack=validatePack(demo);assert.equal(new Set(pack.items.map(x=>x.input)).size,11);
+ const pack=validatePack(demo);assert.equal(new Set(pack.items.map(x=>x.input)).size,12);
  const game=new Game(),players=Array.from({length:5},(_,i)=>game.join("Тест "+i,i));
  game.start(pack,{limit:99});
  for(let steps=0;steps<100&&game.phase!=="final";steps++){
   const q=game.current();
-  if(game.phase==="intro"||game.phase==="reveal"){game.action(game.host,{type:"next",phase:game.phase,roundId:game.roundId});continue}
+  if(game.phase==="intro"||game.phase==="creative-ready"||game.phase==="reveal"){game.action(game.host,{type:"next",phase:game.phase,roundId:game.roundId});continue}
+  if(game.phase==="creative-vote"){for(const p of players){const c=game.view(p.token).creative;game.action(p.token,{type:"vote",roundId:game.roundId,value:c.entries.find(e=>e.id!==c.ownEntry).id})}continue}
+  if(q.input==="creative"){for(const [i,p] of players.entries())game.action(p.token,{type:"answer",roundId:game.roundId,value:"Вариант "+i});continue}
   const value=q.input==="text"?q.acceptedTexts[0]:q.input==="number"?q.targetNumber:q.input==="order"?q.correctOrder:q.input==="multiple"?q.correctChoices:q.input==="match"?q.correctMatch:q.input==="fill"?q.gaps.map(g=>g[0]):q.input==="rating"?5:q.input==="poll"?0:q.input==="hotspot"?{x:q.hotspot.x,y:q.hotspot.y}:q.correct;
   for(const p of players)game.action(p.token,{type:"answer",roundId:game.roundId,value});
  }

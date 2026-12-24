@@ -660,3 +660,69 @@
 #resumeError:empty{display:none}
 .phone .leave-room{border:0;background:#e8e4d7;color:#526063;padding:9px 16px;min-height:44px;font:650 14px/1.2 var(--vl-font);border-radius:8px;margin-top:8px}
 .phone .leave-room:hover{background:#e2d9cb;color:#17252f}
+
+/* Творческий конкурс: анонимные бумажные ответы, отдельный момент раскрытия авторов. */
+.creative-write{display:flex;align-items:center;justify-content:center;gap:2cqw;max-width:76cqw;text-align:left}
+.creative-write>div{display:grid;gap:.45cqw;min-width:0}
+.creative-write strong{font:800 2.45cqw/1.1 var(--vl-headline);color:#245747}
+.creative-write small{font-size:1.28cqw;line-height:1.25;color:#505d60}
+.creative-paper{transform:rotate(-7deg);width:6.8cqw;height:8cqw;background:#fffdf6;box-shadow:.3cqw .4cqw 0 #e0d7c2;clip-path:polygon(0 1%,99% 0,97% 98%,89% 96%,83% 100%,74% 97%,66% 100%,55% 97%,45% 99%,33% 96%,20% 99%,12% 97%,1% 99%);display:grid;align-content:center;gap:.65cqw;padding:1.1cqw}
+.creative-paper i{height:.3cqw;border-radius:.2cqw;background:#a0bfb0}.creative-paper i:last-child{width:65%}
+.creative-ready{display:grid;align-content:center;justify-items:center;gap:.8cqw;text-align:center;padding:1cqw 3cqw!important}
+.creative-ready h1{font:800 4.3cqw/1.02 var(--vl-headline);font-variation-settings:"BNCE" 40}
+.creative-ready p{font-size:1.6cqw;color:#245747;font-weight:650;margin:0}
+.creative-ready .creative-ready-caption{font-size:1.25cqw;color:#505d60;font-weight:550}
+.creative-sealed{position:relative;width:14cqw;height:6.5cqw;display:grid;place-items:center}
+.creative-sealed span{position:absolute;width:6.7cqw;height:4.7cqw;background:#fffdf6;border-radius:.4cqw;box-shadow:0 .35cqw .2cqw #17252f19;transform:rotate(-15deg) translateX(-3.3cqw);isolation:isolate}
+.creative-sealed span:nth-child(2){background:#e8c1aa;transform:rotate(12deg) translateX(3.2cqw)}.creative-sealed span:nth-child(3){transform:rotate(-3deg) translateY(-.1cqw);background:#dce7d7}
+.creative-sealed span::after{content:"";position:absolute;inset:1cqw;background:repeating-linear-gradient(180deg,#8fa99b 0 .22cqw,transparent .22cqw 1cqw);opacity:.8}
+.creative-ready .next{margin-top:.7cqw;min-width:15cqw}
+.question.creative-vote{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.45cqw}
+.creative-vote-main{display:grid;grid-template-rows:auto minmax(0,1fr);align-content:stretch;align-items:center;gap:.65cqw;min-height:0}
+.creative-vote-main>h1{font:800 2.2cqw/1.12 var(--vl-headline);font-variation-settings:"BNCE" 40;text-align:center;text-wrap:balance;max-width:88cqw;margin:0 auto}
+.creative-ballot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6cqw 1.25cqw;width:min(87cqw,100%);align-content:center;justify-self:center;min-height:0}
+.creative-note{position:relative;isolation:isolate;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.6cqw;padding:.85cqw 1.2cqw;min-height:4.2cqw}
+.creative-note::before{content:"";position:absolute;inset:0;background:#fffdf6;z-index:-1;clip-path:polygon(0 3%,12% 0,25% 3%,47% 0,75% 3%,99% 0,100% 97%,84% 100%,55% 97%,34% 100%,15% 97%,0 100%);filter:drop-shadow(.15cqw .2cqw .12cqw #17252f14)}
+.creative-letter{font:800 2.2cqw/1 var(--vl-headline);color:#a65532;min-width:2cqw;text-align:center}
+.creative-note-body{min-width:0;display:grid;gap:.25cqw}
+.creative-note p{font:650 1.65cqw/1.18 var(--vl-font);overflow-wrap:anywhere;white-space:pre-wrap;margin:0;color:#17252f}
+.creative-ballot.many .creative-note{padding:.52cqw .9cqw;min-height:3.1cqw}
+.creative-ballot.long-ballot .creative-note p{font-size:1.22cqw;line-height:1.2}
+.creative-ballot.long-ballot .creative-letter{font-size:1.7cqw}
+.creative-author{display:flex;align-items:center;justify-content:space-between;gap:.7cqw;font-size:1.03cqw;color:#526063;min-width:0}
+.creative-author b{overflow-wrap:anywhere;color:#245747}
+.creative-author span{white-space:nowrap;font-weight:700}
+.creative-note.creative-winner::before{background:#dcebd8}.creative-note.creative-winner .creative-letter{color:#176440}
+.question.reveal.creative-reveal{grid-template-rows:auto minmax(0,1fr) auto;gap:.5cqw}
+.creative-reveal .creative-ballot{align-self:center}
+.creative-reveal .reveal-header h1{font-size:1.85cqw;line-height:1.1}
+.creative-result-foot{display:flex;justify-content:center;align-items:center;gap:1cqw;color:#526063;font-size:1.05cqw;line-height:1.2;flex-wrap:wrap;text-align:center;width:100%}
+.creative-empty{align-self:center;justify-self:center;color:#70412e;font:750 2cqw var(--vl-headline)}
+.phone-question[data-input=creative] textarea{width:100%;min-height:128px;border:1px solid transparent;border-radius:10px;background:#fffdf6;color:#17252f;padding:12px;font:500 17px/1.4 var(--vl-font);resize:vertical}
+.creative-count{text-align:right;font-size:12px;color:#526063}
+.phone-ballot{display:grid;gap:9px}
+.phone-ballot .phone-option{font-size:15px;min-height:60px}
+.phone-ballot .phone-option:disabled{opacity:.55}
+.phone-ballot .phone-option b small{display:block;color:#526063;font-size:12px;margin-top:3px}
+.creative-phone-vote h1{font-size:29px}
+.question[data-input=creative] .challenge-scene>h1{line-height:1.15}
+.creative-ready h1{line-height:1.12}
+.creative-reveal.long-prompt .reveal-header h1{font-size:3.1cqw;line-height:1.13}
+.creative-reveal .creative-ballot.long-ballot .creative-note{padding:.42cqw .85cqw}
+.creative-reveal .creative-ballot.long-ballot .creative-note p{font-size:1.16cqw}
+.creative-original-prompt{font:800 2.25cqw/1.2 var(--vl-headline);text-align:center;overflow-wrap:anywhere;max-width:78cqw;margin:0 auto}
+.phone .creative-phone-vote{padding-bottom:76px}
+.phone .creative-phone-vote #voteSubmit{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(calc(100vw - 32px),528px);z-index:5;background:#245747;box-shadow:0 4px 14px #17252f24}
+.phone .creative-phone-vote #voteSubmit:hover:not(:disabled){background:#1c4639}
+@media(prefers-reduced-motion:no-preference){
+ .creative-sealed span{animation:creative-slip .42s cubic-bezier(.15,.8,.2,1) both}
+ .creative-sealed span:nth-child(2){animation-delay:.06s}.creative-sealed span:nth-child(3){animation-delay:.12s}
+ .creative-note{animation:creative-note-in .32s ease-out both}
+ .creative-note:nth-child(2n){animation-delay:.035s}
+ .creative-note.creative-winner{animation:creative-winner .48s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes creative-slip{from{opacity:0;translate:0 1.3cqw;scale:.85}to{opacity:1;translate:0 0;scale:1}}
+ @keyframes creative-note-in{from{opacity:0;translate:0 .45cqw}to{opacity:1;translate:0 0}}
+ @keyframes creative-winner{from{opacity:.55;scale:.98}65%{opacity:1;scale:1.02}to{opacity:1;scale:1}}
+}
+/* Сохраняем контраст белого текста при наведении на тёмные кнопки эфира. */
+.tv .reveal .next:hover:not(:disabled),.tv .intro .next:hover:not(:disabled){background:#2d6555;color:#fffdf6}

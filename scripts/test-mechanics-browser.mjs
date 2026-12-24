@@ -67,7 +67,7 @@ try {
  await editor.waitForFunction(()=>document.querySelector('#packTitle').value.includes('(копия)'));
  assert.match(await editor.locator('#packTitle').inputValue(),/Пробный эфир/);
  await editor.locator('#gameSave').click();await editor.waitForFunction(()=>document.querySelector('#saveStatus').textContent==='Набор сохранён в игре',null,{timeout:10000}).catch(async e=>{throw Error('Сохранение: '+await editor.locator('#toast').textContent()+'; '+await editor.locator('#validation').textContent()+'; '+e.message)});
- const savedList=await api('/api/logic-editor?list=1',undefined,b.editorToken);assert(savedList.games.some(g=>!g.builtin&&g.title.includes('Пробный эфир')&&g.count===11));
+ const savedList=await api('/api/logic-editor?list=1',undefined,b.editorToken);assert(savedList.games.some(g=>!g.builtin&&g.title.includes('Пробный эфир')&&g.count===12));
  const damaged='{"library":[{"version":1,"id":"old-draft","items":[{"id":"invalid"}]}],"activeId":"old-draft"}';
  await editor.evaluate(raw=>localStorage.setItem('videologica-editor-v1',raw),damaged);
  await editor.reload();await editor.locator('#recoverDraft').waitFor();
