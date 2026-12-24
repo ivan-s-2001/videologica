@@ -38,9 +38,16 @@ let lastRev=game.revision;
 const json=(res,status,value)=>{res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(JSON.stringify(value))};
 function broadcast(){
  if(game.revision===lastRev)return;lastRev=game.revision;
- for(const {res,token} of clients){try{res.write("data: "+JSON.stringify(game.view(token))+"\n\n")}catch{res.end()}}
+ for(const c of clients){const {res,token}=c;try{
+  if(!game.role(token)){clients.delete(c);res.end("event: revoked\ndata: {}\n\n");continue}
+  res.write("data: "+JSON.stringify(game.view(token))+"\n\n")
+ }catch{clients.delete(c);res.end()}}
 }
-function loopback(req){return ["127.0.0.1","::1","::ffff:127.0.0.1"].includes(req.socket.remoteAddress)}
+function loopback(req){
+ if(!["127.0.0.1","::1","::ffff:127.0.0.1"].includes(req.socket.remoteAddress))return false;
+ // Не выдаём секреты при DNS-rebinding: адрес клиента и имя сайта должны быть локальными.
+ try{return ["127.0.0.1","localhost","[::1]"].includes(new URL("http://"+req.headers.host).hostname)}catch{return false}
+}
 const bearer=req=>String(req.headers.authorization??"").replace(/^Bearer /,"");
 function editorAuthorized(req){const a=Buffer.from(bearer(req)),b=Buffer.from(editorToken);return a.length===b.length&&timingSafeEqual(a,b)}
 async function body(req,limit=16384){const parts=[];let size=0;for await(const part of req){size+=part.length;if(size>limit)throw Error("Слишком большой файл");parts.push(part)}return JSON.parse(Buffer.concat(parts).toString("utf8"))}
@@ -62,6 +69,7 @@ const server=http.createServer(async(req,res)=>{
  if(p==="/api/games"&&req.method==="GET"){json(res,200,{games:meta()});return}
  if(p==="/api/join"&&req.method==="POST"){const b=await body(req);if(String(b.code??"").toUpperCase()!==game.code)throw Error("Неверный код комнаты");const player=game.join(b.name,b.avatar);broadcast();json(res,200,{token:player.token,id:player.id});return}
  if(p==="/api/action"&&req.method==="POST"){const a=await body(req);game.action(bearer(req),a,getPack);broadcast();json(res,200,{ok:true});return}
+ if(p==="/api/session"&&req.method==="GET"){json(res,game.role(bearer(req))?200:401,{valid:!!game.role(bearer(req))});return}
  if(p==="/api/events"&&req.method==="GET"){
   const token=u.searchParams.get("token")??"";if(!game.role(token)){json(res,401,{error:"Подключитесь повторно"});return}
   if(clients.size>=60){json(res,503,{error:"Слишком много подключений"});return}

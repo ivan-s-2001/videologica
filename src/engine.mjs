@@ -108,6 +108,7 @@ export class Game{
   this.phase="reveal";this.deadline=null;this.revision++;
  }
  tick(){if(this.phase==="question"&&this.now()>=this.deadline)this.resolve()}
+ resetLobby(){this.phase="lobby";this.roundId=null;this.deadline=null;this.answers={};this.results={};this.scores={};this.pack=null;this.questions=[];this.index=0;this.revision++}
  action(token,a,packLookup){
   const role=this.role(token);if(!role)throw Error("Подключитесь повторно");
   this.tick();
@@ -115,8 +116,8 @@ export class Game{
   else if(a.type==="next"){if(!role.host&&!role.vip)throw Error("Следующий экран переключает ведущий");if(a.roundId!==this.roundId||a.phase!==this.phase)throw Error("Экран уже сменился");if(this.phase==="intro")this.begin();else if(this.phase==="reveal"){const prev=this.current();if(++this.index>=this.questions.length){this.phase="final";this.roundId=randomUUID();this.revision++;}else if(this.current().mode!==prev.mode){this.phase="intro";this.roundId=randomUUID();this.revision++;}else this.begin();}else throw Error("Сначала завершите вопрос");}
   else if(a.type==="answer"){if(!role.player||this.phase!=="question"||a.roundId!==this.roundId||Object.hasOwn(this.answers,role.player))throw Error("Ответ уже недоступен");const v=answer(this.current(),a.value);if(v===null)throw Error("Некорректный ответ");this.answers[role.player]=v;this.revision++;if(this.players.every(p=>Object.hasOwn(this.answers,p.id)))this.resolve();}
   else if(a.type==="remove"){if(!role.host||this.phase!=="lobby")throw Error("Удалять игрока можно только в меню");const n=this.players.length;this.players=this.players.filter(p=>p.id!==a.playerId);if(this.players.length===n)throw Error("Игрок уже отключён");this.revision++;}
-  else if(a.type==="abort"){if(!role.host||this.phase==="lobby")throw Error("Только ТВ во время игры");this.phase="lobby";this.roundId=null;this.deadline=null;this.answers={};this.results={};this.scores={};this.revision++;}
-  else if(a.type==="finish"){if(!role.host)throw Error("Только ТВ");if(this.phase!=="final")throw Error("Игра ещё не завершена");this.phase="lobby";this.roundId=null;this.revision++;}
+  else if(a.type==="abort"){if(!role.host||this.phase==="lobby")throw Error("Только ТВ во время игры");this.resetLobby();}
+  else if(a.type==="finish"){if(!role.host)throw Error("Только ТВ");if(this.phase!=="final")throw Error("Игра ещё не завершена");this.resetLobby();}
   else throw Error("Неизвестное действие");return this.revision;
  }
  view(token){

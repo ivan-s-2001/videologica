@@ -36,6 +36,16 @@ try {
  await tv.locator('.question.reveal').waitFor();await shot(tv,q.input+'-reveal');await shot(phone,q.input+'-phone-reveal');
  s=await state();assert.equal(s.phase,'reveal');await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);
  }
+ // Проверяем второй эфир без старых очков, отключение реального телефона и повторный вход.
+ await tv.locator('.final').waitFor();
+ await tv.locator('#finish').click();await tv.locator('.lobby').waitFor();await phone.getByRole('heading',{name:'Ты в игре!'}).waitFor();
+ const lobby=await state();assert.equal(lobby.number,0);assert(lobby.players.every(p=>!p.done&&p.score===0));
+ await api('/api/action',{type:'remove',playerId:players[0].id},host);
+ await phone.locator('#joinForm').waitFor();assert.match(await phone.locator('#joinError').textContent(),/отключил|не в комнате/);
+ assert.equal(await phone.evaluate(()=>sessionStorage.getItem('video-player')),'');
+ await phone.locator('#code').fill(b.code);await phone.locator('#name').fill('Ваня снова');await phone.locator('[data-avatar="0"]').click();await phone.locator('#joinForm button.primary').click();await phone.locator('.wait').waitFor();
+ assert.equal((await state()).players.length,5);
+ await phone.reload();await phone.locator('.wait').waitFor();
  await editor.goto(base+'/editor');await editor.locator('#librarySelect').waitFor();await editor.locator('#fileImport').setInputFiles({name:'mechanics.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(pack))});await editor.locator('#inputType').waitFor();await editor.locator('[data-id="test-match"]').click();await editor.locator('.match-opt').nth(5).waitFor();await shot(editor,'editor-match');await editor.locator('[data-rmopt="5"]').click();assert.equal(await editor.locator('.match-opt').count(),5);await editor.locator('#addOpt').click();await editor.locator('.match-opt').nth(5).fill('Гранат');await editor.locator('.opt').nth(5).fill('Греция');await editor.reload();assert.equal(await editor.locator('.match-opt').count(),6);
  await editor.locator('[data-id="test-fill"]').click();await editor.locator('[data-gap]').nth(1).waitFor();await editor.locator('#addGap').click();await editor.locator('[data-gap="2"]').fill('зима');await editor.locator('[data-segment="3"]').fill('!');await shot(editor,'editor-fill');await editor.reload();assert.equal(await editor.locator('[data-gap]').count(),3);await editor.locator('[data-rmgap="2"]').click();assert.equal(await editor.locator('[data-gap]').count(),2);await editor.locator('[data-id="test-rating"]').click();await shot(editor,'editor-rating');
  const dl=editor.waitForEvent('download');await editor.locator('#exportBtn').click();const download=await dl;assert(download.suggestedFilename().endsWith('.json'));
