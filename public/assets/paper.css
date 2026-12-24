@@ -24,3 +24,17 @@
 .phone-question .choice-mark{color:#98512e}
 #phone .stage-option b,#phone .stage-option .preview-letter{color:#17252f}
 #phone .stage-option.correct b,#phone .stage-option.correct .preview-letter{color:#176440}
+
+/* Чистая светлая бумага, не набор цветных плашек. Цвет остаётся смысловым акцентом. */
+.answer-field .tv-option,.picture-options .picture-option,.phone-question .phone-option,.preview-answer-field .stage-option,.preview-picture-grid .preview-picture,#phone .stage-option,
+.answer-field .tv-option:nth-child(n),.picture-options .picture-option:nth-child(n),.phone-question .phone-option:nth-child(n),.preview-answer-field .stage-option:nth-child(n),.preview-picture-grid .preview-picture:nth-child(n),#phone .stage-option:nth-child(n){--paper-color:#fffdf7;filter:drop-shadow(0 3px 3px #30261425)}
+.answer-field .tv-option::before,.picture-options .picture-option::before,.phone-question .phone-option::before,.preview-answer-field .stage-option::before,.preview-picture-grid .preview-picture::before,#phone .stage-option::before{background-blend-mode:normal}
+.answer-field .tv-option.correct,.picture-options .picture-option.correct,.phone-question .phone-option.chosen,.preview-answer-field .stage-option.correct,.preview-picture-grid .preview-picture.correct,#phone .stage-option.correct{--paper-color:#e4f0e2;color:#176440}
+.answer-field .tv-option.incorrect,.picture-options .picture-option.incorrect,.preview-answer-field .stage-option.incorrect{opacity:1;color:#59615e;--paper-color:#efeee8}
+.answer-field .tv-option>span.answer-index,.picture-option .answer-index,.phone-question .phone-option span,.preview-answer-field .stage-option .preview-letter,.preview-picture>b,#phone .stage-option .preview-letter{color:#98512e;font-family:var(--vl-headline);font-weight:800}
+.answer-field .tv-option:nth-child(even)>span.answer-index,.picture-option:nth-child(even) .answer-index,.phone-question .phone-option:nth-child(even) span,.preview-answer-field .stage-option:nth-child(even) .preview-letter{color:#98512e}
+.answer-field .tv-option.correct>span.answer-index,.picture-option.correct .answer-index,.phone-question .phone-option.chosen span,.preview-answer-field .stage-option.correct .preview-letter,.preview-picture.correct>b,#phone .stage-option.correct .preview-letter{color:#176440}
+.answer-field .tv-option.incorrect>span.answer-index{color:#696e68}
+.answer-field[data-input=order] .tv-option>span.answer-index,.preview-challenge[data-input=order] .preview-letter{background:#eee3cf!important;color:#70412e}
+.answer-field[data-input=order].is-reveal .tv-option>span.answer-index{background:#176440!important;color:white}
+.phone-question .phone-option b{font-weight:650;font-size:18px}

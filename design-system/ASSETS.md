@@ -4,10 +4,13 @@
 
 - `public/assets/characters/` — 16 разных персонажей, 5 состояний на героя: ожидание, размышление, ответ принят, радость, огорчение. 80 SVG из авторского набора [Open Peeps](https://www.openpeeps.com/), художник Pablo Stanley, CC0; DiceBear Open Peeps 9.4.3. Сохраняются ID игроков при переходе между фазами; цвет и силуэт не прыгают.
 - `public/assets/logic/` — 105 локальных векторных предметов для загадок, исходные ID сохранены. IconPark (Apache-2.0), Lucide (ISC), Tabler (MIT); оригинальные простые SVG для точно обозначенных предметов и цветов. Источник каждого изображения — `catalog.json`. Иллюстрации и подписи не превращаются в таблички, а содержимое вопроса остаётся редактируемым.
-- `public/assets/type/` — Onest и Oswald, кириллица и латиница, SIL OFL.
+- `public/assets/type/` — Podkova, Golos Text, Oswald и резервный Onest, кириллица и латиница, SIL OFL.
 - `public/assets/logo.svg` — векторный знак Видеологики. `icons.svg` — Phosphor Regular, MIT. Сцена собирается из живых компонентов, а не растрового фона.
 - `scripts/create-show-art.mjs` и `scripts/art-tools/package-lock.json` — генерация SVG из лицензированных исходных векторных форм без нейросети; версии закреплены. Установка: `npm ci --prefix scripts/art-tools`; запуск `node scripts/create-show-art.mjs` из корня проекта.
 
 Тематические наборы на следующих этапах: отдельные палитры, обложки, сменные декоративные элементы, необязательные аксессуары, не меняющие основную идентичность. Пользователю не навязываются новогодние костюмы.
 
 Звук пока не включён. Предусмотрены будущие короткие звуковые отбивки (подключение, вопрос, предупреждение таймера, ответ, очки, финал) и опциональная музыка; использовать только разрешённые оригинальные ресурсы. Игра остаётся понятной без звука.
+
+- Podkova, авторы проекта Cyreal, SIL OFL 1.1: https://github.com/cyrealtype/Podkova. Файлы WOFF2 из `@fontsource-variable/podkova@5.3.1`, кириллица/латиница и расширения, лицензия `LICENSES/Podkova-OFL.txt`.
+- Golos Text, авторы проекта Golos Text, SIL OFL 1.1: https://github.com/googlefonts/golos-text. Файлы WOFF2 из `@fontsource-variable/golos-text@5.3.1`, те же наборы символов, лицензия `LICENSES/GolosText-OFL.txt`.

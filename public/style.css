@@ -262,3 +262,16 @@
 .reveal .answer-hero>strong{font-size:3.4cqw;line-height:1.3}.reveal .answer-hero.numeric>strong{font-size:4.2cqw}
 .reveal .explanation{text-align:center;justify-self:center;max-width:89cqw;font-size:1.08cqw}
 .reveal-answer-row{width:min(100%,85cqw);justify-self:center;gap:.35cqw 1.1cqw}
+
+/* Афишный заголовок — Podkova, читаемый ответ — Golos Text, счёт — Oswald. */
+.question h1,.intro h1,.lobby h1,.final h1{font-family:var(--vl-headline);font-weight:800;letter-spacing:-.018em}
+.question:not(.reveal)>h1{font-size:3.35cqw;line-height:1.04}
+.question:not(.reveal).medium-prompt>h1{font-size:2.72cqw}.question:not(.reveal).long-prompt>h1{font-size:2.07cqw}
+.reveal-header h1{font-family:var(--vl-headline);font-weight:800;font-size:2.3cqw;line-height:1.08}
+.reveal.long-prompt .reveal-header h1{font-size:1.74cqw}
+.answer-field .tv-option strong,.no-art .answer-field .tv-option strong{font-family:var(--vl-font);font-weight:650;font-size:1.81cqw;line-height:1.19}
+.no-art .answer-field .tv-option strong{font-size:2.23cqw}.answer-field.dense .tv-option strong,.no-art .answer-field.dense .tv-option strong{font-size:1.38cqw}
+.wide-answers .answer-field.dense .tv-option strong,.wide-answers.no-art .answer-field.dense .tv-option strong{font-size:1.2cqw;line-height:1.16}
+.reveal .answer-field .tv-option strong{font-size:1.46cqw}.reveal .wide-answers .answer-field.dense .tv-option strong{font-size:1.03cqw}
+.phone .phone-question h1,.phone .wait h1,.phone .join-phone h1{font-family:var(--vl-headline);font-weight:800;letter-spacing:-.015em}
+.phone .phone-question h1{font-size:31px;line-height:1.1}
