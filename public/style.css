@@ -317,3 +317,67 @@
 .challenge-scene .challenge-body .clue-token img{filter:drop-shadow(.15cqw .22cqw 0 #fffdf7) drop-shadow(.15cqw .4cqw .3cqw #17252f19)}
 .challenge-scene .challenge-body .clue-token:has(.clue-symbol) {flex:0 0 auto}
 .challenge-scene .challenge-body .clue-symbol{font-family:var(--vl-headline);font-weight:750}
+
+/* Читаемость с дивана. Большие заголовки и рисунки, без мелких плашек и пустых полей. */
+.question:not(.reveal){padding:.22cqw 1.1cqw .35cqw;gap:.22cqw}
+.question:not(.reveal) .question-top{gap:2.1cqw}
+.question:not(.reveal) .round-caption .eyebrow{font-family:var(--vl-headline);font-size:1.55cqw;font-weight:950}
+.question:not(.reveal) .round-points{font-size:2cqw}
+.question:not(.reveal) .round-points small,.question:not(.reveal) .broadcast-counter small{font-size:1.22cqw}
+.question:not(.reveal) .broadcast-counter .timer{font-size:2.65cqw;height:3.1cqw;width:5.8cqw}
+.question:not(.reveal) .broadcast-counter{grid-template-columns:auto 5.8cqw}
+.question:not(.reveal)>.challenge-scene{gap:1.05cqw}
+.challenge-scene>h1{font-family:var(--vl-headline);font-size:3.65cqw;font-weight:1000;line-height:1.03;letter-spacing:-.03em;max-width:90cqw}
+.question:not(.reveal).medium-prompt .challenge-scene>h1{font-size:3cqw}.question:not(.reveal).long-prompt .challenge-scene>h1{font-size:2.15cqw;line-height:1.1}
+.question:not(.reveal) .challenge-scene .challenge-body .clue-token img{width:13.6cqw;height:13.6cqw}
+.question:not(.reveal) .challenge-scene .challenge-body .clue-line:has(.clue-token:nth-child(4)) .clue-token img{width:11.2cqw;height:11.2cqw}
+.question:not(.reveal) .challenge-scene .challenge-body .multi-row .clue-line:has(.clue-token:nth-child(4)) .clue-token img,
+.question:not(.reveal) .challenge-scene .challenge-body .multi-row .clue-token img{width:4.15cqw;height:4.15cqw}
+.question:not(.reveal) .challenge-scene .challenge-body.open-task .multi-row .clue-line:has(.clue-token:nth-child(4)) .clue-token img,
+.question:not(.reveal) .challenge-scene .challenge-body.open-task .multi-row .clue-token img{width:5.65cqw;height:5.65cqw}
+.question:not(.reveal) .challenge-scene .challenge-body.crowded .multi-row .clue-line:has(.clue-token:nth-child(4)) .clue-token img,
+.question:not(.reveal) .challenge-scene .challenge-body.crowded .multi-row .clue-token img{width:2.7cqw;height:2.7cqw}
+.question:not(.reveal) .challenge-scene .challenge-body.wide-answers .clue-token img{width:2.65cqw;height:2.65cqw}
+.challenge-scene .challenge-body.has-art{gap:.65cqw}
+.challenge-scene .answer-field{width:min(86cqw,100%);gap:.25cqw}
+.challenge-scene .answer-field .answer-kicker{font-size:1.15cqw}
+.challenge-scene .answer-field .tv-options{gap:.65cqw 1.25cqw}
+.challenge-scene .answer-field .tv-option{min-height:4.3cqw;padding:.55cqw 1.35cqw;gap:.85cqw}
+.challenge-scene .answer-field .tv-option strong{font-size:2.15cqw;font-weight:680;line-height:1.15}
+.challenge-scene .answer-field .tv-option>span.answer-index{font-family:var(--vl-headline);font-weight:1000;font-size:2.8cqw;width:2.5cqw;line-height:1.15}
+.challenge-scene .answer-field[data-input=multiple] .tv-option>span.answer-index{font-size:1.65cqw;width:2.7cqw}
+.challenge-scene .answer-field[data-input=order] .tv-option>span.answer-index{font-size:2.15cqw}
+.challenge-scene .no-art .answer-field .tv-option{min-height:5.7cqw}
+.challenge-scene .no-art .answer-field .tv-option strong{font-size:2.65cqw}
+.challenge-scene .answer-field.dense .tv-option{min-height:3.45cqw;padding:.4cqw 1.1cqw}
+.challenge-scene .answer-field.dense .tv-option strong{font-size:1.65cqw;line-height:1.16}
+.challenge-scene .wide-answers .answer-field.dense .tv-option strong{font-size:1.36cqw}
+.challenge-scene .wide-answers .answer-field .tv-option>span.answer-index{font-size:2.1cqw;width:2cqw}
+.challenge-scene .wide-answers .answer-field{width:89cqw}
+.challenge-scene .picture-art{height:15cqw}
+.challenge-scene .picture-options{width:87cqw}
+.picture-option .answer-index{font-family:var(--vl-headline);font-weight:1000;font-size:3cqw}
+.picture-option strong{font-size:1.7cqw}
+.challenge-scene .challenge-body .clue-symbol{font-size:3.15cqw}
+.challenge-scene .challenge-body .multi-row .clue-symbol{font-size:2.7cqw}
+.challenge-scene .challenge-body.open-task .multi-row .clue-symbol{font-size:3.05cqw}
+.challenge-scene .open-answer p{font-size:2.05cqw}.challenge-scene .open-answer p small{font-size:1.25cqw}
+.challenge-scene .open-answer>span,.challenge-scene .open-answer.numeric>span{font-size:4.7cqw}
+.question:not(.reveal)>.question-footer{font-size:1.14cqw}
+.intro h1,.final h1,.lobby h1{font-family:var(--vl-art-display);font-weight:400;line-height:1.05;letter-spacing:-.015em}
+.intro h1{font-size:5.15cqw}.lobby h1{font-size:4.75cqw}.final h1{font-size:4.7cqw}
+.reveal-header h1{font-family:var(--vl-headline);font-weight:1000;font-size:2.65cqw}
+.reveal .answer-field{width:85cqw}
+.reveal .answer-field .tv-option strong{font-size:1.8cqw}
+.reveal .answer-field .tv-option{min-height:3.1cqw}
+.reveal .answer-field .tv-option>span.answer-index{font-family:var(--vl-headline);font-size:2.2cqw;font-weight:950}
+.reveal .answer-field[data-input=multiple] .tv-option>span.answer-index{font-size:1.45cqw}
+.reveal .wide-answers .answer-field.dense .tv-option strong{font-size:1.18cqw}
+.reveal .explanation{font-size:1.19cqw}
+.phone .phone-question h1,.phone .wait h1,.phone .join-phone h1{font-family:var(--vl-headline);font-weight:1000}
+.phone .phone-question h1{font-size:32px;line-height:1.08}
+.phone .phone-question .phone-option b{font-size:19px;font-weight:700}
+/* Nunito Black остаётся читаемым и выразительным даже на крупных титрах;
+   нарочито пузырчатый декоративный вариант отсеян при сравнении. */
+.intro h1,.final h1,.lobby h1{font-family:var(--vl-headline);font-weight:1000}
+.intro h1{font-size:5.7cqw}.lobby h1{font-size:5.15cqw}.final h1{font-size:5.15cqw}

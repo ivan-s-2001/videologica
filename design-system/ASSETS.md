@@ -21,3 +21,4 @@
 - Реестр источников также копируется в `public/assets/logic/illustrations-sources.json` для локального дистрибутива и Pages.
 - Цветовые фигуры и специальные авторские символы сохранены там, где их вид важен для логики задания.
 - [Rubik](https://github.com/googlefonts/rubik) и [Dela Gothic One](https://github.com/syakuzen/DelaGothic) — открытые шрифты SIL OFL. Файлы Fontsource 5.3.1; лицензии `LICENSES/Rubik-OFL.txt` и `LICENSES/DelaGothicOne-OFL.txt`.
+- [Nunito](https://github.com/googlefonts/nunito) — SIL OFL 1.1, Fontsource 5.3.1, кириллица/латиница и расширения. Лицензия `LICENSES/Nunito-OFL.txt`.
