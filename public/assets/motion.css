@@ -77,3 +77,12 @@
 .studio[data-motion=update] .led>section,.studio[data-motion=update] .led>section *,.studio[data-motion=update] .led>section *::before,.studio[data-motion=update] .led>section *::after,#app.phone[data-motion=update] .phone-body,#app.phone[data-motion=update] .phone-body *{animation:none!important}
 html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:no-preference){
+ .studio[data-phase=reveal][data-motion=scene] .player-answer{animation:vl-result-slip .36s ease-out both}
+ .studio[data-phase=reveal][data-motion=scene] .contestant:nth-child(2) .player-answer{animation-delay:.045s}
+ .studio[data-phase=reveal][data-motion=scene] .contestant:nth-child(3) .player-answer{animation-delay:.09s}
+ .studio[data-phase=reveal][data-motion=scene] .contestant:nth-child(4) .player-answer{animation-delay:.135s}
+ .studio[data-phase=reveal][data-motion=scene] .contestant:nth-child(5) .player-answer{animation-delay:.18s}
+ @keyframes vl-result-slip{from{opacity:0;transform:translateY(.65cqw)}to{opacity:1;transform:translateY(0)}}
+ html[data-motion=off] .studio .player-answer{animation:none!important}
+}

@@ -8,7 +8,7 @@ import {StageMusic,MUSIC_SCENES} from "./assets/music.js";
 import {visualCluePages} from "./assets/clue-pages.js";
 import {PRESET_LOOKS,HEADS,ACCESSORIES,FACIAL_HAIR,SKINS,HAIRS,SHIRTS,COLORABLE_HEADWEAR,COVERED_HAIR,HEADWEAR_COLORS,normalizeLook,customAvatarUrl} from "./assets/avatar-options.js?v=019";
 const names=AVATARS.map(a=>a.name);
-let token=null,state=null,boot=null,qr=null,packId="",limit=99,interfaceIp="",order=[],selected=[],matches=[],fillDraft=[],ratingDraft=0,hotspotDraft=null,draft="",cluesShown=false,answerPending=false,notice="",source=null,joinAvatar=0,games=[],settingsOpen=false,revealPage="answer",joinLook=null,joinPoll=null,lobbyInfo=null,pollBusy=false,cluePage=0,resumeInfo=null,creativeVoteDraft=null;
+let token=null,state=null,boot=null,qr=null,packId="",limit=99,interfaceIp="",order=[],selected=[],matches=[],fillDraft=[],ratingDraft=0,hotspotDraft=null,draft="",cluesShown=false,answerPending=false,notice="",source=null,joinAvatar=0,games=[],settingsOpen=false,revealPage="answer",resultPage=0,joinLook=null,joinPoll=null,lobbyInfo=null,pollBusy=false,cluePage=0,resumeInfo=null,creativeVoteDraft=null;
 const params=new URLSearchParams(location.search), joinPage=location.pathname==="/join";
 const previewMode=location.pathname.endsWith("/stage-preview.html");
 const directLobby=params.get("lobby")==="1";let hostMenuView=directLobby?"lobby":"home",settingsBack="home",networkSettingsOpen=false;
@@ -137,7 +137,23 @@ function challengeBody(q,reveal=false){
  const size=q.rows.length>3?"crowded":q.rows.length>1?"multi":q.rows.some(r=>r.length>6)?"wide":"";const pagination=hasArt&&visualCluePages(q.rows).compact;
  return `<div class="challenge-body ${hasArt?"has-art":"no-art"} ${picture?"visual-choices":""} ${open?"open-task":""} ${size} ${lengthy?"wide-answers":""} ${pagination?"paged-clues":""}" data-input="${q.input}">${hasArt?`<div class="challenge-art">${stageClues(q)}</div>`:""}${optionsTV(q,reveal)}</div>`
 }
-function scoreboard(reveal=false){if(state.phase==="lobby"&&!state.players.length)return `<div class="roster"><div class="empty-players" data-player="empty-preview"><div class="empty-seats"><i></i><i></i><i></i></div><b>Здесь появятся игроки</b><small>Подключитесь по QR-коду</small></div></div>`;return `<div class="roster" style="--count:${Math.max(state.players.length,2)}">${state.players.map(p=>`<div data-player="${esc(p.id)}" class="contestant ${p.name.length>16?"long-name":""} ${p.done?"is-done":""} ${p.result?.correct?"is-correct":""}">${puppet(p.avatar,p.result?(p.result.correct===null?(state.question?.input==="creative"&&p.result.points>0?"cheer":"idle"):p.result.correct?"cheer":"miss"):["question","creative-vote"].includes(state.phase)?(p.done?"ready":"think"):"idle",p.name,p.look)}<div class="desk"><span>${esc(p.name)}</span>${state.phase==="lobby"?"":`<b>${p.score}${reveal&&p.result?.points?`<small>+${p.result.points}</small>`:""}</b>`}</div>${["question","creative-vote"].includes(state.phase)?`<div class="status-light ${p.done?"ready":""}" role="img" aria-label="${p.done?(state.phase==="creative-vote"?"Голос принят":"Ответ принят"):(state.phase==="creative-vote"?"Ждём голос":"Ждём ответ")}"></div>`:state.phase==="lobby"?`<button class="remove-player" data-remove="${esc(p.id)}" aria-label="Убрать ${esc(p.name)}">×</button>`:""}</div>`).join("")}</div>`}
+// Keep each answer tied to its player, not in a second anonymous scoreboard.
+function resultTone(q,p){
+ const v=p.result?.answer;
+ if(v===null||v===undefined)return "missing";
+ return ["poll","rating"].includes(q.input)?"neutral":p.result?.correct?"yes":"no";
+}
+function resultCaption(q,p){
+ const tone=resultTone(q,p);
+ return tone==="missing"?"Нет ответа":tone==="neutral"?"Ответ принят":tone==="yes"?"Верно":"Неверно";
+}
+function resultBubble(q,p){
+ const tone=resultTone(q,p),raw=personalTV(q,p.result?.answer);
+ const label=q.input==="hotspot"?(tone==="yes"?"В точку":tone==="no"?"Мимо":"Нет ответа"):raw;
+ const compact=label.length>36?label.slice(0,35).trimEnd()+"…":label;
+ return `<div class="player-answer ${tone}" title="${esc(personal(q,p.result?.answer))}"><span>${esc(compact)}</span><small>${esc(resultCaption(q,p))}${!["poll","rating"].includes(q.input)&&p.result?.points?" · +"+p.result.points:""}</small></div>`;
+}
+function scoreboard(reveal=false){if(state.phase==="lobby"&&!state.players.length)return `<div class="roster"><div class="empty-players" data-player="empty-preview"><div class="empty-seats"><i></i><i></i><i></i></div><b>Здесь появятся игроки</b><small>Подключитесь по QR-коду</small></div></div>`;const showAnswers=reveal&&state.question&&state.question.input!=="creative"&&revealPage!=="details";return `<div class="roster ${showAnswers?"answer-roster":""}" style="--count:${Math.max(state.players.length,2)}">${state.players.map(p=>`<div data-player="${esc(p.id)}" class="contestant ${p.name.length>16?"long-name":""} ${p.done?"is-done":""} ${p.result?.correct?"is-correct":""}">${showAnswers?resultBubble(state.question,p):""}${puppet(p.avatar,p.result?(p.result.correct===null?(state.question?.input==="creative"&&p.result.points>0?"cheer":"idle"):p.result.correct?"cheer":"miss"):["question","creative-vote"].includes(state.phase)?(p.done?"ready":"think"):"idle",p.name,p.look)}<div class="desk"><span>${esc(p.name)}</span>${state.phase==="lobby"?"":`<b>${p.score}${reveal&&!showAnswers&&p.result?.points?`<small>+${p.result.points}</small>`:""}</b>`}</div>${["question","creative-vote"].includes(state.phase)?`<div class="status-light ${p.done?"ready":""}" role="img" aria-label="${p.done?(state.phase==="creative-vote"?"Голос принят":"Ответ принят"):(state.phase==="creative-vote"?"Ждём голос":"Ждём ответ")}"></div>`:state.phase==="lobby"?`<button class="remove-player" data-remove="${esc(p.id)}" aria-label="Убрать ${esc(p.name)}">×</button>`:""}</div>`).join("")}</div>`}
 function nextButton(label){return `<button class="primary next" id="next">${label} <span>→</span></button>`}
 const timerText=()=>String(Math.max(0,Math.ceil(((state?.deadline??serverNow)-serverNow-(Date.now()-baseNow))/1000))).padStart(2,"0");
 function hostMenu(){
@@ -160,15 +176,23 @@ function hostLobby(){
  <div class="lobby-copy"><p class="eyebrow"><span class="live-dot"></span> Комната открыта</p><h1>${esc(g?.title??"Видеологика")}</h1><p class="lobby-count" id="lobbyCount">${state.players.length} из 8 участников</p><button class="primary" id="start" ${state.players.length<2?"disabled":""}>${state.players.length<2?"Ждём игроков":"Начать шоу"} <svg class="vl-icon"><use href="./assets/icons.svg#i-play"/></svg></button></div></div></section>`;
 }
 // Длинный разбор получает собственный кадр: сохраняем крупный ответ, полный текст и игроков.
-function revealRows(q){return `<div class="reveal-answer-row" ${q.input==="hotspot"?'hidden style="display:none"':""}>${state.players.map(p=>`<div class="${["poll","rating"].includes(q.input)?"neutral":p.result?.correct?"yes":"no"}"><b>${esc(p.name)}</b><span>${esc(personalTV(q,p.result?.answer))}</span>${["poll","rating"].includes(q.input)?"":`<i aria-label="${p.result?.correct?"Верно":"Неверно"}">${p.result?.correct?"✓":"–"}</i>`}</div>`).join("")}</div>`}
-function revealFrame(q,promptClass){
- const personalLength=state.players.reduce((n,p)=>n+personalTV(q,p.result?.answer).length,0);
- const split=q.prompt.length>135||q.explanation.length>250||personalLength>360||visualCluePages(q.rows).pages.length>1||(["match","poll","fill"].includes(q.input)&&q.options.some(x=>x.length>80));
- const details=split&&revealPage==="details";
- const label=state.number===state.total?"К финалу":"Дальше";
- if(details)return `<section class="question reveal reveal-details" data-input="${q.input}"><div class="reveal-header"><div><span class="eyebrow">Разбор · ${state.number} / ${state.total}</span><h1>Ответы и пояснение</h1></div>${nextButton(label)}</div><div class="detail-body">${q.explanation?`<p class="explanation">${esc(q.explanation)}</p>`:""}${q.input==="hotspot"?`<div class="detail-spot-answers">${spotTV(q,true)}</div>`:revealRows(q)}</div><button id="revealDetails" class="reveal-toggle">← К правильному ответу</button></section>`;
- return `<section class="question reveal ${promptClass} ${split?"reveal-split":""}" data-input="${q.input}"><div class="reveal-header"><div><span class="eyebrow">Разбор · ${state.number} / ${state.total}</span><h1>${esc(q.prompt)}</h1></div>${nextButton(label)}</div>${challengeBody(q,true)}${split?`<button id="revealDetails" class="reveal-toggle">Ответы и пояснение <span>→</span></button>`:`<p class="explanation">${esc(q.explanation)}</p>${revealRows(q)}`}</section>`;
+function resultPages(q){
+ const cards=state.players.map(p=>({p,answer:personal(q,p.result?.answer)}));
+ const max=Math.max(0,...cards.map(c=>c.answer.length));
+ const size=max>300?1:max>110?2:cards.length<=6?6:4;
+ return Array.from({length:Math.max(1,Math.ceil(cards.length/size))},(_,i)=>cards.slice(i*size,(i+1)*size));
 }
+function revealRows(q){
+ const pages=resultPages(q),page=Math.min(resultPage,pages.length-1),cards=pages[page];
+ return `<div class="reveal-answer-row result-cards" data-count="${cards.length}">${cards.map(({p,answer})=>`<div class="${resultTone(q,p)} result-card ${answer.length>300?"very-long":answer.length>110?"long-answer":""}"><div class="answer-portrait">${puppet(p.avatar,p.result?.correct?"cheer":"idle",p.name,p.look)}</div><div class="result-copy"><header><b>${esc(p.name)}</b><small>${esc(resultCaption(q,p))}${!["poll","rating"].includes(q.input)&&p.result?.points?" · +"+p.result.points:""}</small></header><span>${esc(answer)}</span></div></div>`).join("")}</div>`;
+}
+function revealFrame(q,promptClass){
+ const details=revealPage==="details",label=state.number===state.total?"К финалу":"Дальше";
+ const pages=resultPages(q),page=Math.min(resultPage,pages.length-1);
+ if(details)return `<section class="question reveal reveal-details" data-input="${q.input}"><div class="reveal-header"><div><span class="eyebrow">Разбор · ${state.number} / ${state.total}</span><h1>Ответы игроков</h1></div>${nextButton(label)}</div><div class="detail-body result-detail-body">${q.input==="hotspot"?`<div class="detail-spot-answers">${spotTV(q,true)}</div>`:revealRows(q)}${q.explanation?`<p class="explanation">${esc(q.explanation)}</p>`:""}</div><div class="result-nav"><button id="revealDetails" class="reveal-toggle">← К правильному ответу</button>${q.input!=="hotspot"&&pages.length>1?`<div class="result-pagination"><button id="prevResults" class="reveal-toggle" ${page===0?"disabled":""} aria-label="Предыдущие ответы">←</button><span>${page+1} / ${pages.length}</span><button id="nextResults" class="reveal-toggle" ${page===pages.length-1?"disabled":""} aria-label="Следующие ответы">→</button></div>`:""}</div></section>`;
+ return `<section class="question reveal ${promptClass} reveal-split" data-input="${q.input}"><div class="reveal-header"><div><span class="eyebrow">Разбор · ${state.number} / ${state.total}</span><h1>${esc(q.prompt)}</h1></div>${nextButton(label)}</div>${challengeBody(q,true)}<button id="revealDetails" class="reveal-toggle">${q.explanation?"Ответы и пояснение":"Ответы игроков"} <span>→</span></button></section>`;
+}
+
 const ballotLetter=i=>"АБВГДЕЖЗ"[i]??String(i+1);
 const votesLabel=n=>n+" "+(n===1?"голос":n>=2&&n<=4?"голоса":"голосов");
 const creativeTimer=()=>`<div class="broadcast-counter"><small>${state.number} / ${state.total}</small><span class="timer" id="timer">${timerText()}</span><div class="countdown-track" aria-hidden="true"><i id="countdownBar"></i></div></div>`;
@@ -205,7 +229,7 @@ function patchRoster(nextRoster=null){
  const oldPositions=new Map([...roster.querySelectorAll(".contestant")].map(el=>[el.dataset.player,el.getBoundingClientRect()]));
  if(!nextRoster){const parsed=document.createElement("template");parsed.innerHTML=scoreboard(state.phase==="reveal");nextRoster=parsed.content.firstElementChild}
  const byId=new Map([...roster.children].map(node=>[node.dataset.player,node]));
- roster.style.cssText=nextRoster.style.cssText;
+ roster.style.cssText=nextRoster.style.cssText;roster.className=nextRoster.className;
  [...nextRoster.children].forEach((next,i)=>{
   const prior=byId.get(next.dataset.player);byId.delete(next.dataset.player);
   let current=prior;
@@ -257,7 +281,8 @@ function renderHost(){
  if($("#interface"))$("#interface").onchange=e=>refreshNetwork(e.target.value);
  if($("#refreshNetwork"))$("#refreshNetwork").onclick=()=>refreshNetwork();
  if($("#next"))$("#next").onclick=()=>act({type:"next",phase:state.phase,roundId:state.roundId});
- if($("#revealDetails"))$("#revealDetails").onclick=()=>{revealPage=revealPage==="details"?"answer":"details";renderHost();$("#revealDetails")?.focus({preventScroll:true})};
+ for(const [id,delta] of [["#prevResults",-1],["#nextResults",1]])if($(id))$(id).onclick=()=>{resultPage=Math.max(0,Math.min(resultPages(state.question).length-1,resultPage+delta));renderHost();if(!$(id)?.disabled)$(id)?.focus({preventScroll:true});else $("#revealDetails")?.focus({preventScroll:true})};
+ if($("#revealDetails"))$("#revealDetails").onclick=()=>{revealPage=revealPage==="details"?"answer":"details";resultPage=0;renderHost();$("#revealDetails")?.focus({preventScroll:true})};
  if($("#finish"))$("#finish").onclick=()=>{hostMenuView=directLobby?"lobby":"home";act({type:"finish"})};
  if($("#abort"))$("#abort").onclick=()=>{if(confirm("Остановить игру и вернуться в меню?")){hostMenuView=directLobby?"lobby":"home";act({type:"abort"})}};
  if(reconnecting)for(const b of app.querySelectorAll("#start,#next,#finish,#abort,[data-remove]"))b.disabled=true;
@@ -397,7 +422,7 @@ async function checkSession(active){
 function connect(){
  clearInterval(joinPoll);joinPoll=null;
  if(source)source.close();
- source=new EventSource("/api/events?token="+encodeURIComponent(token));const active=source;source.addEventListener("revoked",()=>{if(source===active&&!hostMode)returnToJoin(leaving?"Вы вышли из комнаты.":"Ведущий отключил вас от комнаты. Можно подключиться снова.")});source.onmessage=event=>{if(source!==active)return;const next=JSON.parse(event.data),changed=state?.roundId!==next.roundId||state?.phase!==next.phase;const old=state,recovered=reconnecting;state=next;reconnecting=false;rememberPlayer(next);if(recovered||notice.startsWith("Связь прервалась"))notice="";baseNow=Date.now();serverNow=state.serverNow;if(changed){revealPage="answer";cluePage=0;creativeVoteDraft=null;order=[];selected=[];matches=[];fillDraft=[];ratingDraft=0;hotspotDraft=null;draft="";cluesShown=false;answerPending=false;notice=""}if(hostMode){if(changed||!old)stageMusic.setScene(state.phase);if(!recovered)stageAudio.play(cueFor(old,next));if(changed||!old||recovered){renderHost()}else if(state.phase==="lobby"){patchRoster();const count=$("#lobbyCount");if(count)count.textContent=state.players.length+" из 8 участников";const connected=$("#menuConnected");if(connected)connected.textContent=state.players.length?state.players.length+" из 8 игроков уже в комнате":"Игроки подключаются с телефонов";const start=$("#start");if(start){start.disabled=state.players.length<2;start.innerHTML=(state.players.length<2?"Ждём игроков":"Начать шоу")+' <svg class="vl-icon"><use href="./assets/icons.svg#i-play"/></svg>'}for(const b of app.querySelectorAll("[data-remove]"))b.onclick=()=>{if(confirm("Убрать игрока из комнаты?"))act({type:"remove",playerId:b.dataset.remove})};}else if(["question","creative-vote"].includes(state.phase)){patchRoster();const count=$("#answerCount");if(count)count.textContent=state.players.filter(p=>p.done).length+" / "+state.players.length+(state.phase==="creative-vote"?" проголосовали":" ответили");}}else if(changed||!old||recovered||old.mine!==next.mine||old.creative?.mineVote!==next.creative?.mineVote||old.phase==="lobby"||old.phase==="reveal"||old.phase==="final"){renderPhone()}if(hostMode&&state.phase==="lobby"&&old?.phase==="final")refreshPacks().then(renderHost);};
+ source=new EventSource("/api/events?token="+encodeURIComponent(token));const active=source;source.addEventListener("revoked",()=>{if(source===active&&!hostMode)returnToJoin(leaving?"Вы вышли из комнаты.":"Ведущий отключил вас от комнаты. Можно подключиться снова.")});source.onmessage=event=>{if(source!==active)return;const next=JSON.parse(event.data),changed=state?.roundId!==next.roundId||state?.phase!==next.phase;const old=state,recovered=reconnecting;state=next;reconnecting=false;rememberPlayer(next);if(recovered||notice.startsWith("Связь прервалась"))notice="";baseNow=Date.now();serverNow=state.serverNow;if(changed){revealPage="answer";resultPage=0;cluePage=0;creativeVoteDraft=null;order=[];selected=[];matches=[];fillDraft=[];ratingDraft=0;hotspotDraft=null;draft="";cluesShown=false;answerPending=false;notice=""}if(hostMode){if(changed||!old)stageMusic.setScene(state.phase);if(!recovered)stageAudio.play(cueFor(old,next));if(changed||!old||recovered){renderHost()}else if(state.phase==="lobby"){patchRoster();const count=$("#lobbyCount");if(count)count.textContent=state.players.length+" из 8 участников";const connected=$("#menuConnected");if(connected)connected.textContent=state.players.length?state.players.length+" из 8 игроков уже в комнате":"Игроки подключаются с телефонов";const start=$("#start");if(start){start.disabled=state.players.length<2;start.innerHTML=(state.players.length<2?"Ждём игроков":"Начать шоу")+' <svg class="vl-icon"><use href="./assets/icons.svg#i-play"/></svg>'}for(const b of app.querySelectorAll("[data-remove]"))b.onclick=()=>{if(confirm("Убрать игрока из комнаты?"))act({type:"remove",playerId:b.dataset.remove})};}else if(["question","creative-vote"].includes(state.phase)){patchRoster();const count=$("#answerCount");if(count)count.textContent=state.players.filter(p=>p.done).length+" / "+state.players.length+(state.phase==="creative-vote"?" проголосовали":" ответили");}}else if(changed||!old||recovered||old.mine!==next.mine||old.creative?.mineVote!==next.creative?.mineVote||old.phase==="lobby"||old.phase==="reveal"||old.phase==="final"){renderPhone()}if(hostMode&&state.phase==="lobby"&&old?.phase==="final")refreshPacks().then(renderHost);};
  source.onerror=()=>{if(source!==active)return;const first=!reconnecting;reconnecting=true;notice="Связь прервалась. Восстанавливаем…";if(state){if(first)hostMode?renderHost():renderPhone()}else{app.innerHTML='<div class="loading">Связь прервалась<span>Восстанавливаем подключение…</span></div>';}if(active.readyState===EventSource.CLOSED)checkSession(active)};
 }
 setInterval(()=>{if(previewMode)return;const el=$("#timer");if(el&&state?.deadline){let n=Math.max(0,Math.ceil((state.deadline-serverNow-(Date.now()-baseNow))/1000));el.textContent=String(n).padStart(2,"0");el.classList.toggle("urgent",n<=5);if(hostMode&&!reconnecting)stageAudio.countdown(state.roundId,state.phase,n,state.players.some(p=>!p.done));const bar=$("#countdownBar");if(bar&&state.question){bar.style.transform="scaleX("+Math.max(0,Math.min(1,(state.deadline-serverNow-(Date.now()-baseNow))/((state.phase==="creative-vote"?state.question.voteSeconds:state.question.seconds)*1000)))+")";bar.classList.toggle("urgent",n<=5)}}},100)
@@ -428,12 +453,12 @@ function setupPreview(){
   const next=e.data.state;if(!next){state=null;app.className="";app.innerHTML='<div class="preview-placeholder">Добавьте задание, чтобы увидеть его здесь</div>';return}
   const changed=state?.roundId!==next.roundId;document.documentElement.dataset.previewMotion=changed?"phase":"still";
   state=next;baseNow=Date.now();serverNow=state.serverNow;
-  if(changed){revealPage="answer";cluePage=0;cluesShown=false;draft="";order=[];selected=[];matches=[];fillDraft=[];ratingDraft=0;hotspotDraft=null;creativeVoteDraft=null}
+  if(changed){revealPage="answer";resultPage=0;cluePage=0;cluesShown=false;draft="";order=[];selected=[];matches=[];fillDraft=[];ratingDraft=0;hotspotDraft=null;creativeVoteDraft=null}
   hostMode?renderHost():renderPhone();
  });
  // A preview never controls the active room. Editing focus is a local parent message.
  app.addEventListener("click",e=>{
-  if(e.target.closest("#prevClues,#nextClues,#revealDetails,#toggleClues"))return;
+  if(e.target.closest("#prevClues,#nextClues,#revealDetails,#prevResults,#nextResults,#toggleClues"))return;
   if(e.target.closest("button,a,form")){e.preventDefault();e.stopImmediatePropagation()}
   const prompt=e.target.closest(".challenge-scene h1,.question h1,.phone-question h1");
   const clue=e.target.closest("[data-clue-position]");

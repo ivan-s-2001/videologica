@@ -29,6 +29,7 @@ try {
  async function inspect(label){
   await tv.evaluate(()=>document.fonts.ready);await phone.evaluate(()=>document.fonts.ready);await tv.waitForTimeout(100);
   const a=await tv.evaluate(()=>{const panel=document.querySelector('.led').getBoundingClientRect(),r=x=>x.getBoundingClientRect();return [...document.querySelectorAll('.question h1,.challenge-body,.answer-field,.tv-option,.match-column,.poll-line,.fill-stage,.spot-stage,.rating-stage,.open-answer,.answer-hero,.explanation, .reveal-answer-row,.question-footer,.reveal-header .next,.reveal-toggle,.detail-body,.reveal-answer-row>div,.fill-stage,.answer-hero>strong,.match-column>div')].filter(el=>{const z=r(el);return z.width&&z.height&&(z.top<panel.top-2||z.bottom>panel.bottom+2||z.left<panel.left-2||z.right>panel.right+2||el.scrollWidth>el.clientWidth+3||el.scrollHeight>el.clientHeight+5)}).map(el=>({cls:el.className||el.tagName,rect:[Math.round(r(el).top-panel.top),Math.round(r(el).bottom-panel.top)],height:Math.round(panel.height),scroll:[el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]}))});
+  const overlaps=await tv.evaluate(()=>[...document.querySelectorAll('.player-answer')].filter(el=>{const a=el.querySelector('span').getBoundingClientRect(),b=el.querySelector('small').getBoundingClientRect();return a.bottom>b.top+1}).map(el=>el.textContent));if(overlaps.length)issues.push({label,overlaps});
   const p=await phone.evaluate(()=>document.documentElement.scrollWidth>innerWidth);if(a.length||p)issues.push({label,tv:a,phone:p});await tv.screenshot({path:out+'/'+label+'-tv.png'});await phone.screenshot({path:out+'/'+label+'-phone.png'});
  }
  await api('/api/action',{type:'start',packId:pack.id},host);
@@ -37,6 +38,22 @@ try {
  for(const p of players)await api('/api/action',{type:'answer',roundId:s.roundId,value},p.token);await tv.locator('.question.reveal').waitFor();await inspect(q.input+'-reveal');if(await tv.locator('#revealDetails').count()){
   await tv.locator('#revealDetails').click();await tv.locator('.reveal-details').waitFor();
   await inspect(q.input+'-details');assert.equal(await tv.locator('.explanation').textContent(),original.explanation);
+  if(q.input!=='hotspot'){
+   const names=new Set();
+   for(let page=0;page<8;page++){
+    for(const card of await tv.locator('.result-card').all()){
+     const name=await card.locator('.result-copy header b').textContent();
+     assert(!names.has(name),'Игрок не должен дублироваться между страницами');names.add(name);
+     const answer=await card.locator('.result-copy>span').textContent();
+     assert(answer.length>0,'Полный ответ присутствует');
+     if(q.input==='text')assert.equal(answer,original.acceptedTexts[0]);
+     if(q.input==='order')assert.equal(answer,original.correctOrder.map(i=>q.options[i]).join(' → '));
+    }
+    const next=tv.locator('#nextResults');
+    if(!await next.count()||await next.isDisabled())break;
+    await next.click();await inspect(q.input+'-details-page-'+(page+2));
+   }assert.equal(names.size,8,'Все восемь ответов доступны');
+  }
   await tv.locator('#revealDetails').click();await tv.locator('.reveal-split').waitFor();
  }s=await state();await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);
  }

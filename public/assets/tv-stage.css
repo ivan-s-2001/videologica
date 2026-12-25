@@ -273,3 +273,59 @@
 .tv .music-dialog .music-scene{display:grid;gap:7px;margin-top:16px;font-weight:650;font-size:15px}
 .tv .music-dialog .music-scene select{width:100%;padding:12px 10px;border-radius:8px;color:#17252f;background:#e8e4d7}
 .tv .music-dialog .music-now{font-size:13px;font-weight:650;color:#385d49;margin-top:14px;overflow-wrap:anywhere}
+
+/* Каждый ответ прикреплён к своему персонажу. Полный текст — отдельный кадр. */
+.tv .studio[data-phase=reveal] .answer-roster{gap:.65cqw;padding:0 2.4% .45cqw;align-items:end}
+.tv .studio[data-phase=reveal] .answer-roster .contestant{grid-template-rows:3.85cqw 4.65cqw 2.55cqw;max-width:17cqw;gap:.03cqw}
+.tv .studio[data-phase=reveal] .answer-roster .contestant::before{height:4.7cqw;top:3.9cqw}
+.tv .studio[data-phase=reveal] .answer-roster .contestant .puppet{height:4.65cqw;width:7cqw}
+.tv .studio[data-phase=reveal] .answer-roster .desk{height:2.55cqw;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr;align-items:center;width:100%;gap:.28cqw;padding:0 .25cqw}
+.tv .studio[data-phase=reveal] .answer-roster .desk span{min-height:0;font-size:1.04cqw;text-align:left;line-height:1.06;justify-content:start}
+.tv .studio[data-phase=reveal] .answer-roster .desk b{font-size:1.42cqw;white-space:nowrap}
+.tv .player-answer{min-width:0;width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;align-content:center;align-items:center;text-align:center;padding:.3cqw .38cqw;line-height:1.08;position:relative;background:#fffaf0;color:#253831;clip-path:polygon(0 1%,99% 0,100% 93%,56% 94%,50% 100%,44% 94%,0 95%);padding-bottom:.48cqw}
+.tv .player-answer span{font-size:1.38cqw;font-weight:750;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tv .player-answer small{font-size:.91cqw;font-weight:720;white-space:nowrap;color:#52655b}
+.tv .player-answer.yes{background:#d6ebcf}.tv .player-answer.yes small{color:#176440}
+.tv .player-answer.no{background:#f2ded2}.tv .player-answer.no small{color:#934527}
+.tv .player-answer.missing{background:#e2e0d9}.tv .player-answer.missing small{color:#545754}
+.tv .question.reveal .result-detail-body{width:100%;gap:.8cqw;align-content:center}
+.tv .question.reveal .result-detail-body .explanation{font-size:1.3cqw;line-height:1.21;max-width:88cqw}
+.tv .question.reveal .result-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75cqw;width:100%}
+.tv .question.reveal .result-cards[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+.tv .question.reveal .result-cards .result-card{display:grid;grid-template-columns:6cqw minmax(0,1fr);align-items:center;gap:.8cqw;padding:.7cqw .9cqw;min-height:6.5cqw;max-width:none;background:#fffaf0;color:#253831;border-radius:0;text-align:left;box-shadow:0 .1cqw .2cqw #51412e18}
+.tv .question.reveal .result-cards .result-card.yes{background:#e0ebd7}.tv .question.reveal .result-cards .result-card.no{background:#f2e3d6}.tv .question.reveal .result-cards .result-card.missing{background:#e5e2dc}
+.tv .result-cards .answer-portrait{display:grid;place-items:center;min-width:0;align-self:stretch}
+.tv .result-cards .answer-portrait .puppet{width:6cqw;height:6cqw}
+.tv .result-cards .result-copy{min-width:0;display:grid;gap:.4cqw}
+.tv .result-cards .result-copy header{display:flex;flex-wrap:wrap;gap:.28cqw .7cqw;align-items:baseline;justify-content:space-between}
+.tv .result-cards .result-copy header b{font-size:1.45cqw;overflow-wrap:anywhere}
+.tv .result-cards .result-copy header small{font-size:1.05cqw;font-weight:700;color:#577065}
+.tv .result-cards .yes header small{color:#176440}.tv .result-cards .no header small{color:#934527}
+.tv .question.reveal .result-cards .result-copy>span{display:block;font:690 2.05cqw/1.14 var(--vl-font);overflow-wrap:anywhere;white-space:normal;color:inherit}
+.tv .question.reveal .result-cards .long-answer .result-copy>span{font-size:1.55cqw}
+.tv .question.reveal .result-cards .very-long .result-copy>span{font-size:1.42cqw;line-height:1.2}
+.tv .result-nav{display:flex;justify-content:center;align-items:center;gap:1cqw;width:100%}
+.tv .result-pagination{display:flex;align-items:center;gap:.5cqw;font-weight:750;font-size:1.15cqw}
+.tv .result-pagination button:disabled{opacity:.42;cursor:default}
+/* Не допускаем наложения двух строк ответа на подпись результата. */
+.tv .studio[data-phase=reveal] .answer-roster .contestant{grid-template-rows:4.15cqw 4.35cqw 2.55cqw}
+.tv .studio[data-phase=reveal] .answer-roster .contestant::before{height:4.4cqw;top:4.2cqw}
+.tv .studio[data-phase=reveal] .answer-roster .contestant .puppet{height:4.35cqw}
+.tv .player-answer{grid-template-rows:minmax(0,1fr) 1.05cqw;gap:.07cqw;padding:.16cqw .38cqw .42cqw}
+.tv .player-answer span{font-size:1.26cqw;line-height:1.02;min-height:0;max-height:2.55cqw}
+.tv .player-answer small{font-size:.92cqw;line-height:1}
+.tv .answer-roster:not(:has(.contestant:nth-child(7))) .player-answer span{font-size:1.44cqw;line-height:1.01;max-height:2.91cqw}
+.tv .answer-roster:not(:has(.contestant:nth-child(7))) .player-answer small{font-size:1cqw}
+.tv .studio[data-phase=reveal]:has(.reveal-details:not(.creative-reveal)){grid-template-rows:8.5% minmax(0,1fr) 2%}
+.tv .studio[data-phase=reveal]:has(.reveal-details:not(.creative-reveal))>.roster{display:none}
+.tv .question.reveal .result-detail-body{gap:1.15cqw}
+.tv .question.reveal .result-cards .result-card{grid-template-columns:8cqw minmax(0,1fr);padding:1cqw 1.3cqw;min-height:8.2cqw;clip-path:polygon(0 .3%,34% 0,68% .6%,100% 0,99.8% 99.3%,64% 100%,26% 99.6%,0 100%)}
+.tv .result-cards .answer-portrait .puppet{width:8cqw;height:8cqw}
+.tv .result-cards .result-copy header b{font-size:1.65cqw}
+.tv .result-cards .result-copy header small{font-size:1.22cqw}
+.tv .question.reveal .result-cards .result-copy>span{font-size:2.4cqw}
+.tv .question.reveal .result-cards .long-answer .result-copy>span{font-size:1.9cqw}
+.tv .question.reveal .result-cards .very-long .result-copy>span{font-size:1.8cqw}
+.tv .question.reveal .result-detail-body .explanation{font-size:1.52cqw;line-height:1.24}
+.tv .question.reveal .result-cards:is([data-count="5"],[data-count="6"]) .result-card{min-height:7.8cqw;padding:.5cqw 1cqw}
+.tv .question.reveal .result-cards:is([data-count="5"],[data-count="6"]) .answer-portrait .puppet{height:7cqw;width:7cqw}
