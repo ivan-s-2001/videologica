@@ -20,6 +20,6 @@ try{
  const idx=x=>view.question.options.indexOf(x),values=[[idx("Будильник")],[idx("Будильник"),idx("Секундомер")],[0,1,2,3],[idx("Компас")],[idx("Секундомер"),idx("Термометр")]];
  for(let i=0;i<players.length;i++)await api("/api/action",{type:"answer",roundId:view.roundId,value:values[i]},players[i].token);
  await tv.locator(".question.reveal").waitFor();assert.equal(await tv.locator(".player-answer.partial").count(),1);assert.equal(await tv.locator(".player-answer.partial .result-seal b").textContent(),"+50");assert.equal(await tv.locator(".player-answer.yes").count(),1);assert.equal(await tv.locator(".player-answer.no").count(),3);await phone.locator(".phone-score").waitFor();assert(await phone.getByText("Частично верно",{exact:true}).isVisible());await tv.screenshot({path:out+"/01-reveal.png"});await phone.screenshot({path:out+"/02-phone.png"});
- await tv.locator("#revealDetails").click();assert.equal(await tv.locator(".result-card.partial").count(),1);await tv.screenshot({path:out+"/03-details.png"});
+ await tv.locator("#revealDetails").click();await tv.locator(".result-card.partial").waitFor();assert.equal(await tv.locator(".result-card.partial").count(),1);await tv.screenshot({path:out+"/03-details.png"});
  assert.deepEqual(errors,[]);console.log("Частичные баллы на ТВ и телефоне: +50, +100, 0 за лишние ответы.");
 }finally{await browser?.close();server.kill();await rm(data,{recursive:true,force:true})}
