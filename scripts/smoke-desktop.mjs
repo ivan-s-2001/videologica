@@ -18,7 +18,7 @@ for(const testMode of [false,true]){
   });
   assert.ok(result.electron);assert.equal(result.windowCount,1);
   assert.match(result.url,new RegExp("http://127\\.0\\.0\\.1:\\d+"+(testMode?"/test":"/")+"$"));
-  if(testMode)assert.equal(result.frames,6);else{assert.equal(result.sizes.length,4);assert.equal(result.fullscreenAfter,true);assert.match(result.editorWindow,/\/editor$/)}
+  if(testMode)assert.equal(result.frames,6);else{assert.equal(result.sizes.length,4);assert.equal(result.fullscreenAfter,true);assert.match(result.editorWindow,/\/editor\?embedded=1$/);assert.deepEqual(result.embedded,{opened:true,reopenedWithShortcut:true,returned:true,draftPreserved:true,playersPreserved:2,windowCount:1})}
   console.log("Нативное окно:",result);
  }finally{if(child.exitCode===null)child.kill();await fs.rm(dir,{recursive:true,force:true})}
 }

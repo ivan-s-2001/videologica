@@ -1,6 +1,6 @@
 {
   "name": "videologica",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "private": true,
   "type": "module",
   "scripts": {
@@ -34,6 +34,8 @@
     "test:tiebreak": "node scripts/test-tiebreak-browser.mjs",
     "test:vip": "node scripts/test-vip-browser.mjs",
     "test:geometry": "node scripts/test-geometry-browser.mjs",
+    "test:responsive": "node scripts/test-responsive-browser.mjs",
+    "test:embedded-editor": "node scripts/test-embedded-editor-browser.mjs",
     "test:visual-options": "node scripts/test-visual-options-browser.mjs"
   },
   "dependencies": {

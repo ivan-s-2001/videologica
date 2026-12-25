@@ -2,8 +2,10 @@
 :root{color-scheme:light;--ink:var(--vl-ink);--paper:var(--vl-paper);--stage:var(--vl-stage);--accent:var(--vl-signal);--muted:var(--vl-muted);--green:#176440;font-family:var(--vl-font)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#17252f;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #3374ca;outline-offset:3px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}h1,h2,p{margin:0}button,input,select{border:0}button{border-radius:var(--vl-r1)}
 .loading{min-height:100svh;display:grid;place-content:center;text-align:center;gap:14px;font:700 40px var(--vl-display);color:var(--paper)}.loading span{font:500 17px var(--vl-font)}
-.tv{height:100svh;display:grid;place-items:center;overflow:hidden;background:#151e22}
-.studio{height:min(100svh,56.25vw);width:min(100vw,177.777svh);container-type:inline-size;display:grid;grid-template-rows:10.1% 68% 21.9%;padding:0 3.2%;background:var(--stage);color:var(--paper);overflow:hidden;isolation:isolate;position:relative}
+/* Фон всегда занимает окно. На сверхшироких экранах только содержимое
+   ограничено безопасной шириной, а не весь холст сцены. */
+.tv{width:100%;height:100svh;display:grid;place-items:stretch;overflow:hidden;background:var(--paper)}
+.studio{--scene-safe-width:min(100vw,177.777778svh);--scene-gutter:calc((100vw - var(--scene-safe-width))/2 + var(--scene-safe-width)*.032);height:100svh;width:100%;container-type:inline-size;display:grid;grid-template-rows:10.1% 68% 21.9%;padding:0 var(--scene-gutter);background:var(--stage);color:var(--paper);overflow:hidden;isolation:isolate;position:relative}
 .studio[data-theme=newyear]{--stage:#263f37;--accent:#efc878;background:var(--stage)}
 .studio::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--stage)}
 .show-header{height:100%;display:flex;align-items:center;gap:2%;min-width:0;border-bottom:0}
@@ -790,3 +792,11 @@
 
 .vip-controls .vip-icon{display:inline-flex;align-items:center;justify-content:center;gap:2px;flex:0 0 auto;min-width:44px}
 .vip-controls .vip-icon .vl-icon{width:17px;height:17px}
+
+/* Full-window studio editor; the room stays mounted behind it. */
+.embedded-editor{position:fixed;inset:0;z-index:1000;background:#fffdf6;width:100%;height:100%;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+.embedded-editor[hidden]{display:none!important}
+.embedded-editor>iframe{display:block;border:0;width:100%;height:100%;min-height:0;flex:1;background:#fffdf6}
+.editor-room-notice{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:8px 18px;background:#245747;color:#fffdf6;font:650 14px/1.35 var(--vl-font);flex-shrink:0}
+.editor-room-notice[hidden]{display:none!important}.editor-room-notice button{min-height:40px;padding:8px 14px;border:0;border-radius:8px;background:#fffdf6;color:#245747;font:750 13px/1.2 var(--vl-font);white-space:nowrap;cursor:pointer}
+@media(max-width:600px){.editor-room-notice{padding:8px;gap:8px;font-size:12px}.editor-room-notice button{white-space:normal}}

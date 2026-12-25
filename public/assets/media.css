@@ -366,3 +366,51 @@
 .phone .spot-adjust summary{min-height:44px;padding:12px 0;}
 .phone .creative-phone-vote{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px));}
 .phone .creative-phone-vote #voteSubmit:disabled{opacity:1;background:#e4e6dc;color:#657368;}
+
+
+/* Полноэкранная адаптация: сохранить размер типографики и персонажей,
+   а дополнительную высоту 16:10/4:3 выделить игровой сцене. */
+.tv .studio:not([data-phase=lobby]){
+ grid-template-rows:calc(var(--scene-safe-width)*.0478125) minmax(0,1fr) calc(var(--scene-safe-width)*.118125);
+}
+.tv .studio[data-phase=lobby]{
+ grid-template-rows:calc(var(--scene-safe-width)*.0568125) minmax(0,1fr) calc(var(--scene-safe-width)*.1513125);
+}
+.tv .studio[data-phase=lobby][data-screen]:not([data-screen=lobby]){
+ grid-template-rows:calc(var(--scene-safe-width)*.0478125) minmax(0,1fr);
+}
+.tv .studio[data-phase=final]{
+ grid-template-rows:calc(var(--scene-safe-width)*.0478125) minmax(0,1fr) calc(var(--scene-safe-width)*.0084375);
+}
+.tv .studio[data-phase=reveal]:has(.reveal-details:not(.creative-reveal)){
+ grid-template-rows:calc(var(--scene-safe-width)*.0478125) minmax(0,1fr) calc(var(--scene-safe-width)*.01125);
+}
+/* Подложка ряда игроков продолжает фон до обоих краёв даже на 21:9.
+   Аватары и их подписи остаются внутри безопасной центральной сетки. */
+.tv .studio:not([data-phase=lobby])>.roster::before,
+.tv .studio[data-screen=lobby]>.roster::before{
+ left:calc(0px - var(--scene-gutter));right:calc(0px - var(--scene-gutter));
+}
+/* Дополнительная высота работает на читаемость, а не только на фон.
+   Для текстового выбора используем часть выигранной высоты на строки,
+   оставляя резерв под заголовок, статус и длинные варианты. */
+@media (max-aspect-ratio:8/5){
+ .tv .question:not(.reveal) .challenge-body.no-art:has(.answer-field){
+  --tall-row-growth:clamp(0px,calc((100svh - 56.25vw)/8),2.8cqw);
+ }
+ .tv .question:not(.reveal)>.challenge-scene .challenge-body.no-art.wide-answers:has(.answer-field){
+  align-self:center;
+ }
+ .tv .question:not(.reveal) .challenge-body.no-art .answer-field:not(.dense) .tv-option{
+  min-height:calc(5.5cqw + var(--tall-row-growth));
+ }
+ .tv .question:not(.reveal) .challenge-body.no-art .answer-field.dense .tv-option{
+  min-height:calc(3.75cqw + var(--tall-row-growth));
+ }
+ .tv .question:not(.reveal) .challenge-body.no-art.wide-answers .answer-field .tv-option{
+  min-height:calc(2.65cqw + var(--tall-row-growth));
+ }
+ .tv .question:not(.reveal) .challenge-body.no-art.wide-answers .answer-field .tv-option strong{
+  font-size:clamp(1.38cqw,calc(1.38cqw + var(--tall-row-growth)*.15),1.85cqw);
+ }
+}

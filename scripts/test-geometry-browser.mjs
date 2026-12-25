@@ -91,7 +91,13 @@ function measure(kind){
   const stage=first('.studio'),panel=first('.led');if(!panel)return{bad:[{code:'missing-scene'}],warn,details};
   const b=rect(panel),sr=rect(stage),tol=Math.max(2,b.width*.0025);
   detail('stage',stage);detail('panel',panel);
-  if(Math.abs(sr.width/sr.height-16/9)>.016)add('aspect',stage,{ratio:sr.width/sr.height});
+  if(Math.abs(sr.x)>.75||Math.abs(sr.y)>.75||Math.abs(sr.width-innerWidth)>.75||Math.abs(sr.height-innerHeight)>.75)add('incomplete-viewport',stage,{box:rr(sr),viewport:{w:innerWidth,h:innerHeight}});
+  const contentMargin=(b.left+innerWidth-b.right)/2;
+  const maxSafeWidth=Math.min(innerWidth,innerHeight*16/9);
+  details.push({name:'safe-area',panelWidth:n(b.width),panelHeight:n(b.height),left:n(b.left),right:n(innerWidth-b.right),viewportWidth:innerWidth,viewportHeight:innerHeight});
+  if(b.width>maxSafeWidth+2||Math.abs(b.left-(innerWidth-b.right))>2||contentMargin<maxSafeWidth*.025)add('unsafe-content-width',panel,{box:rr(b),maxSafeWidth});
+  // Corners must belong to this continuous stage, not the surrounding page.
+  for(const [x,y] of [[1,1],[innerWidth-2,1],[1,innerHeight-2],[innerWidth-2,innerHeight-2]])if(!stage.contains(document.elementFromPoint(x,y)))add('unpainted-corner',stage,{x,y});
   const header=first('.question-top,.reveal-header,.video-heading'),title=first('.challenge-scene>h1,.creative-vote-main>h1,.reveal-header h1,.question h1'),body=first('.challenge-body,.creative-vote-main,.social-groups,.bluff-ballot,.creative-ballot,.video-frame'),foot=first('.question-footer,.social-foot,.creative-result-foot,.video-transport,.reveal-toggle:not(.result-pagination *)');
   for(const [label,e] of [['header',header],['title',title],['activity',body],['footer',foot]])detail(label,e);
   const boundsSel='.question h1,.question-top,.challenge-body,.tv-option,.picture-option,.match-column>div,.poll-line,.fill-stage,.spot-stage,.rating-stage,.open-answer,.answer-hero,.creative-write,.creative-note,.social-group,.social-candidate,.question-footer,.reveal-header .next,.creative-ready h1,.creative-ready .next,.explanation,.video-frame,.video-heading,.video-transport';
@@ -183,10 +189,10 @@ try{
   const res=await frame.evaluate(measure,kind);metrics.push({kind,label,details:res.details});
   if(res.warn.length)warnings.push({kind,label,issues:res.warn});
   if(res.bad.length){failures.push({kind,label,issues:res.bad});await page.screenshot({path:path.join(out,'defect-'+label+'.png'),animations:'disabled'});}
-  else if((['geometry-choice-question','geometry-match-question','geometry-bluff-vote','geometry-player-poll-question','geometry-player-poll-reveal','geometry-text-question','geometry-order-question','geometry-hotspot-question','geometry-long-choice-question'].some(k=>label.includes(k))&&label.includes('1280x720'))||(label.includes('320x640')&&['geometry-creative-vote','geometry-hotspot-question-adjust','geometry-multiple','geometry-visual-choice'].some(k=>label.includes(k))))await page.screenshot({path:path.join(out,'sample-'+label+'.png'),animations:'disabled'});
+  else if((['geometry-choice-question','geometry-match-question','geometry-bluff-vote','geometry-player-poll-question','geometry-player-poll-reveal','geometry-text-question','geometry-order-question','geometry-hotspot-question','geometry-long-choice-question'].some(k=>label.includes(k))&&(label.includes('1280x720')||label.includes('geometry-long-choice-question')||label.includes('geometry-player-poll-question')))||(label.includes('320x640')&&['geometry-creative-vote','geometry-hotspot-question-adjust','geometry-multiple','geometry-visual-choice'].some(k=>label.includes(k))))await page.screenshot({path:path.join(out,'sample-'+label+'.png'),animations:'disabled'});
  };
  const quick=process.env.VIDEOLOGICA_GEOMETRY_QUICK==='1';
- const matrix=quick?{tv:[[1280,720]],phone:[[320,640]]}:{tv:[[1280,720],[1920,1080],[1024,768],[2560,1080]],phone:[[320,640],[390,844],[430,932]]};
+ const matrix=quick?{tv:[[1280,720]],phone:[[320,640]]}:{tv:[[1280,720],[1920,1080],[1920,1200],[1440,900],[1280,800],[1024,768],[2560,1080]],phone:[[320,640],[390,844],[430,932]]};
  const plan=cases.map(raw=>({raw,states:scenes(raw)}));
  for(const input of ['creative','bluff','player-poll','consensus','hotspot']){const raw={...questions.find(q=>q.input===input),id:'geometry-eight-'+input};plan.push({raw,states:scenes(raw,8)});}
  for(const kind of ['tv','phone']){
