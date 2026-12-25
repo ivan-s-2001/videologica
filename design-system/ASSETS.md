@@ -27,3 +27,5 @@
 ### Звуковые эффекты
 
 Kenney, UI Audio: немелодические щелчки и переключения (`click1.ogg`, `click2.ogg`, `rollover1.ogg`, `switch1.ogg`, `switch5.ogg`), CC0 1.0, [оригинальная коллекция](https://kenney.nl/assets/ui-audio). Оригинальные файлы и текст лицензии получены из [зеркала](https://github.com/GeorgeQLe/assets-sfx-ui/tree/760afd035e8fc3cd7fb5bc58d49a967649875e3e); лицензия `LICENSES/kenney-ui-audio-cc0.txt`. Звуки не музыкальные, без фоновой музыки.
+
+Kenney Interface Sounds 1.0: дополнительные немелодические эффекты `open_001.ogg`, `close_001.ogg`, `drop_001.ogg`, `bong_001.ogg`, `tick_001.ogg` (CC0), [исходная коллекция](https://kenney.nl/assets/interface-sounds), получены из того же зеркала 760afd035e8fc3cd7fb5bc58d49a967649875e3e. Оригинальный текст лицензии: `LICENSES/kenney-interface-sounds-cc0.txt`. Системные эффекты включаются вручную. Музыка не поставляется: пользователь может выбрать свой локальный аудиофайл; проигрывается исключительно в браузере ведущего, не отправляется по сети.

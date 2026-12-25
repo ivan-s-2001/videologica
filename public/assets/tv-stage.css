@@ -160,3 +160,113 @@
 .tv .question:not(.reveal) .poll-line b{font-size:2.55cqw;line-height:1.08;min-width:2.6cqw;text-align:center}
 .tv .question:not(.reveal) .wide-answers .poll-line{min-height:2.3cqw;font-size:1.25cqw;padding:.2cqw .65cqw}
 .tv .question:not(.reveal) .wide-answers .poll-line b{font-size:1.6cqw}
+/* Другие механики получают собственный сценический предмет, в том же масштабе. */
+.tv .question:not(.reveal) .picture-options{width:min(92cqw,100%);gap:1.55cqw}
+.tv .question:not(.reveal) .picture-options .picture-art{height:16.5cqw}
+.tv .question:not(.reveal) .picture-options .picture-option strong{font-size:1.8cqw}
+.tv .question:not(.reveal) .picture-options .picture-option .answer-index{font-size:3.1cqw}
+.tv .question:not(.reveal).long-prompt .picture-options .picture-art{height:12cqw}
+.tv .question:not(.reveal) .picture-options:has(.picture-option:nth-child(5)) .picture-art{height:12.4cqw}
+.tv .question:not(.reveal) .picture-options:has(.picture-option:nth-child(5)) .picture-option strong{font-size:1.45cqw}
+.tv .question:not(.reveal) .picture-options:has(.picture-option:nth-child(5)) .picture-option .answer-index{font-size:2.6cqw}
+/* Открытый ответ: типографическая команда вместо пустого UI-поля. */
+.tv .question:not(.reveal) .challenge-body.open-task .open-answer{position:relative;isolation:isolate;gap:1.1cqw;padding:1.1cqw 2.4cqw}
+.tv .question:not(.reveal) .challenge-body.open-task .open-answer:before{content:"";position:absolute;inset:0;z-index:-1;background:#fffaf0;clip-path:var(--paper-tear-2);filter:drop-shadow(.15cqw .25cqw .2cqw #51412e18)}
+.tv .question:not(.reveal) .challenge-body.open-task .open-answer>span{font-size:4.7cqw;line-height:1.1}
+.tv .question:not(.reveal) .challenge-body.open-task .open-answer p{font-size:2.42cqw;line-height:1.08}
+.tv .question:not(.reveal) .challenge-body.open-task .open-answer p small{font-size:1.36cqw}
+.tv .question:not(.reveal) .challenge-body.open-task.no-art .open-answer{width:72cqw;min-height:14cqw;justify-content:center}
+.tv .question:not(.reveal) .challenge-body.open-task.no-art .open-answer>span{font-size:7.8cqw}
+.tv .question:not(.reveal) .challenge-body.open-task.no-art .open-answer p{font-size:3.4cqw}
+.tv .question:not(.reveal) .challenge-body.open-task.no-art .open-answer p small{font-size:1.65cqw}
+.tv .question:not(.reveal) .challenge-body.open-task.paged-clues .open-answer{padding:.35cqw 1cqw;gap:.45cqw}
+.tv .question:not(.reveal) .challenge-body.open-task.paged-clues .open-answer>span{font-size:3.3cqw}
+.tv .question:not(.reveal) .challenge-body.open-task.paged-clues .open-answer p{font-size:1.55cqw}
+.tv .question:not(.reveal) .challenge-body.open-task.paged-clues .open-answer p small{font-size:1cqw}
+.tv .question.reveal .answer-hero{position:relative;isolation:isolate;padding:1.15cqw 2.6cqw;min-width:min(63cqw,100%);max-width:85cqw}
+.tv .question.reveal .answer-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:#c9e6d0;clip-path:var(--paper-tear-1)}
+.tv .question.reveal .answer-hero>strong{font-size:5.1cqw;line-height:1.15;text-align:center}
+.tv .question.reveal .answer-hero.numeric>strong{font-size:7.5cqw}
+.tv .question.reveal.reveal-split .answer-hero>strong{font-size:3.6cqw;line-height:1.15}
+.tv .question.reveal.reveal-split .answer-hero.numeric>strong{font-size:6cqw}
+/* Пары — два широких столбца и смысловая связь; не мелкая таблица. */
+.tv .question:not(.reveal) .match-stage{width:min(89cqw,100%);grid-template-columns:minmax(0,1fr) 8cqw minmax(0,1fr);gap:1.1cqw}
+.tv .question:not(.reveal) .match-column{gap:.65cqw}
+.tv .question:not(.reveal) .match-column>div{min-height:3.6cqw;padding:.45cqw .9cqw;font-size:2.1cqw;font-weight:650;line-height:1.15;background:#fffaf0}
+.tv .question:not(.reveal) .match-column:nth-child(3)>div{background:#e2eee6}
+.tv .question:not(.reveal) .match-column b{font-size:2.45cqw;width:2.8cqw;text-align:center}
+.tv .question:not(.reveal) .match-stage.many .match-column>div{min-height:2.9cqw;font-size:1.8cqw;padding:.33cqw .75cqw}
+.tv .question:not(.reveal) .wide-answers .match-stage .match-column>div{font-size:1.05cqw;min-height:2cqw;padding:.25cqw .5cqw}
+.tv .question:not(.reveal) .wide-answers .match-column b{font-size:1.45cqw;width:1.8cqw}
+/* Восстановление фразы — один крупный бумажный фрагмент, пропуски как вырезки. */
+.tv .question .fill-stage{position:relative;isolation:isolate}
+.tv .question .fill-stage:before{content:"";position:absolute;inset:0;z-index:-1;background:#fffaf0;clip-path:var(--paper-tear-2)}
+.tv .question:not(.reveal) .fill-stage:not(.medium):not(.compact){padding:3cqw 2.8cqw}
+.tv .question:not(.reveal) .fill-stage:not(.medium):not(.compact) .fill-text{font-size:3.85cqw;line-height:1.5}
+.tv .question:not(.reveal) .fill-stage .fill-gap{min-width:9.4cqw}
+.tv .question:not(.reveal) .fill-stage.compact .fill-gap{min-width:5cqw}
+.tv .question.reveal .fill-stage:not(.medium):not(.compact){padding:2cqw 2.2cqw}
+.tv .question.reveal .fill-stage:not(.medium):not(.compact) .fill-text{font-size:3.05cqw}
+/* Оценка — диапазон, а не пять одинаковых значков. Результат — средняя + диаграмма. */
+.tv .question:not(.reveal) .rating-stage{width:min(87cqw,100%);gap:1.3cqw}
+.tv .question:not(.reveal) .rating-stage .rating-scale{gap:1.25cqw}
+.tv .question:not(.reveal) .rating-tick .rating-bar{display:none}
+.tv .question:not(.reveal) .rating-tick strong{width:100%;height:13.6cqw;display:grid;place-items:center;position:relative;isolation:isolate;font:800 8.3cqw/1 var(--vl-headline);color:#203c3b}
+.tv .question:not(.reveal) .rating-tick strong:before{content:"";position:absolute;inset:0;z-index:-1;background:#fffaf0;clip-path:var(--paper-tear-1)}
+.tv .question:not(.reveal) .rating-tick:nth-child(2n) strong:before{clip-path:var(--paper-tear-2)}
+.tv .question:not(.reveal) .rating-tick:nth-child(n+4) strong:before{background:#e1e9db}
+.tv .question:not(.reveal) .rating-labels{font-size:1.8cqw}
+.tv .question:not(.reveal) .rating-stage .answer-kicker{font-size:1.36cqw}
+.tv .question.reveal .rating-stage.rating-result{grid-template-columns:minmax(0,.35fr) minmax(0,.65fr);grid-template-rows:minmax(0,1fr) auto;align-items:center;width:min(87cqw,100%);gap:.65cqw 2cqw}
+.tv .question.reveal .rating-average{grid-column:1;grid-row:1/3;background:#e1e9db;padding:1.6cqw;clip-path:var(--paper-tear-3)}
+.tv .question.reveal .rating-average strong{font-size:7.2cqw;line-height:1.15}
+.tv .question.reveal .rating-average span{font-size:1.4cqw}
+.tv .question.reveal .rating-result .rating-scale{grid-column:2;grid-row:1;gap:.8cqw}
+.tv .question.reveal .rating-result .rating-bar{height:8.5cqw}
+.tv .question.reveal .rating-result .rating-labels{grid-column:2;grid-row:2;font-size:1.2cqw}
+.tv .question.reveal .rating-result .rating-bar b{font-size:1.7cqw}
+.tv .question.reveal .rating-result .rating-tick strong{font-size:2.4cqw}
+.tv .question:not(.reveal).long-prompt .rating-tick strong{height:9cqw;font-size:6cqw}
+/* Карта — самое крупное настоящее изображение (границы карты не меняем). */
+.tv .question:not(.reveal)[data-input=hotspot] .hotspot-map img{max-height:28.5cqw;max-width:min(89cqw,100%)}
+.tv .question:not(.reveal)[data-input=hotspot].long-prompt .hotspot-map img{max-height:20cqw}
+.tv .question:not(.reveal) .spot-stage>p{font-size:1.8cqw;font-weight:700}
+.tv .question.reveal .spot-reveal{width:min(89cqw,100%);grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.tv .question.reveal .spot-legend{font-size:1.65cqw}
+.tv .question.reveal .spot-legend strong{font-size:1.3cqw}
+.tv .question.reveal .spot-legend b{min-width:2.2cqw;height:2.2cqw;font-size:1.3cqw}
+.tv .question.reveal .spot-legend:has(>div:nth-of-type(7)){font-size:1.28cqw;gap:.3cqw}
+.tv .question.reveal .spot-legend:has(>div:nth-of-type(7)) strong{font-size:1.1cqw}
+.tv .question.reveal .spot-legend:has(>div:nth-of-type(7)) b{min-width:1.7cqw;height:1.7cqw;font-size:1cqw}
+/* Крупная афиша и тёплый финал, не пустой фон: победитель выделен светлой вырезкой. */
+.tv .intro .intro-art{height:26cqw}
+.tv .intro .intro-print{width:16cqw;height:16cqw}
+.tv .intro .intro-print.print-2{width:11cqw;height:11cqw}
+.tv .final .rank.winner .rank-portrait::before{background:#fffaf0}
+.tv .final .winner-stage .rank-portrait::before{background:#fffaf0}
+.tv .final .ranking-list .rank{background:#fffaf0;clip-path:var(--paper-tear-1);border-radius:0}
+.tv .final .primary{background:#203c3b;color:#fffdf6}
+.tv .final .primary:hover{background:#2d6555}
+/* Музыка из файла — отдельная и необязательная настройка общего экрана. */
+.tv #music[aria-pressed=true]{color:#176440;background:#d9e8d6}
+.tv .music-dialog{color:#17252f;background:#fffaf0;border:0;border-radius:20px;padding:24px;width:min(480px,88vw);box-shadow:0 12px 50px #17252f55}
+.tv .music-dialog::backdrop{background:#17252f88}
+.tv .music-dialog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tv .music-dialog h2{font:800 30px/1.1 var(--vl-headline)}
+.tv .music-dialog-top button{font-size:26px;width:42px;height:42px;background:#e8e4d7}
+.tv .music-dialog p{font-size:15px;line-height:1.45;margin:8px 0;color:#505d60}
+.tv .music-file{position:relative;display:grid;place-items:center;min-height:64px;background:#e1e9db;border-radius:10px;padding:10px;margin:17px 0;font-weight:700;overflow-wrap:anywhere;cursor:pointer;text-align:center}
+.tv .music-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.tv .music-file:focus-within{outline:2px solid #3374ca}
+.tv .music-volume{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:12px;font-size:15px;font-weight:650}
+.tv .music-volume input{width:100%;accent-color:#203c3b}
+.tv .music-actions{display:flex;gap:10px;margin-top:22px;align-items:center}
+.tv .music-actions .primary{font-size:15px;background:#203c3b;color:#fff;padding:12px 20px;min-height:46px;border-radius:8px;flex:1}
+.tv .music-actions>button:not(.primary){padding:12px;background:#e8e4d7;color:#17252f}
+.tv .music-dialog .music-error{color:#a9362b;margin:10px 0 0}
+/* Oswald's tall extents must fit even a 140-character answer or negative long number. */
+.tv .question.reveal .answer-hero>strong,
+.tv .question.reveal.reveal-split .answer-hero>strong{line-height:1.32}
+.tv .question.reveal .answer-hero.numeric>strong,
+.tv .question.reveal.reveal-split .answer-hero.numeric>strong{line-height:1.45}
+.tv .question:not(.reveal) .rating-tick:nth-child(n+4) strong:before{background:#fffaf0}
