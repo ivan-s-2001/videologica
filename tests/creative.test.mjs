@@ -20,7 +20,7 @@ test('Творческий конкурс: анонимность, ручной 
  vote(0,own[1]);vote(1,own[0]);vote(2,own[0]);vote(3,own[1]);assert.throws(()=>vote(3,own[2]));assert.equal(g.view(ps[0].token).creative.mineVote,own[1]);assert.equal(g.view(g.host).creative.mineVote,null);assert.equal(g.view(g.host).creative.voted,4);
  now=40000;g.tick();assert.equal(g.phase,'reveal');assert.equal(g.view(g.host).question.correct,undefined);
  const result=g.view(g.host).creative.entries;assert.equal(result.find(e=>e.authorId===ps[0].id).votes,2);assert.equal(result.find(e=>e.authorId===ps[1].id).votes,2);assert.deepEqual(ps.map(p=>g.scores[p.id]),[200,200,0,0,0]);assert.throws(()=>vote(4,own[0]));g.tick();assert.equal(g.scores[ps[0].id],200);
- g.action(g.host,{type:'next',phase:'reveal',roundId:g.roundId});assert.equal(g.phase,'final');
+ g.action(g.host,{type:'next',phase:'reveal',roundId:g.roundId});assert.equal(g.phase,'tie-ready');g.action(g.host,{type:'next',phase:g.phase,roundId:g.roundId});for(const p of ps.slice(0,2))g.action(p.token,{type:'answer',roundId:g.roundId,value:0});assert.equal(g.phase,'tie-reveal');g.action(g.host,{type:'next',phase:g.phase,roundId:g.roundId});assert.equal(g.phase,'final');assert.equal(g.winnerId,ps[0].id);
  g.action(g.host,{type:'finish'});assert.equal(g.phase,'lobby');assert.equal(g.view(g.host).creative,undefined);
 });
 test('Конкурс выдерживает ноль, один и два ответа, совпавшие тексты и истечение времени',()=>{

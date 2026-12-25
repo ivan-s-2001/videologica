@@ -29,7 +29,7 @@ try {
  async function run(id,long=false){
   await api('/api/action',{type:'start',packId:id},host);let s=await state();await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);s=await state();
   await tv.locator('.creative-write').waitFor();await phone.locator('#answer').waitFor();await shot(id+'-write');
-  const answers=players.map((_,i)=>long?repeat('Вариант '+i+': очень правдоподобный ответ для проверки длинной русской строки. ',80):['Мой кот спрятал часы в холодильнике.','Я ждал, пока чайник скажет тост.','Навигатор отвёз меня к Деду Морозу.','Меня задержали на дегустации пирогов.','Потерял ключи в салате.'][i]);
+  const answers=players.map((_,i)=>long?repeat('Вариант '+i+': очень правдоподобный ответ для проверки длинной русской строки. ',80):['В Томске','В Казани','В Санкт-Петербурге','В Троицке','В Дубне'][i]);
   await phone.locator('#answer').fill(answers[0]);await phone.locator('#answerForm button.primary').click();await phone.locator('.locked').waitFor();
   for(let i=1;i<players.length;i++)await api('/api/action',{type:'answer',roundId:s.roundId,value:answers[i]},players[i].token);
   await tv.locator('.creative-ready').waitFor();await phone.locator('.creative-phone-ready').waitFor();assert.equal((await state()).phase,'creative-ready');assert.equal((await state()).creative.entries,undefined);await shot(id+'-ready');

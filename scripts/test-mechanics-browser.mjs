@@ -1,3 +1,4 @@
+import {finishTestTie} from "./test-tie-helper.mjs";
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
@@ -38,7 +39,7 @@ try {
  s=await state();assert.equal(s.phase,'reveal');await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);
  }
  // Проверяем второй эфир без старых очков, отключение реального телефона и повторный вход.
- await tv.locator('.final').waitFor();
+ await tv.locator('.tie-ready,.final').waitFor();await finishTestTie(base,host,players);await tv.locator('.final').waitFor();
  await tv.locator('#finish').click();await tv.locator('.lobby').waitFor();await phone.getByRole('heading',{name:'Ты в игре!'}).waitFor();
  const lobby=await state();assert.equal(lobby.number,0);assert(lobby.players.every(p=>!p.done&&p.score===0));
  await api('/api/action',{type:'remove',playerId:players[0].id},host);
@@ -68,7 +69,7 @@ try {
  await editor.waitForFunction(()=>document.querySelector('#packTitle').value.includes('(копия)'));
  assert.match(await editor.locator('#packTitle').inputValue(),/Пробный эфир/);
  await editor.locator('#gameSave').click();await editor.waitForFunction(()=>document.querySelector('#saveStatus').textContent==='Набор сохранён в игре',null,{timeout:10000}).catch(async e=>{throw Error('Сохранение: '+await editor.locator('#toast').textContent()+'; '+await editor.locator('#validation').textContent()+'; '+e.message)});
- const savedList=await api('/api/logic-editor?list=1',undefined,b.editorToken);assert(savedList.games.some(g=>!g.builtin&&g.title.includes('Пробный эфир')&&g.count===13));
+ const savedList=await api('/api/logic-editor?list=1',undefined,b.editorToken);assert(savedList.games.some(g=>!g.builtin&&g.title.includes('Пробный эфир')&&g.count===15));
  const damaged='{"library":[{"version":1,"id":"old-draft","items":[{"id":"invalid"}]}],"activeId":"old-draft"}';
  await editor.evaluate(raw=>localStorage.setItem('videologica-editor-v1',raw),damaged);
  await editor.reload();await editor.locator('#recoverDraft').waitFor();

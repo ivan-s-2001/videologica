@@ -367,3 +367,25 @@
 .tv .bluff-score-split strong {font-size:1.55cqw;color:#23613d;}
 .tv .bluff-score-split span:nth-child(2) strong {color:#934c30;}
 .tv .bluff-score-total {font:800 2.25cqw/1 var(--vl-display);color:#23483b;}
+
+/* Короткие реплики в блефе — настоящие крупные полосы, не мелкая сетка. */
+.tv .bluff-ballot:not(.long-ballot):is([data-count="5"],[data-count="6"]){
+ grid-template-columns:minmax(0,1fr);width:min(78cqw,100%);gap:.38cqw;
+}
+.tv .bluff-ballot:not(.long-ballot):is([data-count="5"],[data-count="6"]) .bluff-note{
+ min-height:3.72cqw;padding:.36cqw 1.15cqw;gap:.9cqw;
+}
+.tv .bluff-ballot:not(.long-ballot):is([data-count="5"],[data-count="6"]) .bluff-note p{
+ font-size:2cqw;line-height:1.13;
+}
+.tv .bluff-ballot:not(.long-ballot):is([data-count="5"],[data-count="6"]) .bluff-note .creative-letter{
+ font-size:2.5cqw;min-width:3cqw;
+}
+.tv .bluff-reveal .bluff-ballot:not(.long-ballot):is([data-count="5"],[data-count="6"]) .bluff-note p{font-size:1.8cqw}
+
+/* System actions use the same Phosphor Regular icon family as the editor. */
+.tv .header-end button{width:3.1cqw;height:3.1cqw;border-radius:.65cqw}
+.tv .header-end .vl-icon{width:1.9cqw;height:1.9cqw;fill:currentColor}
+.tv .home-actions .vl-icon{width:2.1cqw;height:2.1cqw;margin-left:auto}
+.tv .setting-action .vl-icon{width:1.45cqw;height:1.45cqw;flex:none;margin-right:.35cqw}
+.tv .setting-action b{margin-left:auto}

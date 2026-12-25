@@ -35,5 +35,15 @@ globalThis.VideologicaPreviewState=function(raw,{title,theme,modeTitle,index,tot
  if(reveal)q.truth=truth;else delete q.truth;delete q.bluffDecoys;
  }
  if(reveal&&q.partialCredit&&globalThis.VideologicaScoring)for(const p of players){const c=globalThis.VideologicaScoring.partial(q,p.result?.answer);if(c&&p.result){p.result.points=c.points;p.result.partial=c.partial;p.result.partialInfo={hits:c.hits,total:c.total,wrong:c.wrong};p.score=c.points}}
- const now=Date.now();return {code:"ЭСКИЗ",phase,roundId:"preview-"+q.id+"-"+phase,serverNow:now,deadline:["reveal","media"].includes(phase)?null:now+1000*(phase==="creative-vote"?q.voteSeconds:q.seconds),title:title||"Моя игра",theme,mode:q.mode,modeTitle,number:index,total:Math.max(total,index),players,question:q,creative,you:players[0].id,vip:false,host:true,mine:reveal?players[0].result.answer:null};
+ let social;
+ if(globalThis.VideologicaSocial.is(input)){
+  q.socialScoring=q.socialScoring??"none";
+  if(reveal){
+   const values=input==="player-poll"?["preview-0","preview-0","preview-2","preview-0","preview-2"]:["Мандарин","мандарин!","Шар","Мандарин","Шар"];
+   const a=Object.fromEntries(players.map((p,i)=>[p.id,values[i]]));
+   const t=globalThis.VideologicaSocial.tally(q,players,a);social={groups:t.groups,submitted:t.submitted,max:t.max};
+   players.forEach(p=>{p.result=t.results[p.id];p.score=p.result.points});
+  }
+ }
+ const now=Date.now();return {code:"ЭСКИЗ",phase,roundId:"preview-"+q.id+"-"+phase,serverNow:now,deadline:["reveal","media"].includes(phase)?null:now+1000*(phase==="creative-vote"?q.voteSeconds:q.seconds),title:title||"Моя игра",theme,mode:q.mode,modeTitle,number:index,total:Math.max(total,index),players,question:q,creative,...(social?{social}:{}),you:players[0].id,vip:false,host:true,mine:reveal?players[0].result.answer:null};
 };

@@ -25,6 +25,8 @@ function createWindow(url,kind="other"){
  const display=screen.getPrimaryDisplay(),area=display.workArea;
  const win=new BrowserWindow({title:kind==="editor"?"Видеологика — редактор":"Видеологика",width:Math.min(1440,area.width),height:Math.min(900,area.height),minWidth:Math.min(640,area.width),minHeight:Math.min(400,area.height),show:false,backgroundColor:"#151e22",autoHideMenuBar:true,icon:path.join(scriptDir,"icon.png"),webPreferences:{preload:path.join(scriptDir,"preload.cjs"),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,webviewTag:false,backgroundThrottling:false}});
  windows.add(win);win.on("closed",()=>{windows.delete(win);if(win===editor)editor=null});
+ win.on("enter-full-screen",()=>{if(!win.isDestroyed())win.webContents.send("desktop:fullscreen-change",true)});
+ win.on("leave-full-screen",()=>{if(!win.isDestroyed())win.webContents.send("desktop:fullscreen-change",false)});
  win.webContents.setWindowOpenHandler(({url:target})=>{
   const normalized=normalizeJoin(target)??(localUrl(target)?target:null);if(!normalized)return {action:"deny"};
   const u=new URL(normalized);
@@ -59,6 +61,7 @@ function makeMenu(){
  ]));
 }
 ipcMain.handle("desktop:fullscreen",event=>{if(!localUrl(event.senderFrame?.url??""))return;const win=BrowserWindow.fromWebContents(event.sender);toggle(win)});
+ipcMain.handle("desktop:fullscreen-state",event=>localUrl(event.senderFrame?.url??"")?!!BrowserWindow.fromWebContents(event.sender)?.isFullScreen():false);
 ipcMain.handle("desktop:quit",event=>{if(localUrl(event.senderFrame?.url??"")&&BrowserWindow.fromWebContents(event.sender)===main)app.quit()});
 app.on("second-instance",()=>{if(main){if(main.isMinimized())main.restore();main.focus()}});
 app.on("window-all-closed",()=>app.quit());
@@ -79,7 +82,7 @@ async function desktopSmoke(){
   }
   details.editorWindow=editorUrl;
   const api=await fetch(base+"/api/health");if(!api.ok)throw Error("Нет встроенного сервера");
-  details.fullscreenBefore=main.isFullScreen();await main.webContents.executeJavaScript("document.querySelector('#full').click()");for(let i=0;i<30&&!main.isFullScreen();i++)await new Promise(r=>setTimeout(r,100));details.fullscreenAfter=main.isFullScreen();if(!details.fullscreenAfter)throw Error("Полноэкранный режим не включился");main.setFullScreen(false);
+  details.fullscreenBefore=main.isFullScreen();await main.webContents.executeJavaScript("document.querySelector('#full').click()");for(let i=0;i<30&&!main.isFullScreen();i++)await new Promise(r=>setTimeout(r,100));details.fullscreenAfter=main.isFullScreen();if(!details.fullscreenAfter)throw Error("Полноэкранный режим не включился");await waitFor(main,'#full[aria-pressed="true"] use[href$="i-corners-in"]');main.setFullScreen(false);await waitFor(main,'#full[aria-pressed="false"] use[href$="i-corners-out"]');
  }
  await fs.writeFile(smokeFile,JSON.stringify(details));if(testMode)app.quit();else{await main.webContents.executeJavaScript("document.querySelector('#menuBack').click()");await waitFor(main,"#menuBack");await main.webContents.executeJavaScript("document.querySelector('#menuBack').click()");await waitFor(main,"#menuExit");await main.webContents.executeJavaScript("document.querySelector('#menuExit').click()").catch(()=>{})}
 }

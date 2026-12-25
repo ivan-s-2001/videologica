@@ -4,16 +4,17 @@ const FILES={enable:'click1',join:'click2',ready:'party-submission-received',int
 export function cueFor(previous,next){
  if(!previous||!next)return null;
  if(previous.phase!==next.phase||previous.roundId!==next.roundId){
-  if(next.phase==='intro')return 'intro';
-  if(next.phase==='question')return 'question';
+  if(next.phase==='intro'||next.phase==='tie-ready')return 'intro';
+  if(next.phase==='question'||next.phase==='tie-question')return 'question';
   if(next.phase==='creative-vote')return 'vote';
   if(next.phase==='creative-ready')return 'sealed';
   if(next.phase==='reveal'){const results=next.players?.map(p=>p.result).filter(result=>result&&result.answer!=null)??[];if(['poll','rating','creative','bluff'].includes(next.question?.input))return 'neutral';if(results.length&&results.every(r=>r.correct===false))return 'miss';return 'reveal';}
+  if(next.phase==='tie-reveal')return 'neutral';
   if(next.phase==='final')return 'final';
   return null;
  }
  if(next.phase==='lobby'&&next.players.length>previous.players.length)return 'join';
- if(['question','creative-vote'].includes(next.phase)&&next.players.filter(p=>p.done).length>previous.players.filter(p=>p.done).length)return 'ready';
+ if(['question','creative-vote','tie-question'].includes(next.phase)&&next.players.filter(p=>p.done).length>previous.players.filter(p=>p.done).length)return 'ready';
  return null;
 }
 export class StageAudio {

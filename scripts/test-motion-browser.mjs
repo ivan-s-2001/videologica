@@ -1,3 +1,4 @@
+import {finishTestTie} from "./test-tie-helper.mjs";
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {spawn} from "node:child_process";
@@ -48,7 +49,7 @@ try{
  const view=await new Promise((resolve,reject)=>fetch(base+"/api/events?token="+b.hostToken).then(async r=>{const rd=r.body.getReader(),dec=new TextDecoder();let t="";while(!t.includes("\n\n"))t+=dec.decode((await rd.read()).value,{stream:true});await rd.cancel();resolve(JSON.parse(t.split("\n")[0].replace(/^data: /,"")))}).catch(reject));
  await request("/api/action",{type:"answer",roundId:view.roundId,value:0},p2.token);await tv.locator(".question.reveal").waitFor();await tv.waitForFunction(()=>window.motionEvents.some(e=>e.name==="vl-reveal"));
  await tv.waitForTimeout(1250);assert.notEqual(await tv.locator(".scene-paper i").first().evaluate(e=>getComputedStyle(e).transform),questionLayer,"Раскрытие перестраивает декорации");assert.ok(await tv.locator(".question.reveal").isVisible(),"Разбор не должен переключаться автоматически");
- await tv.screenshot({path:path.join(out,"03-reveal.png")});await tv.locator("#next").click();await tv.locator(".final").waitFor();await tv.waitForTimeout(600);await tv.screenshot({path:path.join(out,"04-final.png")});
+ await tv.screenshot({path:path.join(out,"03-reveal.png")});await tv.locator("#next").click();await tv.locator(".tie-ready,.final").waitFor();await finishTestTie(base,b.hostToken,[p1,p2]);await tv.locator(".final").waitFor();await tv.waitForTimeout(600);await tv.screenshot({path:path.join(out,"04-final.png")});
  const reduced=await page(1366,768,"reduce");await reduced.goto(base);await reduced.locator(".final").waitFor();await reduced.waitForTimeout(400);assert.equal(await reduced.locator(".scene-paper i").first().evaluate(e=>getComputedStyle(e).transitionDuration),"0s");assert.equal(await reduced.evaluate(()=>window.motionEvents.length),0);
  assert.deepEqual(errors,[]);console.log("Динамика: меню, выбор и настройки, FLIP игроков, вопрос, пульт, раскрытие и финал. Ручное продолжение, отсутствие повтора, reduced motion — проверено.");
 }finally{await browser?.close();server.kill();await rm(data,{recursive:true,force:true})}

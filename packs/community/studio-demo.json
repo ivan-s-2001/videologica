@@ -2,7 +2,7 @@
   "version": 1,
   "id": "videologica-studio-demo",
   "title": "Пробный эфир",
-  "description": "Короткая игра на компанию: тринадцать заданий, каждое с новым способом ответа. Отличный первый эфир и готовый шаблон для своей викторины.",
+  "description": "Короткая игра на компанию: пятнадцать заданий, каждое с новым способом ответа. Отличный первый эфир и готовый шаблон для своей викторины.",
   "theme": "studio",
   "roundTitles": {
     "rebus": "Разогрев",
@@ -248,7 +248,7 @@
       "explanation": "Голосуем за слоган, ради которого хочется заказать такой будильник.",
       "seconds": 45,
       "voteSeconds": 30,
-      "points": 50
+      "points": 30
     },
     {
       "id": "demo-bluff",
@@ -268,8 +268,36 @@
       "seconds": 30,
       "voteSeconds": 25,
       "points": 100,
-      "bluffPoints": 50,
+      "bluffPoints": 15,
       "explanation": "Мышь в очках держит спицы, на которых вяжет двойную спираль ДНК."
+    },
+    {
+      "id": "demo-player-poll",
+      "mode": "logic",
+      "input": "player-poll",
+      "scenario": "player-poll",
+      "prompt": "Кто из нас скорее всего принесёт на пикник целый холодильник еды?",
+      "rows": [],
+      "options": [],
+      "correct": 0,
+      "explanation": "У каждого есть голос. Совпадение с большинством приносит очки.",
+      "seconds": 25,
+      "points": 50,
+      "socialScoring": "majority"
+    },
+    {
+      "id": "demo-consensus",
+      "mode": "logic",
+      "input": "consensus",
+      "scenario": "consensus",
+      "prompt": "Назови один предмет, который всегда забывают взять в отпуск.",
+      "rows": [],
+      "options": [],
+      "correct": 0,
+      "explanation": "Баллы начисляются за каждого игрока, назвавшего то же самое.",
+      "seconds": 25,
+      "points": 30,
+      "socialScoring": "matches"
     }
   ]
 }

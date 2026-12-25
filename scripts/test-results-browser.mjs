@@ -1,3 +1,4 @@
+import {finishTestTie} from "./test-tie-helper.mjs";
 // Проверяем настоящую сцену разбора на ТВ: ответы, авторство и ручное продолжение.
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
@@ -26,6 +27,6 @@ try{
  await tv.screenshot({path:out+"/01-reveal.png"});await tv.locator("#revealDetails").click();await tv.locator(".result-cards").waitFor();
  assert.equal(await tv.locator(".result-card").count(),5);assert.equal(await tv.locator(".result-card .result-seal").count(),5);for(const seal of await tv.locator(".result-card .result-seal").all()){assert.equal(await seal.evaluate(e=>getComputedStyle(e).backgroundColor),"rgba(0, 0, 0, 0)");}assert.match(await tv.locator(".result-card").first().evaluate(e=>getComputedStyle(e,"::before").clipPath),/^polygon/);assert(!await tv.locator(".roster").isVisible());assert.equal(await tv.locator(".explanation").textContent(),pack.items[0].explanation);
  await tv.screenshot({path:out+"/02-answers.png"});
- await tv.locator("#revealDetails").click();await tv.locator(".answer-roster").waitFor();await tv.waitForTimeout(600);assert.equal(await tv.locator(".question.reveal").count(),1);await tv.locator("#next").click();await tv.locator(".final").waitFor();
+ await tv.locator("#revealDetails").click();await tv.locator(".answer-roster").waitFor();await tv.waitForTimeout(600);assert.equal(await tv.locator(".question.reveal").count(),1);await tv.locator("#next").click();await tv.locator(".tie-ready,.final").waitFor();await finishTestTie(base,b.hostToken,players);await tv.locator(".final").waitFor();
  assert.deepEqual(errors,[]);console.log("Пять игроков: правильные и ошибочные ответы, авторы, баллы, полный разбор и ручное продолжение — OK");
 }finally{await browser?.close();server.kill();await rm(data,{recursive:true,force:true})}

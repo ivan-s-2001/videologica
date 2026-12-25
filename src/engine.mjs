@@ -1,10 +1,13 @@
 import "../public/assets/themes.js";
 import "../public/assets/scoring.js";
+import "../public/assets/social.js";
+const SOCIAL=globalThis.VideologicaSocial;
 import {randomBytes,randomInt,randomUUID} from "node:crypto";
 import {normalizeLook} from '../public/assets/avatar-options.js';
 import {modeTitles} from "./packs.mjs";
+import {TIE_SECONDS,tieQuestion,rankTie} from "./tiebreak.mjs";
 import {MEDIA,decodeData,validateClip} from "./media.mjs";
-const inputs=new Set(["choice","text","number","order","multiple","boolean","match","poll","fill","rating","hotspot","creative","bluff"]);
+const inputs=new Set(["choice","text","number","order","multiple","boolean","match","poll","fill","rating","hotspot","creative","bluff","player-poll","consensus"]);
 const safeId=/^[a-zA-Z0-9_-]{1,80}$/;
 const slug=/^@[a-z0-9-]{1,64}$/;
 const image=/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/;
@@ -44,7 +47,7 @@ export function validatePack(p,{assets=null}={}){
   }
   const clip=raw.clip==null?null:validateClip(raw.clip);
   const memory=raw.memory===true;if(memory&&(clip||input==="hotspot"||!raw.rows.some(row=>row.some(t=>t.trim()))))throw Error("Для задания на память нужны подсказки без видео и поиска точки");
-  const opts=input==="boolean"?["Верно","Неверно"]:["fill","rating","hotspot","creative","bluff"].includes(input)?[]:(raw.options??[]);
+  const opts=input==="boolean"?["Верно","Неверно"]:["fill","rating","hotspot","creative","bluff","player-poll","consensus"].includes(input)?[]:(raw.options??[]);
   if(!Array.isArray(opts)||opts.length>6||opts.some(x=>!str(x,140))||(["choice","multiple","order","poll","match","boolean"].includes(input)&&(opts.some(x=>!x.trim())||new Set(opts.map(norm)).size!==opts.length)))throw Error("Варианты ответа не должны повторяться");
   const visualOptions=raw.visualOptions==null?null:raw.visualOptions;
   if(visualOptions!==null){
@@ -66,8 +69,10 @@ export function validatePack(p,{assets=null}={}){
   if(["creative","bluff"].includes(input)&&(!Number.isInteger(raw.voteSeconds??30)||(raw.voteSeconds??30)<5||(raw.voteSeconds??30)>180))throw Error("Укажите время голосования от 5 до 180 секунд");
   const bluffDecoys=raw.bluffDecoys??[];
   if(input==="bluff"&&(!str(raw.truth,80)||!norm(raw.truth)||!Array.isArray(bluffDecoys)||bluffDecoys.length>4||bluffDecoys.some(x=>!str(x,80)||!norm(x))||new Set([raw.truth,...bluffDecoys].map(norm)).size!==bluffDecoys.length+1||!Number.isInteger(raw.bluffPoints??50)||(raw.bluffPoints??50)<1||(raw.bluffPoints??50)>10000))throw Error("Укажите правду, уникальные запасные версии и баллы за обман");
-  if(!Number.isInteger(raw.seconds)||raw.seconds<5||raw.seconds>180||!Number.isInteger(raw.points)||raw.points<(["poll","rating"].includes(input)?0:1)||raw.points>10000||!str(raw.explanation??"",500))throw Error("Проверьте время, очки и объяснение");
-  items.push({id:raw.id,mode:raw.mode,...(typeof raw.scenario==="string"&&/^[a-z0-9-]{1,60}$/.test(raw.scenario)?{scenario:raw.scenario}:{}),prompt:raw.prompt.trim(),rows:raw.rows.filter(row=>row.length>0),options:opts,...(visualOptions?{visualOptions}:{}),correct:ix(correct)?correct:0,explanation:raw.explanation??"",seconds:raw.seconds,points:["poll","rating"].includes(input)?0:raw.points,input,...(raw.partialCredit===true&&globalThis.VideologicaScoring.types.includes(input)?{partialCredit:true}:{}),...(clip?{clip}:{}),...(memory?{memory:true}:{}),...(input==="text"?{acceptedTexts:raw.acceptedTexts}:input==="number"?{targetNumber:raw.targetNumber,numberRule:raw.numberRule??"closest",...(raw.numberRule==="tolerance"?{numberTolerance:raw.numberTolerance}:{})}:input==="order"?{correctOrder:raw.correctOrder}:input==="multiple"?{correctChoices:raw.correctChoices}:{}),...(input==="match"?{matchOptions:raw.matchOptions,correctMatch:raw.correctMatch}:{}),...(input==="fill"?{segments:raw.segments,gaps:raw.gaps}:{}),...(input==="hotspot"?{hotspot:{x:raw.hotspot.x,y:raw.hotspot.y,rx:raw.hotspot.rx,ry:raw.hotspot.ry}}:{}),...(["creative","bluff"].includes(input)?{voteSeconds:raw.voteSeconds??30}:{}),...(input==="bluff"?{truth:raw.truth.trim(),bluffDecoys:bluffDecoys.map(x=>x.trim()),bluffPoints:raw.bluffPoints??50}:{})});
+  const social=SOCIAL.is(input),socialScoring=raw.socialScoring??"none";
+  if(social&&(!["none",SOCIAL.rule(input)].includes(socialScoring)||raw.options?.length))throw Error("У социального задания нет заданных вариантов; проверьте правило начисления очков");
+  if(!Number.isInteger(raw.seconds)||raw.seconds<5||raw.seconds>180||!Number.isInteger(raw.points)||raw.points<(["poll","rating"].includes(input)||social&&socialScoring==="none"?0:1)||raw.points>10000||!str(raw.explanation??"",500))throw Error("Проверьте время, очки и объяснение");
+  items.push({id:raw.id,mode:raw.mode,...(typeof raw.scenario==="string"&&/^[a-z0-9-]{1,60}$/.test(raw.scenario)?{scenario:raw.scenario}:{}),prompt:raw.prompt.trim(),rows:raw.rows.filter(row=>row.length>0),options:opts,...(visualOptions?{visualOptions}:{}),correct:ix(correct)?correct:0,explanation:raw.explanation??"",seconds:raw.seconds,points:["poll","rating"].includes(input)||social&&socialScoring==="none"?0:raw.points,input,...(social?{socialScoring}:{}),...(raw.partialCredit===true&&globalThis.VideologicaScoring.types.includes(input)?{partialCredit:true}:{}),...(clip?{clip}:{}),...(memory?{memory:true}:{}),...(input==="text"?{acceptedTexts:raw.acceptedTexts}:input==="number"?{targetNumber:raw.targetNumber,numberRule:raw.numberRule??"closest",...(raw.numberRule==="tolerance"?{numberTolerance:raw.numberTolerance}:{})}:input==="order"?{correctOrder:raw.correctOrder}:input==="multiple"?{correctChoices:raw.correctChoices}:{}),...(input==="match"?{matchOptions:raw.matchOptions,correctMatch:raw.correctMatch}:{}),...(input==="fill"?{segments:raw.segments,gaps:raw.gaps}:{}),...(input==="hotspot"?{hotspot:{x:raw.hotspot.x,y:raw.hotspot.y,rx:raw.hotspot.rx,ry:raw.hotspot.ry}}:{}),...(["creative","bluff"].includes(input)?{voteSeconds:raw.voteSeconds??30}:{}),...(input==="bluff"?{truth:raw.truth.trim(),bluffDecoys:bluffDecoys.map(x=>x.trim()),bluffPoints:raw.bluffPoints??50}:{})});
  }
  if(Buffer.byteLength(JSON.stringify(items))>MEDIA.MAX_PACK_BYTES)throw Error("Медиа-набор превышает 32 МБ");
  const roundTitles={};for(const k of Object.keys(modeTitles)){const title=p.roundTitles?.[k];if(str(title,70)&&title.trim())roundTitles[k]=title.trim()}
@@ -76,7 +81,9 @@ export function validatePack(p,{assets=null}={}){
 export function norm(v){return String(v??"").normalize("NFKC").toLowerCase().replace(/ё/g,"е").replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/\s+/g," ")}
 const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=randomInt(i+1);[x[i],x[j]]=[x[j],x[i]]}return x};
 function same(a,b){return a.length===b.length&&a.every((x,i)=>x===b[i])}
-function answer(q,a){
+function answer(q,a,players){
+ if(q.input==="player-poll")return typeof a==="string"&&players.some(p=>p.id===a)?a:null;
+ if(q.input==="consensus")return typeof a==="string"&&a.length<=80&&norm(a)?a.replace(/[\x00-\x1f\x7f]/g," ").replace(/\s+/g," ").trim():null;
  if(["creative","bluff"].includes(q.input)){const text=typeof a==="string"&&a.length<=(q.input==="bluff"?80:140)?a.replace(/[\x00-\x1f\x7f]/g," ").replace(/\s+/g," ").trim():"";return text&&(q.input!=="bluff"||norm(text))?text:null;}
  if(q.input==="hotspot")return point(a)?{x:a.x,y:a.y}:null;
  if(q.input==="rating")return Number.isInteger(a)&&a>=1&&a<=5?a:null;
@@ -112,7 +119,7 @@ function reorderOptions(q){
  const options=shuffle(q.options);return {...copy,options,...visuals(options),correct:options.indexOf(q.options[q.correct])};
 }
 export class Game{
- constructor({now=()=>Date.now()}={}){this.now=now;this.code=randomBytes(3).toString("hex").toUpperCase();this.host=randomBytes(24).toString("hex");this.players=[];this.phase="lobby";this.used=new Map();this.revision=0;this.roundId=null;this.answers={};this.scores={};this.results={};}
+ constructor({now=()=>Date.now()}={}){this.now=now;this.code=randomBytes(3).toString("hex").toUpperCase();this.host=randomBytes(24).toString("hex");this.players=[];this.phase="lobby";this.used=new Map();this.revision=0;this.roundId=null;this.answers={};this.scores={};this.results={};this.winnerId=null;this.tie=null;}
  join(name,avatar,rawLook=null){
   if(this.phase!=="lobby"||this.players.length>=8)throw Error("Игра уже началась или нет мест");
   const n=String(name??"").trim();if(!n||n.length>24||this.players.some(p=>norm(p.name)===norm(n)))throw Error("Введите уникальное имя (до 24 символов)");
@@ -122,7 +129,7 @@ export class Game{
  role(token){if(token===this.host)return {host:true};const p=this.players.find(x=>x.token===token);return p?{player:p.id,vip:p===this.players[0]}:null}
  start(pack,{limit=3,theme=pack.theme}={}){
   if(this.phase!=="lobby"||this.players.length<2)throw Error("Нужно минимум два игрока");
-  this.pack={...pack,theme:Object.hasOwn(globalThis.VideologicaThemes,theme)?theme:pack.theme};this.index=0;this.answers={};this.results={};this.scores=Object.fromEntries(this.players.map(p=>[p.id,0]));
+  this.pack={...pack,theme:Object.hasOwn(globalThis.VideologicaThemes,theme)?theme:pack.theme};this.index=0;this.winnerId=null;this.tie=null;this.answers={};this.results={};this.scores=Object.fromEntries(this.players.map(p=>[p.id,0]));
   const used=this.used.get(pack.id)??new Set();const modes=Object.keys(modeTitles),questions=[];
   if(pack.id!=="newyear-2027"){questions.push(...pack.items.map(reorderOptions));}
   else {
@@ -136,6 +143,7 @@ export class Game{
  beginAnswers(){this.phase="question";this.deadline=this.now()+this.current().seconds*1000;this.roundId=randomUUID();this.revision++}
  resolve(){
   if(this.phase!=="question")return;const q=this.current();
+  if(SOCIAL.is(q.input)){const {results}=SOCIAL.tally(q,this.players,this.answers);this.results=results;for(const p of this.players)this.scores[p.id]+=results[p.id].points;this.phase="reveal";this.deadline=null;this.revision++;return;}
   if(q.input==="bluff"){
    // Игрок может угадать настоящий ответ при сочинении: принимаем
    // его без подсказки, но не создаём вторую карточку с правдой.
@@ -184,15 +192,43 @@ export class Game{
    this.results[p.id]={answer:this.answers[p.id]??null,correct:null,votes:received,points};this.scores[p.id]+=points;}
   this.phase="reveal";this.deadline=null;this.revision++;
  }
- tick(){if(this.phase==="question"&&this.now()>=this.deadline)this.resolve();else if(this.phase==="creative-vote"&&this.now()>=this.deadline)this.finishVote()}
+ // The normal score ledger remains immutable once the last regular round is over.
+ beginFinal(){
+  const max=Math.max(...this.players.map(p=>this.scores[p.id]??0));
+  const leaders=this.players.filter(p=>(this.scores[p.id]??0)===max).map(p=>p.id);
+  if(leaders.length===1){this.winnerId=leaders[0];this.enterFinal();return}
+  this.tie={leaders,attempt:0,accepted:new Map()};this.prepareTie();
+ }
+ prepareTie(){
+  const t=this.tie;t.attempt++;Object.assign(t,tieQuestion(t.attempt));t.accepted=new Map();t.rows=null;this.winnerId=null;
+  this.phase="tie-ready";this.deadline=null;this.roundId=randomUUID();this.revision++;
+ }
+ openTie(){
+  this.phase="tie-question";this.deadline=this.now()+TIE_SECONDS*1000;this.roundId=randomUUID();this.revision++;
+ }
+ resolveTie(){
+  if(this.phase!=="tie-question")return;
+  const result=rankTie(this.tie.leaders,this.tie.accepted,this.tie.target);this.tie.rows=result.rows;this.winnerId=result.winnerId;
+  this.phase="tie-reveal";this.deadline=null;this.roundId=randomUUID();this.revision++;
+ }
+ enterFinal(){
+  if(!this.winnerId)throw Error("Сначала определите победителя");
+  this.phase="final";this.deadline=null;this.roundId=randomUUID();this.revision++;
+ }
+ tick(){if(this.phase==="question"&&this.now()>=this.deadline)this.resolve();else if(this.phase==="creative-vote"&&this.now()>=this.deadline)this.finishVote();else if(this.phase==="tie-question"&&this.now()>=this.deadline)this.resolveTie()}
 
- resetLobby(){this.phase="lobby";this.roundId=null;this.deadline=null;this.answers={};this.results={};this.ballot=[];this.votes={};this.scores={};this.pack=null;this.questions=[];this.index=0;this.revision++}
+ resetLobby(){this.winnerId=null;this.tie=null;this.phase="lobby";this.roundId=null;this.deadline=null;this.answers={};this.results={};this.ballot=[];this.votes={};this.scores={};this.pack=null;this.questions=[];this.index=0;this.revision++}
  action(token,a,packLookup){
   const role=this.role(token);if(!role)throw Error("Подключитесь повторно");
   this.tick();
   if(a.type==="start"){if(!role.host)throw Error("Только ТВ");const pack=packLookup(a.packId);if(!pack)throw Error("Игра не найдена");this.start(pack,{limit:[2,3,4,99].includes(a.limit)?a.limit:3,theme:a.theme??pack.theme});}
-  else if(a.type==="next"){if(!role.host&&!role.vip)throw Error("Следующий экран переключает ведущий");if(a.roundId!==this.roundId||a.phase!==this.phase)throw Error("Экран уже сменился");if(this.phase==="intro")this.begin();else if(this.phase==="media"){if(!role.host)throw Error("Запуск ответов после просмотра — только на ТВ");this.beginAnswers()}else if(this.phase==="creative-ready")this.beginVote();else if(this.phase==="reveal"){const prev=this.current();if(++this.index>=this.questions.length){this.phase="final";this.roundId=randomUUID();this.revision++;}else if(this.current().mode!==prev.mode){this.phase="intro";this.roundId=randomUUID();this.revision++;}else this.begin();}else throw Error("Сначала завершите вопрос");}
-  else if(a.type==="answer"){if(!role.player||this.phase!=="question"||a.roundId!==this.roundId||Object.hasOwn(this.answers,role.player))throw Error("Ответ уже недоступен");const v=answer(this.current(),a.value);if(v===null)throw Error("Некорректный ответ");this.answers[role.player]=v;this.revision++;if(this.players.every(p=>Object.hasOwn(this.answers,p.id)))this.resolve();}
+  else if(a.type==="next"){if(!role.host&&!role.vip)throw Error("Следующий экран переключает ведущий");if(a.roundId!==this.roundId||a.phase!==this.phase)throw Error("Экран уже сменился");if(this.phase==="intro")this.begin();else if(this.phase==="media"){if(!role.host)throw Error("Запуск ответов после просмотра — только на ТВ");this.beginAnswers()}else if(this.phase==="creative-ready")this.beginVote();else if(this.phase==="reveal"){const prev=this.current();if(++this.index>=this.questions.length){this.beginFinal();}else if(this.current().mode!==prev.mode){this.phase="intro";this.roundId=randomUUID();this.revision++;}else this.begin();}else if(this.phase==="tie-ready")this.openTie();else if(this.phase==="tie-reveal"){if(this.winnerId)this.enterFinal();else this.prepareTie()}else throw Error("Сначала завершите вопрос");}
+  else if(a.type==="answer"&&this.phase==="tie-question"){
+   const t=this.tie;if(!role.player||!t.leaders.includes(role.player)||a.roundId!==this.roundId||t.accepted.has(role.player))throw Error("Ответ тай-брейка недоступен");
+   if(!Number.isInteger(a.value)||a.value<0||a.value>1e9)throw Error("Введите целое число от 0 до 1 000 000 000");
+   t.accepted.set(role.player,a.value);this.revision++;if(t.leaders.every(id=>t.accepted.has(id)))this.resolveTie();
+  }
+  else if(a.type==="answer"){if(!role.player||this.phase!=="question"||a.roundId!==this.roundId||Object.hasOwn(this.answers,role.player))throw Error("Ответ уже недоступен");const v=answer(this.current(),a.value,this.players);if(v===null)throw Error("Некорректный ответ");this.answers[role.player]=v;this.revision++;if(this.players.every(p=>Object.hasOwn(this.answers,p.id)))this.resolve();}
   else if(a.type==="vote"){
   if(!role.player||this.phase!=="creative-vote"||a.roundId!==this.roundId||Object.hasOwn(this.votes,role.player))throw Error("Голосование уже недоступно");
   const entry=this.ballot.find(e=>e.id===a.value);if(!entry||entry.author===role.player||entry.authors?.includes(role.player))throw Error("Нельзя голосовать за себя");
@@ -207,14 +243,17 @@ export class Game{
  view(token){
   const role=this.role(token);if(!role)throw Error("Подключитесь повторно");
   const q=this.current(),reveal=this.phase==="reveal",voting=this.phase==="creative-vote";
+  const tiePhase=["tie-ready","tie-question","tie-reveal"].includes(this.phase),t=this.tie;
+  const tieBreak=tiePhase?{leaders:[...t.leaders],attempt:t.attempt,seconds:TIE_SECONDS,answered:t.accepted.size,...(this.phase==="tie-question"?{prompt:t.prompt}:{}),...(this.phase==="tie-reveal"?{prompt:t.prompt,target:t.target,rows:t.rows}:{}),...(role.player&&t.accepted.has(role.player)?{mine:t.accepted.get(role.player)}:{})}:undefined;
   let creative;
+  const social=SOCIAL.is(q?.input)&&reveal?SOCIAL.tally(q,this.players,this.answers):null;
   if(["creative","bluff"].includes(q?.input)&&["creative-ready","creative-vote","reveal"].includes(this.phase)){
    const bluff=q.input==="bluff",own=this.ballot.find(e=>e.author===role.player||e.authors?.includes(role.player))?.id??null;
    creative={submitted:bluff?Object.keys(this.answers).length:this.ballot.length,voted:Object.keys(this.votes).length,ownEntry:own,mineVote:role.player?this.votes[role.player]??null:null,
     ...(bluff?{canVote:this.ballot.length>=3}:{}),
     ...(voting||reveal?{entries:this.ballot.map(e=>({id:e.id,text:e.text,...(reveal?(bluff?{authorIds:e.authors,truth:e.truth,votes:Object.values(this.votes).filter(id=>id===e.id).length}:{authorId:e.author,votes:this.results[e.author]?.votes??0,points:this.results[e.author]?.points??0}):{})}))}:{})};
   }
-  const question=q&&["media","question","creative-ready","creative-vote","reveal"].includes(this.phase)?{id:q.id,mode:q.mode,input:q.input,...(q.input==="number"?{numberRule:q.numberRule??"closest",...(q.numberRule==="tolerance"?{numberTolerance:q.numberTolerance}:{})}:{}),...(q.partialCredit?{partialCredit:true}:{}),prompt:q.memory&&this.phase==="media"?"Запомните детали":q.prompt,...(q.memory?{memory:true}:{}),rows:q.memory&&!reveal&&!(role.host&&this.phase==="media")?[]:q.rows.map((row,i)=>row.map((t,j)=>t.startsWith("data:image/")?"!photo:"+i+":"+j:t)),...(q.clip?{hasClip:true,...(role.host&&this.phase==="media"?{clip:{name:q.clip.name,start:q.clip.start,end:q.clip.end,duration:q.clip.duration}}:{})}:{}),options:q.memory&&this.phase==="media"?[]:q.options,...(q.visualOptions&&this.phase!=="media"?{visualOptions:q.visualOptions.map((t,i)=>t.startsWith("data:image/")?"!photo:6:"+i:t)}:{}),matchOptions:q.memory&&this.phase==="media"?undefined:q.matchOptions,segments:q.memory&&this.phase==="media"?undefined:q.segments,seconds:q.seconds,points:q.points,voteSeconds:q.voteSeconds,...(q.input==="bluff"?{bluffPoints:q.bluffPoints}:{}),...(reveal?{...(q.input==="bluff"?{truth:q.truth}:{}),correct:["poll","rating","fill","hotspot","creative","bluff"].includes(q.input)?undefined:q.correct,hotspot:q.hotspot,gaps:q.gaps,ratingCounts:q.input==="rating"?Array.from({length:5},(_,i)=>Object.values(this.answers).filter(a=>a===i+1).length):undefined,correctMatch:q.correctMatch,pollCounts:q.input==="poll"?q.options.map((_,i)=>Object.values(this.answers).filter(a=>a===i).length):undefined,acceptedTexts:q.acceptedTexts,targetNumber:q.targetNumber,correctOrder:q.correctOrder,correctChoices:q.correctChoices,explanation:q.explanation}:{})}:null;
-  return {code:this.code,phase:this.phase,revision:this.revision,roundId:this.roundId,serverNow:this.now(),deadline:this.deadline,host:!!role.host,vip:!!role.vip,you:role.player??null,players:this.players.map(({id,name,avatar,look})=>({id,name,avatar,...(look?{look}:{}),score:this.scores[id]??0,done:Object.hasOwn(voting?this.votes:this.answers,id),...(reveal?{result:this.results[id]}:{})})),title:this.pack?.title??"Видеологика",theme:this.pack?.theme??"studio",mode:q?.mode??null,modeTitle:this.pack?.roundTitles?.[q?.mode]??modeTitles[q?.mode]??"",number:Math.min((this.index??0)+1,this.questions?.length??0),total:this.questions?.length??0,question,...(creative?{creative}:{}),mine:role.player&&Object.hasOwn(this.answers,role.player)?this.answers[role.player]:null};
+  const question=q&&["media","question","creative-ready","creative-vote","reveal"].includes(this.phase)?{id:q.id,mode:q.mode,input:q.input,...(q.input==="number"?{numberRule:q.numberRule??"closest",...(q.numberRule==="tolerance"?{numberTolerance:q.numberTolerance}:{})}:{}),...(q.partialCredit?{partialCredit:true}:{}),prompt:q.memory&&this.phase==="media"?"Запомните детали":q.prompt,...(q.memory?{memory:true}:{}),rows:q.memory&&!reveal&&!(role.host&&this.phase==="media")?[]:q.rows.map((row,i)=>row.map((t,j)=>t.startsWith("data:image/")?"!photo:"+i+":"+j:t)),...(q.clip?{hasClip:true,...(role.host&&this.phase==="media"?{clip:{name:q.clip.name,start:q.clip.start,end:q.clip.end,duration:q.clip.duration}}:{})}:{}),options:q.memory&&this.phase==="media"?[]:q.options,...(q.visualOptions&&this.phase!=="media"?{visualOptions:q.visualOptions.map((t,i)=>t.startsWith("data:image/")?"!photo:6:"+i:t)}:{}),matchOptions:q.memory&&this.phase==="media"?undefined:q.matchOptions,segments:q.memory&&this.phase==="media"?undefined:q.segments,seconds:q.seconds,points:q.points,...(SOCIAL.is(q.input)?{socialScoring:q.socialScoring}:{}),voteSeconds:q.voteSeconds,...(q.input==="bluff"?{bluffPoints:q.bluffPoints}:{}),...(reveal?{...(q.input==="bluff"?{truth:q.truth}:{}),correct:["poll","rating","fill","hotspot","creative","bluff","player-poll","consensus"].includes(q.input)?undefined:q.correct,hotspot:q.hotspot,gaps:q.gaps,ratingCounts:q.input==="rating"?Array.from({length:5},(_,i)=>Object.values(this.answers).filter(a=>a===i+1).length):undefined,correctMatch:q.correctMatch,pollCounts:q.input==="poll"?q.options.map((_,i)=>Object.values(this.answers).filter(a=>a===i).length):undefined,acceptedTexts:q.acceptedTexts,targetNumber:q.targetNumber,correctOrder:q.correctOrder,correctChoices:q.correctChoices,explanation:q.explanation}:{})}:null;
+  return {code:this.code,phase:this.phase,revision:this.revision,roundId:this.roundId,serverNow:this.now(),deadline:this.deadline,host:!!role.host,vip:!!role.vip,you:role.player??null,players:this.players.map(({id,name,avatar,look})=>({id,name,avatar,...(look?{look}:{}),score:this.scores[id]??0,done:tiePhase?t.accepted.has(id):Object.hasOwn(voting?this.votes:this.answers,id),...(reveal?{result:this.results[id]}:{})})),title:this.pack?.title??"Видеологика",theme:this.pack?.theme??"studio",mode:q?.mode??null,modeTitle:this.pack?.roundTitles?.[q?.mode]??modeTitles[q?.mode]??"",number:Math.min((this.index??0)+1,this.questions?.length??0),total:this.questions?.length??0,question,...(tieBreak?{tieBreak}:{}),...(this.winnerId?{winnerId:this.winnerId}:{}),...(this.phase==="final"&&t?{winnerDecidedByTie:true}:{}),...(creative?{creative}:{}),...(social?{social:{groups:social.groups,submitted:social.submitted,max:social.max}}:{}),mine:tiePhase?role.player&&t.accepted.has(role.player)?t.accepted.get(role.player):null:role.player&&Object.hasOwn(this.answers,role.player)?this.answers[role.player]:null};
  }
 }

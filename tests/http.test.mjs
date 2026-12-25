@@ -18,7 +18,7 @@ test("real HTTP server: password protection, multiple game packs, QR, 5 player a
   assert.equal((await api("/api/session",b.hostToken))[0],200);
   const q={id:"test-q",mode:"logic",input:"choice",prompt:"2 + 2?",rows:[["2","+","2"]],options:["3","4","5","6"],correct:1,explanation:"2+2=4",seconds:20,points:100};
   for(let i=1;i<=2;i++){const pack={version:1,id:"test-"+i,title:"Моя игра "+i,description:"",theme:"studio",items:[q]};assert.equal((await api("/api/logic-editor",b.editorToken,pack))[0],200)}
-  const [,list]=await api("/api/logic-editor?list=1",b.editorToken);assert.equal(list.games.length,5);assert(list.games.some(x=>x.id==="friends-night"&&x.builtin&&x.count===17));assert(list.games.some(x=>x.id==="videologica-studio-demo"&&x.builtin&&x.count===13));assert.equal(list.games.filter(x=>x.id.startsWith("test-")).length,2);
+  const [,list]=await api("/api/logic-editor?list=1",b.editorToken);assert.equal(list.games.length,5);assert(list.games.some(x=>x.id==="friends-night"&&x.builtin&&x.count===19));assert(list.games.some(x=>x.id==="videologica-studio-demo"&&x.builtin&&x.count===15));assert.equal(list.games.filter(x=>x.id.startsWith("test-")).length,2);
   assert.equal((await api("/api/logic-editor?id=test-1",b.editorToken))[1].items[0].correct,1);assert.equal((await api("/api/games"))[1].games[1].items,undefined);
   const [,qr]=await api("/api/qr?token="+b.hostToken+"&ip=127.0.0.1");assert(qr.qr.startsWith("data:image/png;base64,"));assert.equal(qr.localOnly,true);assert.match(qr.join,/127\.0\.0\.1/);assert.equal((await api("/api/qr?token="+b.hostToken+"&ip=203.0.113.1"))[0],400);
   const players=[];for(let i=0;i<5;i++){const [s,p]=await api("/api/join",null,{code:b.code,name:"Игрок "+i,avatar:i});assert.equal(s,200);players.push(p.token)}
@@ -40,7 +40,9 @@ test("real HTTP server: password protection, multiple game packs, QR, 5 player a
   assert.equal((await api("/api/action",players[0],{type:"next",phase:"intro",roundId:v.roundId}))[0],200);v=await snapshot();assert.equal(v.phase,"question");assert.equal(v.question.correct,undefined);
   const roundId=v.roundId,correct=v.question.options.indexOf("4");for(const token of players){assert.equal((await api("/api/action",token,{type:"answer",roundId,value:correct}))[0],200)}
   do{v=await snapshot()}while(v.phase!=="reveal");assert.equal(v.question.correct,correct);assert.equal(v.players.every(p=>p.score===100),true);
-  assert.equal((await api("/api/action",b.hostToken,{type:"next",phase:v.phase,roundId:v.roundId}))[0],200);v=await snapshot();assert.equal(v.phase,"final");
+  assert.equal((await api("/api/action",b.hostToken,{type:"next",phase:v.phase,roundId:v.roundId}))[0],200);v=await snapshot();assert.equal(v.phase,"tie-ready");assert.equal(v.tieBreak.leaders.length,5);assert.equal(v.tieBreak.target,undefined);
+  assert.equal((await api("/api/action",b.hostToken,{type:"next",phase:v.phase,roundId:v.roundId}))[0],200);v=await snapshot();assert.equal(v.phase,"tie-question");const tieRound=v.roundId;for(const player of players)assert.equal((await api("/api/action",player,{type:"answer",roundId:tieRound,value:0}))[0],200);do{v=await snapshot()}while(v.phase!=="tie-reveal");assert.equal(v.winnerId,v.players[0].id);assert(v.players.every(p=>p.score===100));
+  assert.equal((await api("/api/action",b.hostToken,{type:"next",phase:v.phase,roundId:v.roundId}))[0],200);v=await snapshot();assert.equal(v.phase,"final");assert.equal(v.winnerId,v.players[0].id);
   assert.equal((await api("/api/action",b.hostToken,{type:"finish"}))[0],200);v=await snapshot();
   assert.equal(v.phase,"lobby");assert.equal(v.number,0);assert.equal(v.total,0);assert.equal(v.title,"Видеологика");assert(v.players.every(p=>!p.done&&p.score===0));
   await reader.cancel();

@@ -728,7 +728,7 @@
 .tv .reveal .next:hover:not(:disabled),.tv .intro .next:hover:not(:disabled){background:#2d6555;color:#fffdf6}
 
 /* Неброский отдельный звук общего экрана. */
-#sound .vl-icon{fill:none}#sound[aria-pressed=true]{color:#176440;background:#d9e8d6}
+#sound .vl-icon{fill:currentColor}#sound[aria-pressed=true]{color:#176440;background:#d9e8d6}
 /* Сетевой адрес и повторная проверка не смешиваются с кнопкой запуска игры. */
 .join-board .join-url{display:block;color:#34474a;text-decoration:underline;text-underline-offset:.18em}
 .network-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45cqw;max-width:100%;min-width:0}
@@ -766,3 +766,5 @@
 .bluff-phone-points span {font-weight:700;font-size:14px;}
 .bluff-phone-points strong {font:800 32px/1 var(--vl-display);}
 .bluff-phone-points small {font-size:12px;color:#516157;}
+
+.phone-question .scoring-hint{margin:.1rem 0 .45rem;font-size:13px;font-weight:650;line-height:1.35;color:#495c56}

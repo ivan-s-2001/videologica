@@ -1,3 +1,4 @@
+import {finishTestTie} from "./test-tie-helper.mjs";
 // Визуальный дымовой тест — реальные страницы и игровой сервер, без утверждения эталонов.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
@@ -56,6 +57,8 @@ try {
    case 'hotspot':return correct?{x:original.hotspot.x,y:original.hotspot.y}:{x:original.hotspot.x>.5?0:1,y:original.hotspot.y>.5?0:1};
    case 'poll':return 0;
    case 'rating':return 3;
+   case 'player-poll':return players[0].id;
+   case 'consensus':return 'Общий ответ';
    case 'creative':case 'bluff':return 'Вариант игрока '+n;
    default:throw Error('Неизвестный формат '+q.input);
   }
@@ -69,7 +72,7 @@ try {
   }
  }
  await request('/api/action',{type:'start',packId:'newyear-2027',limit:2},host);await tv.locator('.intro').waitFor();await shot(tv,'07-tv-intro');
- let firstQuestion=true,firstReveal=true;for(let steps=0;steps<40;steps++){const s=await state();if(s.phase==='final')break;if(s.phase==='creative-vote'){await voteRound(s);continue;}if(s.phase==='intro'||s.phase==='media'||s.phase==='reveal'||s.phase==='creative-ready'){if(s.phase==='reveal'&&firstReveal){firstReveal=false;await tv.locator('.reveal').waitFor();await shot(tv,'10-tv-reveal');await tv.waitForFunction(()=>window.sfxCalls.some(x=>x==='party-answer-reveal.ogg'||x==='party-buzzer.ogg'||x==='party-scoreboard-shown.ogg'));await tv.waitForFunction(()=>window.musicCalls.at(-1)==='click1.ogg');await phone.locator('.phone-score').waitFor();await shot(phone,'11-phone-reveal');}await request('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);continue;}
+ let firstQuestion=true,firstReveal=true;for(let steps=0;steps<40;steps++){const s=await state();if(s.phase==='final')break;if(s.phase.startsWith('tie-')){await finishTestTie(base,host,players);break;}if(s.phase==='creative-vote'){await voteRound(s);continue;}if(s.phase==='intro'||s.phase==='media'||s.phase==='reveal'||s.phase==='creative-ready'){if(s.phase==='reveal'&&firstReveal){firstReveal=false;await tv.locator('.reveal').waitFor();await shot(tv,'10-tv-reveal');await tv.waitForFunction(()=>window.sfxCalls.some(x=>x==='party-answer-reveal.ogg'||x==='party-buzzer.ogg'||x==='party-scoreboard-shown.ogg'));await tv.waitForFunction(()=>window.musicCalls.at(-1)==='click1.ogg');await phone.locator('.phone-score').waitFor();await shot(phone,'11-phone-reveal');}await request('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);continue;}
   const q=s.question;if(firstQuestion){firstQuestion=false;await tv.locator('.question:not(.reveal)').waitFor();await phone.locator('.phone-question').waitFor();await shot(tv,'08-tv-question');
 for(const [w,h] of [[1280,720],[1920,1200],[1024,768],[2560,1080],[800,600],[3840,2160]]){
  await tv.setViewportSize({width:w,height:h});await tv.evaluate(()=>document.fonts.ready);
@@ -86,7 +89,7 @@ await tv.waitForFunction(()=>window.sfxCalls.includes('party-step-open.ogg'));aw
  await checkFinal();await shot(tv,'12-tv-final');await phone.locator('.wait').waitFor();await shot(phone,'13-phone-final');
  // Отдельно проверяем финал с одним победителем, чтобы отличающиеся пропорции не ломали сетку.
  await request('/api/action',{type:'finish'},host);await tv.locator('.lobby').waitFor();await request('/api/action',{type:'start',packId:'newyear-2027',limit:2},host);
- for(let steps=0;steps<50;steps++){const s=await state();if(s.phase==='final')break;if(s.phase==='creative-vote'){await voteRound(s,true);continue;}if(['intro','media','reveal','creative-ready'].includes(s.phase)){await request('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);continue;}
+ for(let steps=0;steps<50;steps++){const s=await state();if(s.phase==='final')break;if(s.phase.startsWith('tie-')){await finishTestTie(base,host,players);break;}if(s.phase==='creative-vote'){await voteRound(s,true);continue;}if(['intro','media','reveal','creative-ready'].includes(s.phase)){await request('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);continue;}
  const q=s.question,original=starter.items.find(x=>x.id===q.id);
  for(const [i,p] of players.entries())await request('/api/action',{type:'answer',roundId:s.roundId,value:packAnswer(q,original,i,i===0)},p.token);
  }
@@ -101,7 +104,7 @@ await tv.waitForFunction(()=>window.sfxCalls.includes('party-step-open.ogg'));aw
  await request('/api/action',{type:'start',packId:'visual-audit',limit:99},host);
  const seenInputs=new Set();
  const bounds=async(label)=>{let issues=await tv.evaluate(()=>{const panel=document.querySelector('.led').getBoundingClientRect();return [...document.querySelectorAll('.question h1,.challenge-body,.answer-field,.tv-option,.picture-option,.open-answer,.answer-hero,.explanation,.reveal-answer-row,.question-footer,.reveal-header .next,.challenge-art,.clue-line,.clue-token img')].filter(el=>{const r=el.getBoundingClientRect();return r.top<panel.top-2||r.bottom>panel.bottom+2||r.left<panel.left-2||r.right>panel.right+2||el.scrollWidth>el.clientWidth+3||el.scrollHeight>el.clientHeight+Math.ceil(innerWidth*.007)}).map(el=>({class:el.className||el.tagName,rect:el.getBoundingClientRect().toJSON(),client:[el.clientWidth,el.clientHeight],scroll:[el.scrollWidth,el.scrollHeight],panel:panel.toJSON()}))});if(issues.length){await shot(tv,'debug-'+label.replaceAll(' ','-'));console.log(JSON.stringify(issues));}assert.deepEqual(issues,[],label+' — выход за границы');};
- for(let steps=0;steps<40;steps++){const s=await state();if(s.phase==='final')break;if(s.phase==='intro'||s.phase==='media'){await request('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);continue;}
+ for(let steps=0;steps<40;steps++){const s=await state();if(s.phase==='final')break;if(s.phase.startsWith('tie-')){await finishTestTie(base,host,players);break;}if(s.phase==='intro'||s.phase==='media'){await request('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);continue;}
  const q=s.question,label=q.id==='odd-1'?'pictures':q.id==='plain-quiz'?'choice-plain':q.id==='long-quiz'?'choice-long':q.input;
  if(s.phase==='reveal'){await tv.locator('.question.reveal').waitFor();await bounds(label+' reveal');await shot(tv,'challenge-'+label+'-reveal');await request('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);continue;}
  seenInputs.add(label);await tv.locator('.question:not(.reveal)').waitFor();await bounds(label+' question');const centered=await tv.evaluate(()=>{const panel=document.querySelector('.led').getBoundingClientRect(),h=document.querySelector('.question h1').getBoundingClientRect(),top=document.querySelector('.question-top').getBoundingClientRect(),ch=document.querySelector('.challenge-body').getBoundingClientRect(),option=document.querySelector('.tv-option,.picture-option');return {title:Math.abs((h.left+h.right-panel.left-panel.right)/2)<4,top:top.bottom<=h.top+2,body:Math.abs((ch.left+ch.right-panel.left-panel.right)/2)<4,paper:!option||getComputedStyle(option,'::before').clipPath.startsWith('polygon(')}});assert.deepEqual(centered,{title:true,top:true,body:true,paper:true});const layerOverlap=await tv.evaluate(()=>{const h=document.querySelector('.challenge-scene h1').getBoundingClientRect(),a=document.querySelector('.challenge-art'),b=document.querySelector('.answer-field,.open-answer');if(!a)return false;const ar=a.getBoundingClientRect();const hit=(x,y)=>x.bottom>y.top+2&&y.bottom>x.top+2&&x.right>y.left+2&&y.right>x.left+2;return hit(h,ar)||Boolean(b&&hit(ar,b.getBoundingClientRect()));});assert(!layerOverlap,'Вопрос, рисунки и ответы не перекрывают друг друга');const column=await tv.evaluate(()=>{const opts=[...document.querySelectorAll('.answer-field .tv-option')].map(e=>e.getBoundingClientRect());return opts.every((r,i)=>!i||(Math.abs(r.left-opts[i-1].left)<3&&r.top>=opts[i-1].bottom-2));});assert(column,'Текстовые варианты образуют один вертикальный столбец');await shot(tv,'challenge-'+label);

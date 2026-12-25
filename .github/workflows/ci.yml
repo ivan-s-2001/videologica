@@ -1,7 +1,7 @@
 name: Сборка приложения для Windows
 on:
   push:
-    branches: [main, design/television-identity, design/scenography, design/response-paper, feat/authoring-media, feat/interactive-mechanics]
+    branches: [main, design/television-identity, design/scenography, design/response-paper, feat/authoring-media, feat/interactive-mechanics, feat/social-finale]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -20,6 +20,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run test:playtest
       - run: npm run pages
       - name: Подготовка FFmpeg для тестового видео
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -28,7 +29,7 @@ jobs:
       - name: Проверка экранов телевизора, телефонов и редактора
         run: npm run test:visual
       - name: Проверка новых механик, переподключения и редактора
-        run: npm run test:mechanics && npm run test:hotspot && npm run test:stress && npm run test:avatar && npm run test:clues && npm run test:recovery && npm run test:creative && npm run test:stand && npm run test:scenarios && npm run test:themes && npm run test:motion && npm run test:results && npm run test:media && npm run test:memory && npm run test:bluff && npm run test:scoring && npm run test:visual-options
+        run: npm run test:mechanics && npm run test:hotspot && npm run test:stress && npm run test:avatar && npm run test:clues && npm run test:recovery && npm run test:creative && npm run test:stand && npm run test:scenarios && npm run test:themes && npm run test:motion && npm run test:results && npm run test:media && npm run test:memory && npm run test:bluff && npm run test:scoring && npm run test:visual-options && npm run test:social && npm run test:tiebreak
       - name: Сохранение скриншотов проверки
         if: always()
         uses: actions/upload-artifact@v4
@@ -52,6 +53,9 @@ jobs:
             dist/visual-options/
             dist/bluff/
             dist/scoring/
+            dist/social/
+            dist/tiebreak/
+            dist/playtest/
           if-no-files-found: warn
   windows:
     name: Сборка и проверка EXE

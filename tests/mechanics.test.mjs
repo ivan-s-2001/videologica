@@ -52,33 +52,37 @@ test("несколько пропусков и оценка: точная про
  now=11000;g.tick();assert.equal(g.phase,"reveal");assert.deepEqual(g.view(g.host).question.ratingCounts,[0,1,0,0,2]);assert.equal(g.scores[ps[0].id],100);assert.equal(g.results[ps[0].id].correct,null);
 });
 
-test("Универсальный пробный эфир содержит все двенадцать форматов и завершается с пятью игроками",async()=>{
+test("Универсальный пробный эфир содержит все пятнадцать форматов и завершается с пятью игроками",async()=>{
  const {default:demo}=await import("../packs/community/studio-demo.json",{with:{type:"json"}});
- const pack=validatePack(demo);assert.equal(new Set(pack.items.map(x=>x.input)).size,13);
+ const pack=validatePack(demo);assert.equal(new Set(pack.items.map(x=>x.input)).size,15);
  const game=new Game(),players=Array.from({length:5},(_,i)=>game.join("Тест "+i,i));
  game.start(pack,{limit:99});
  for(let steps=0;steps<100&&game.phase!=="final";steps++){
+  if(game.phase==="tie-question"){for(const id of game.tie.leaders){const p=players.find(p=>p.id===id);game.action(p.token,{type:"answer",roundId:game.roundId,value:0});}continue}
+  if(["tie-ready","tie-reveal"].includes(game.phase)){game.action(game.host,{type:"next",phase:game.phase,roundId:game.roundId});continue}
   const q=game.current();
   if(game.phase==="intro"||game.phase==="media"||game.phase==="creative-ready"||game.phase==="reveal"){game.action(game.host,{type:"next",phase:game.phase,roundId:game.roundId});continue}
   if(game.phase==="creative-vote"){for(const p of players){const c=game.view(p.token).creative;game.action(p.token,{type:"vote",roundId:game.roundId,value:c.entries.find(e=>e.id!==c.ownEntry).id})}continue}
   if(["creative","bluff"].includes(q.input)){for(const [i,p] of players.entries())game.action(p.token,{type:"answer",roundId:game.roundId,value:"Вариант "+i});continue}
-  const value=q.input==="text"?q.acceptedTexts[0]:q.input==="number"?q.targetNumber:q.input==="order"?q.correctOrder:q.input==="multiple"?q.correctChoices:q.input==="match"?q.correctMatch:q.input==="fill"?q.gaps.map(g=>g[0]):q.input==="rating"?5:q.input==="poll"?0:q.input==="hotspot"?{x:q.hotspot.x,y:q.hotspot.y}:q.correct;
+  const value=q.input==="player-poll"?players[0].id:q.input==="consensus"?"Один ответ":q.input==="text"?q.acceptedTexts[0]:q.input==="number"?q.targetNumber:q.input==="order"?q.correctOrder:q.input==="multiple"?q.correctChoices:q.input==="match"?q.correctMatch:q.input==="fill"?q.gaps.map(g=>g[0]):q.input==="rating"?5:q.input==="poll"?0:q.input==="hotspot"?{x:q.hotspot.x,y:q.hotspot.y}:q.correct;
   for(const p of players)game.action(p.token,{type:"answer",roundId:game.roundId,value});
  }
  assert.equal(game.phase,"final");assert.equal(game.players.length,5);
 });
 
-test("Вечер друзей: 17 заданий, 8 игроков и пять анонимных голосований",async()=>{
+test("Вечер друзей: 19 заданий, 8 игроков и пять анонимных голосований",async()=>{
  const {default:demo}=await import("../packs/community/friends-night.json",{with:{type:"json"}});
- const pack=validatePack(demo);assert.equal(pack.items.length,17);assert.equal(pack.items.filter(x=>x.input==="creative").length,5);assert.equal(new Set(pack.items.map(x=>x.input)).size,13);
+ const pack=validatePack(demo);assert.equal(pack.items.length,19);assert.equal(pack.items.filter(x=>x.input==="creative").length,5);assert.equal(new Set(pack.items.map(x=>x.input)).size,15);
  const game=new Game(),players=Array.from({length:8},(_,i)=>game.join("Тест "+i,i));
  game.start(pack,{limit:99});
  for(let steps=0;steps<100&&game.phase!=="final";steps++){
+  if(game.phase==="tie-question"){for(const id of game.tie.leaders){const p=players.find(p=>p.id===id);game.action(p.token,{type:"answer",roundId:game.roundId,value:0});}continue}
+  if(["tie-ready","tie-reveal"].includes(game.phase)){game.action(game.host,{type:"next",phase:game.phase,roundId:game.roundId});continue}
   const q=game.current();
   if(game.phase==="intro"||game.phase==="media"||game.phase==="creative-ready"||game.phase==="reveal"){game.action(game.host,{type:"next",phase:game.phase,roundId:game.roundId});continue}
   if(game.phase==="creative-vote"){for(const p of players){const c=game.view(p.token).creative;game.action(p.token,{type:"vote",roundId:game.roundId,value:c.entries.find(e=>e.id!==c.ownEntry).id})}continue}
   if(["creative","bluff"].includes(q.input)){for(const [i,p] of players.entries())game.action(p.token,{type:"answer",roundId:game.roundId,value:"Вариант "+i});continue}
-  const value=q.input==="text"?q.acceptedTexts[0]:q.input==="number"?q.targetNumber:q.input==="order"?q.correctOrder:q.input==="multiple"?q.correctChoices:q.input==="match"?q.correctMatch:q.input==="fill"?q.gaps.map(g=>g[0]):q.input==="rating"?5:q.input==="poll"?0:q.input==="hotspot"?{x:q.hotspot.x,y:q.hotspot.y}:q.correct;
+  const value=q.input==="player-poll"?players[0].id:q.input==="consensus"?"Один ответ":q.input==="text"?q.acceptedTexts[0]:q.input==="number"?q.targetNumber:q.input==="order"?q.correctOrder:q.input==="multiple"?q.correctChoices:q.input==="match"?q.correctMatch:q.input==="fill"?q.gaps.map(g=>g[0]):q.input==="rating"?5:q.input==="poll"?0:q.input==="hotspot"?{x:q.hotspot.x,y:q.hotspot.y}:q.correct;
   for(const p of players)game.action(p.token,{type:"answer",roundId:game.roundId,value});
  }
  assert.equal(game.phase,"final");assert.equal(game.players.length,8);
@@ -98,5 +102,5 @@ test("область изображения: точные координаты, 
  assert.equal(g.view(ps[4].token).mine,null);assert.equal(g.view(g.host).players[0].result,undefined);
  now=5000;g.tick();assert.equal(g.phase,"reveal");assert.deepEqual(g.view(g.host).question.hotspot,h.hotspot);
  assert.deepEqual(ps.map(p=>g.scores[p.id]),[100,100,100,0,0,0,0,0]);assert.throws(()=>act(ps[4],{x:.25,y:.75}));
- g.action(g.host,{type:"next",phase:g.phase,roundId},()=>p);assert.equal(g.phase,"final");
+ g.action(g.host,{type:"next",phase:g.phase,roundId},()=>p);assert.equal(g.phase,"tie-ready");g.action(g.host,{type:"next",phase:g.phase,roundId:g.roundId});for(const id of g.tie.leaders)g.action(ps.find(p=>p.id===id).token,{type:"answer",roundId:g.roundId,value:0});assert.equal(g.phase,"tie-reveal");g.action(g.host,{type:"next",phase:g.phase,roundId:g.roundId});assert.equal(g.phase,"final");assert(g.winnerId);
 });

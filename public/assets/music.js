@@ -25,7 +25,7 @@ export class StageMusic {
   try{target.audio.volume=this.volume*(this.ducked?.6:1);await target.audio.play();if(this.active!==target||!this.enabled)target.audio.pause();this.error="";return true}catch{if(this.active===target){this.error="Не удалось воспроизвести файл. Попробуйте другой формат.";this.enabled=false}return false}
  }
  setScene(phase){
-  const scene=phase==="media"?"media":supported.has(phase)?phase:phase==="creative-ready"?"reveal":"question";
+  const scene=phase==="tie-ready"?"intro":phase==="tie-question"?"question":phase==="tie-reveal"?"reveal":phase==="media"?"media":supported.has(phase)?phase:phase==="creative-ready"?"reveal":"question";
   if(scene===this.currentScene)return;
   this.currentScene=scene;
   if(this.enabled)this.switchTrack();

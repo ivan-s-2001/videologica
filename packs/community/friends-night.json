@@ -2,7 +2,7 @@
   "version": 1,
   "id": "friends-night",
   "title": "Вечер друзей",
-  "description": "Шутки без сценария, бытовые загадки, проверка внимательности и анонимные голосования. 17 заданий на тёплый вечер: от быстрых ответов до финального конкурса.",
+  "description": "Шутки без сценария, бытовые загадки, проверка внимательности и анонимные голосования. 19 заданий на тёплый вечер: от быстрых ответов до финального конкурса.",
   "theme": "studio",
   "roundTitles": {
     "rebus": "Разогрев",
@@ -22,7 +22,7 @@
       "correct": 0,
       "explanation": "Выбираем ответ, который одинаково хорошо работает в обеих ситуациях.",
       "seconds": 45,
-      "points": 50,
+      "points": 30,
       "voteSeconds": 30
     },
     {
@@ -69,7 +69,7 @@
       "correct": 0,
       "explanation": "",
       "seconds": 40,
-      "points": 50,
+      "points": 30,
       "voteSeconds": 30
     },
     {
@@ -142,7 +142,7 @@
       "correct": 0,
       "explanation": "",
       "seconds": 40,
-      "points": 50,
+      "points": 30,
       "voteSeconds": 35
     },
     {
@@ -244,7 +244,7 @@
       "correct": 0,
       "explanation": "",
       "seconds": 45,
-      "points": 50,
+      "points": 30,
       "voteSeconds": 35
     },
     {
@@ -306,7 +306,7 @@
       "correct": 0,
       "explanation": "Побеждает заголовок, за который проголосовала компания.",
       "seconds": 50,
-      "points": 75,
+      "points": 30,
       "voteSeconds": 35
     },
     {
@@ -327,8 +327,36 @@
       "seconds": 35,
       "voteSeconds": 30,
       "points": 100,
-      "bluffPoints": 50,
+      "bluffPoints": 15,
       "explanation": "Памятник коту-путешественнику установили в Мурманске в 2013 году."
+    },
+    {
+      "id": "friends-player-poll",
+      "mode": "logic",
+      "input": "player-poll",
+      "scenario": "player-poll",
+      "prompt": "Кто из нас первым предложит сфотографироваться, а потом будет недоволен всеми фотографиями?",
+      "rows": [],
+      "options": [],
+      "correct": 0,
+      "explanation": "Выбор компании — не диагноз. Обсудим и посмеёмся.",
+      "seconds": 25,
+      "points": 0,
+      "socialScoring": "none"
+    },
+    {
+      "id": "friends-consensus",
+      "mode": "logic",
+      "input": "consensus",
+      "scenario": "consensus",
+      "prompt": "Одним словом: что обычно кончается первым на застолье?",
+      "rows": [],
+      "options": [],
+      "correct": 0,
+      "explanation": "Попробуйте попасть в одну мысль, не договариваясь.",
+      "seconds": 25,
+      "points": 30,
+      "socialScoring": "matches"
     }
   ]
 }

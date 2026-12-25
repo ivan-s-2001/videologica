@@ -1,3 +1,4 @@
+import {finishTestTie} from "./test-tie-helper.mjs";
 import {chromium} from 'playwright';
 import {spawn,spawnSync} from 'node:child_process';
 import assert from 'node:assert/strict';
@@ -70,7 +71,7 @@ try {
  for(const p of players)await api('/api/action',{type:'answer',roundId:s.roundId,value:'Фигуры'},p.token);
  s=await state();assert.equal(s.phase,'reveal');assert(s.players.every(p=>p.score===200));
  // Re-run the exact same media question with five participants and skip playback at the host's decision.
- await tv.locator('#next').click();await tv.locator('.final').waitFor();await tv.locator('#finish').click();await tv.locator('.lobby').waitFor();
+ await tv.locator('#next').click();await tv.locator('.tie-ready,.final').waitFor();await finishTestTie(base,host,players);await tv.locator('.final').waitFor();await tv.locator('#finish').click();await tv.locator('.lobby').waitFor();
  for(const p of players.slice(5))await api('/api/action',{type:'remove',playerId:p.id},host);
  await api('/api/action',{type:'start',packId:'media-test'},host);s=await state();await api('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);await tv.locator('#clipVideo').waitFor();s=await state();assert.equal(s.players.length,5);const forbidden=await fetch(base+'/api/action',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+players[0].token},body:JSON.stringify({type:'next',phase:s.phase,roundId:s.roundId})});assert(!forbidden.ok);await tv.locator('#next').click();await tv.locator('.question:not(.reveal)').waitFor();s=await state();for(const p of players.slice(0,5))await api('/api/action',{type:'answer',roundId:s.roundId,value:s.question.options.indexOf('Красный')},p.token);assert.equal((await state()).phase,'reveal');
  assert.deepEqual(errors,[]);console.log('Видео, фото, 8 игроков, черновик IndexedDB, локальный экспорт/импорт и диапазоны видео проверены.');
