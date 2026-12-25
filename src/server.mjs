@@ -115,8 +115,8 @@ async function handler(req,res){
   if(!clip&&q.memory&&game.phase!=="reveal"&&!(role.host&&game.phase==="media"&&loopback(req))){json(res,403,{error:"Подсказки скрыты до разбора"});return}
   if(clip&&(!role.host||game.phase!=="media"||!loopback(req))){json(res,403,{error:"Видео доступно только на экране ТВ"});return}
   const row=u.searchParams.get("row"),col=u.searchParams.get("col");
-  if(!clip&&(!/^[0-5]$/.test(row??"")||! /^(?:[0-9]|1[01])$/.test(col??""))){json(res,404,{error:"Фото не найдено"});return}
-  const data=clip?q.clip?.data:q.rows[Number(row)]?.[Number(col)];
+  if(!clip&&(!/^[0-6]$/.test(row??"")||! /^(?:[0-9]|1[01])$/.test(col??"")||row==="6"&&game.phase==="media")){json(res,404,{error:"Фото не найдено"});return}
+  const data=clip?q.clip?.data:row==="6"?q.visualOptions?.[Number(col)]:q.rows[Number(row)]?.[Number(col)];
   if(typeof data!=="string"||!(clip?data.startsWith("data:video/"):data.startsWith("data:image/webp;"))){json(res,404,{error:"Медиа не найдено"});return}
   if(deliveredQuestion!==q){decodedMedia.clear();deliveredQuestion=q}
   const key=clip?"clip":row+":"+col;

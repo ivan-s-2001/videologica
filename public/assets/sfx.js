@@ -8,7 +8,7 @@ export function cueFor(previous,next){
   if(next.phase==='question')return 'question';
   if(next.phase==='creative-vote')return 'vote';
   if(next.phase==='creative-ready')return 'sealed';
-  if(next.phase==='reveal'){const results=next.players?.map(p=>p.result).filter(result=>result&&result.answer!=null)??[];if(['poll','rating','creative'].includes(next.question?.input))return 'neutral';if(results.length&&results.every(r=>r.correct===false))return 'miss';return 'reveal';}
+  if(next.phase==='reveal'){const results=next.players?.map(p=>p.result).filter(result=>result&&result.answer!=null)??[];if(['poll','rating','creative','bluff'].includes(next.question?.input))return 'neutral';if(results.length&&results.every(r=>r.correct===false))return 'miss';return 'reveal';}
   if(next.phase==='final')return 'final';
   return null;
  }

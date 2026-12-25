@@ -329,3 +329,41 @@
 .tv .question.reveal .result-detail-body .explanation{font-size:1.52cqw;line-height:1.24}
 .tv .question.reveal .result-cards:is([data-count="5"],[data-count="6"]) .result-card{min-height:7.8cqw;padding:.5cqw 1cqw}
 .tv .question.reveal .result-cards:is([data-count="5"],[data-count="6"]) .answer-portrait .puppet{height:7cqw;width:7cqw}
+
+/* Блеф: игровое поле на бумаге, отдельная правда и раздельные очки.
+   На экране помещаются до девяти коротких версий. */
+.tv .bluff-rules {display:flex;align-items:flex-end;gap:1.05cqw;text-align:left;}
+.tv .bluff-rules>span {display:grid;gap:.03cqw;}
+.tv .bluff-rules strong {font:800 2.25cqw/1 var(--vl-display);color:#234a3b;}
+.tv .bluff-rules>span:nth-child(2) strong {color:#934c30;}
+.tv .bluff-rules small {font:700 .95cqw/1.1 var(--vl-font);white-space:nowrap;color:#52675f;}
+.tv .bluff-ballot {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5cqw 1.25cqw;width:min(87cqw,100%);align-content:center;justify-self:center;min-height:0;}
+.tv .bluff-ballot:not(.many) {grid-template-columns:minmax(0,1fr);width:min(76cqw,100%);}
+.tv .bluff-note {min-width:0;min-height:3.45cqw;padding:.42cqw .85cqw;gap:.6cqw;}
+.tv .bluff-note .creative-letter {font-size:2cqw;min-width:2.5cqw;}
+.tv .bluff-note p {font:700 1.7cqw/1.13 var(--vl-font);}
+.tv .bluff-ballot:not(.many) .bluff-note {min-height:4.65cqw;padding:.55cqw 1.25cqw;}
+.tv .bluff-ballot:not(.many) .bluff-note p {font-size:2.15cqw;}
+.tv .bluff-ballot .bluff-note.bluff-truth::before {background:#dce7d4;}
+.tv .bluff-ballot .bluff-note.bluff-truth .creative-letter {color:#23613d;}
+.tv .bluff-author {display:flex;align-items:baseline;gap:.4cqw .7cqw;flex-wrap:wrap;font-size:1.12cqw;line-height:1.08;color:#914a31;}
+.tv .bluff-author b {font-weight:750;overflow-wrap:anywhere;min-width:0;}
+.tv .bluff-author span {font-weight:600;white-space:normal;}
+.tv .bluff-truth .bluff-author {color:#23613d;}
+.tv .bluff-ballot.many .bluff-note {min-height:3.1cqw;padding:.24cqw .7cqw;}
+.tv .bluff-ballot.many .bluff-note p {font-size:1.53cqw;}
+.tv .bluff-ballot.many.long-ballot .bluff-note p {font-size:1.37cqw;}
+.tv .bluff-ballot.many .bluff-note .creative-letter {font-size:1.75cqw;min-width:1.9cqw;}
+.tv .bluff-reveal .bluff-ballot.many {gap:.27cqw 1cqw;}
+.tv .bluff-reveal .bluff-ballot.many .bluff-author {font-size:.96cqw;}
+.tv .bluff-player-scores {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8cqw 1.2cqw;width:min(88cqw,100%);}
+.tv .bluff-score-card {position:relative;display:grid;grid-template-columns:5cqw minmax(0,1fr) auto;align-items:center;gap:.7cqw;padding:.65cqw 1.1cqw;min-width:0;isolation:isolate;}
+.tv .bluff-score-card::before {content:"";position:absolute;inset:0;z-index:-1;background:#fffaf0;clip-path:var(--paper-tear-1);transform:rotate(-.25deg);}
+.tv .bluff-score-card:nth-child(even)::before {transform:rotate(.27deg);}
+.tv .bluff-score-card .puppet {width:5cqw;height:5cqw;object-fit:contain;}
+.tv .bluff-score-card b {font-size:1.3cqw;overflow-wrap:anywhere;color:#764832;}
+.tv .bluff-score-card small {font-size:.95cqw;color:#576b60;}
+.tv .bluff-score-split {display:flex;gap:.65cqw;flex-wrap:wrap;font-size:1.05cqw;font-weight:650;}
+.tv .bluff-score-split strong {font-size:1.55cqw;color:#23613d;}
+.tv .bluff-score-split span:nth-child(2) strong {color:#934c30;}
+.tv .bluff-score-total {font:800 2.25cqw/1 var(--vl-display);color:#23483b;}

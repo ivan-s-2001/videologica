@@ -22,7 +22,7 @@
 <footer><span>Видеологика · бесплатный проект</span><a href="https://github.com/ivan-s-2001/videologica">Исходный код и лицензии</a><a href="LICENSES/iconpark-apache-2.txt">Лицензии графики</a></footer>
 </div><script src="assets/themes.js"></script>
 <script>
-const FORMATS={choice:'Один вариант',text:'Вписать ответ',number:'Назвать число',order:'Порядок',multiple:'Несколько ответов',boolean:'Правда или ложь',match:'Пары',poll:'Опрос',fill:'Пропуски',rating:'Оценка',hotspot:'Точка на картинке',creative:'Творческий конкурс'};
+const FORMATS={choice:'Один вариант',text:'Вписать ответ',number:'Назвать число',order:'Порядок',multiple:'Несколько ответов',boolean:'Правда или ложь',match:'Пары',poll:'Опрос',fill:'Пропуски',rating:'Оценка',hotspot:'Точка на картинке',creative:'Творческий конкурс',bluff:'Блеф'};
 let data=[],loaded=false;const list=document.querySelector('#list'),search=document.querySelector('#search'),theme=document.querySelector('#theme'),format=document.querySelector('#format'),results=document.querySelector('#results');
 const themes=globalThis.VideologicaThemes;theme.replaceChildren(new Option('Все темы',''),...Object.entries(themes).map(([id,t])=>new Option(t.title,id)));
 const element=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};

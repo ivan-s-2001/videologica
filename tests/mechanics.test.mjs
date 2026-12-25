@@ -54,30 +54,30 @@ test("несколько пропусков и оценка: точная про
 
 test("Универсальный пробный эфир содержит все двенадцать форматов и завершается с пятью игроками",async()=>{
  const {default:demo}=await import("../packs/community/studio-demo.json",{with:{type:"json"}});
- const pack=validatePack(demo);assert.equal(new Set(pack.items.map(x=>x.input)).size,12);
+ const pack=validatePack(demo);assert.equal(new Set(pack.items.map(x=>x.input)).size,13);
  const game=new Game(),players=Array.from({length:5},(_,i)=>game.join("Тест "+i,i));
  game.start(pack,{limit:99});
  for(let steps=0;steps<100&&game.phase!=="final";steps++){
   const q=game.current();
   if(game.phase==="intro"||game.phase==="media"||game.phase==="creative-ready"||game.phase==="reveal"){game.action(game.host,{type:"next",phase:game.phase,roundId:game.roundId});continue}
   if(game.phase==="creative-vote"){for(const p of players){const c=game.view(p.token).creative;game.action(p.token,{type:"vote",roundId:game.roundId,value:c.entries.find(e=>e.id!==c.ownEntry).id})}continue}
-  if(q.input==="creative"){for(const [i,p] of players.entries())game.action(p.token,{type:"answer",roundId:game.roundId,value:"Вариант "+i});continue}
+  if(["creative","bluff"].includes(q.input)){for(const [i,p] of players.entries())game.action(p.token,{type:"answer",roundId:game.roundId,value:"Вариант "+i});continue}
   const value=q.input==="text"?q.acceptedTexts[0]:q.input==="number"?q.targetNumber:q.input==="order"?q.correctOrder:q.input==="multiple"?q.correctChoices:q.input==="match"?q.correctMatch:q.input==="fill"?q.gaps.map(g=>g[0]):q.input==="rating"?5:q.input==="poll"?0:q.input==="hotspot"?{x:q.hotspot.x,y:q.hotspot.y}:q.correct;
   for(const p of players)game.action(p.token,{type:"answer",roundId:game.roundId,value});
  }
  assert.equal(game.phase,"final");assert.equal(game.players.length,5);
 });
 
-test("Вечер друзей: 16 заданий, 8 игроков и пять анонимных голосований",async()=>{
+test("Вечер друзей: 17 заданий, 8 игроков и пять анонимных голосований",async()=>{
  const {default:demo}=await import("../packs/community/friends-night.json",{with:{type:"json"}});
- const pack=validatePack(demo);assert.equal(pack.items.length,16);assert.equal(pack.items.filter(x=>x.input==="creative").length,5);assert.equal(new Set(pack.items.map(x=>x.input)).size,12);
+ const pack=validatePack(demo);assert.equal(pack.items.length,17);assert.equal(pack.items.filter(x=>x.input==="creative").length,5);assert.equal(new Set(pack.items.map(x=>x.input)).size,13);
  const game=new Game(),players=Array.from({length:8},(_,i)=>game.join("Тест "+i,i));
  game.start(pack,{limit:99});
  for(let steps=0;steps<100&&game.phase!=="final";steps++){
   const q=game.current();
   if(game.phase==="intro"||game.phase==="media"||game.phase==="creative-ready"||game.phase==="reveal"){game.action(game.host,{type:"next",phase:game.phase,roundId:game.roundId});continue}
   if(game.phase==="creative-vote"){for(const p of players){const c=game.view(p.token).creative;game.action(p.token,{type:"vote",roundId:game.roundId,value:c.entries.find(e=>e.id!==c.ownEntry).id})}continue}
-  if(q.input==="creative"){for(const [i,p] of players.entries())game.action(p.token,{type:"answer",roundId:game.roundId,value:"Вариант "+i});continue}
+  if(["creative","bluff"].includes(q.input)){for(const [i,p] of players.entries())game.action(p.token,{type:"answer",roundId:game.roundId,value:"Вариант "+i});continue}
   const value=q.input==="text"?q.acceptedTexts[0]:q.input==="number"?q.targetNumber:q.input==="order"?q.correctOrder:q.input==="multiple"?q.correctChoices:q.input==="match"?q.correctMatch:q.input==="fill"?q.gaps.map(g=>g[0]):q.input==="rating"?5:q.input==="poll"?0:q.input==="hotspot"?{x:q.hotspot.x,y:q.hotspot.y}:q.correct;
   for(const p of players)game.action(p.token,{type:"answer",roundId:game.roundId,value});
  }

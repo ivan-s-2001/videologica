@@ -246,3 +246,9 @@
 
 /* Общая подложка нейтральная и не повторяет ни цвет героя, ни яркий слой сцены. */
 .tv .studio:not([data-phase=lobby]) .roster::before{background:color-mix(in srgb,var(--theme-paper) 76%,#b4bab1 24%)!important}
+.tv .result-seal.partial{color:#986321}
+.tv .result-seal.partial .seal-fill{stroke:#986321}
+.tv .player-answer.partial small,.tv .result-cards .partial header small{color:#986321}
+.tv .result-seal .result-fraction{font:800 1.28cqw/1 var(--vl-font);white-space:nowrap;order:1;color:#986321;paint-order:stroke fill;-webkit-text-stroke:.04cqw #fffaf0}
+.tv .result-cards .result-seal .result-fraction{font-size:2cqw}
+.tv .result-cards .result-card.partial .result-copy header small{position:static;width:auto;height:auto;clip-path:none;overflow:visible;color:#986321;font-size:1.04cqw}

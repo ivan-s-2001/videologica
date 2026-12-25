@@ -1,6 +1,6 @@
 {
   "name": "videologica",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "private": true,
   "type": "module",
   "scripts": {
@@ -26,7 +26,10 @@
     "test:motion": "node scripts/test-motion-browser.mjs",
     "test:results": "node scripts/test-results-browser.mjs",
     "test:media": "node scripts/test-media-browser.mjs",
-    "test:memory": "node scripts/test-memory-browser.mjs"
+    "test:memory": "node scripts/test-memory-browser.mjs",
+    "test:bluff": "node scripts/test-bluff-browser.mjs",
+    "test:scoring": "node scripts/test-scoring-browser.mjs",
+    "test:visual-options": "node scripts/test-visual-options-browser.mjs"
   },
   "dependencies": {
     "@dicebear/core": "9.4.3",

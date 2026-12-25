@@ -35,7 +35,7 @@ try{
   await pf.locator('.phone-question[data-input="'+q.input+'"]').waitFor();
   await editor.locator('button[data-device="tv"]').click();
   await editor.locator("#revealToggle").click();
-  if(q.input==="creative"){await tf.locator(".creative-vote").waitFor();await editor.locator("#revealToggle").click()}
+  if(["creative","bluff"].includes(q.input)){await tf.locator(".creative-vote").waitFor();await editor.locator("#revealToggle").click()}
   await tf.locator(".question.reveal").waitFor();
   await tf.locator(".studio").screenshot({path:path.join(out,"reveal-"+q.input+".png"),animations:"disabled"});
  }

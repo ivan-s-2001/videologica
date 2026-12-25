@@ -7,7 +7,7 @@ import friends from "../packs/community/friends-night.json" with {type:"json"};
 import demo from "../packs/community/studio-demo.json" with {type:"json"};
 
 const assets=new Set(JSON.parse(fs.readFileSync("public/assets/logic/catalog.json","utf8")).map(x=>x.slug));
-const expected=new Set(["choice","text","number","order","multiple","boolean","match","poll","fill","rating","hotspot","creative"]);
+const expected=new Set(["choice","text","number","order","multiple","boolean","match","poll","fill","rating","hotspot","creative","bluff"]);
 const packs=[starter,friends,demo].map(p=>validatePack(p,{assets}));
 
 test("Три готовых игры: уникальные задачи, все форматы и смысловые раунды",()=>{
@@ -27,7 +27,7 @@ test("Три готовых игры: уникальные задачи, все 
    for(const option of q.options)assert(option.length<70,"Короткий ответ для телефона: "+q.id);
   }
  }
- assert.equal(unique.size,68);
+ assert.equal(unique.size,71);
 });
 
 test("Лишний кадр не находится каждый раз на последнем месте, а числа проверяются по заявленному правилу",()=>{

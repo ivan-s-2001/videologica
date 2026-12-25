@@ -56,7 +56,7 @@ try {
    case 'hotspot':return correct?{x:original.hotspot.x,y:original.hotspot.y}:{x:original.hotspot.x>.5?0:1,y:original.hotspot.y>.5?0:1};
    case 'poll':return 0;
    case 'rating':return 3;
-   case 'creative':return 'Вариант игрока '+n;
+   case 'creative':case 'bluff':return 'Вариант игрока '+n;
    default:throw Error('Неизвестный формат '+q.input);
   }
  }
