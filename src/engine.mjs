@@ -6,6 +6,7 @@ import {randomBytes,randomInt,randomUUID} from "node:crypto";
 import {normalizeLook} from '../public/assets/avatar-options.js';
 import {modeTitles} from "./packs.mjs";
 import {TIE_SECONDS,tieQuestion,rankTie} from "./tiebreak.mjs";
+import {sceneBounds} from "../public/assets/stage-navigation.js";
 import {MEDIA,decodeData,validateClip} from "./media.mjs";
 const inputs=new Set(["choice","text","number","order","multiple","boolean","match","poll","fill","rating","hotspot","creative","bluff","player-poll","consensus"]);
 const safeId=/^[a-zA-Z0-9_-]{1,80}$/;
@@ -119,7 +120,7 @@ function reorderOptions(q){
  const options=shuffle(q.options);return {...copy,options,...visuals(options),correct:options.indexOf(q.options[q.correct])};
 }
 export class Game{
- constructor({now=()=>Date.now()}={}){this.now=now;this.code=randomBytes(3).toString("hex").toUpperCase();this.host=randomBytes(24).toString("hex");this.players=[];this.phase="lobby";this.used=new Map();this.revision=0;this.roundId=null;this.answers={};this.scores={};this.results={};this.winnerId=null;this.tie=null;}
+ constructor({now=()=>Date.now()}={}){this.now=now;this.code=randomBytes(3).toString("hex").toUpperCase();this.host=randomBytes(24).toString("hex");this.players=[];this.phase="lobby";this.used=new Map();this.revision=0;this.roundId=null;this.answers={};this.scores={};this.results={};this.winnerId=null;this.tie=null;this.lobbyEpoch=randomUUID();this.stage=null;}
  join(name,avatar,rawLook=null){
   if(this.phase!=="lobby"||this.players.length>=8)throw Error("Игра уже началась или нет мест");
   const n=String(name??"").trim();if(!n||n.length>24||this.players.some(p=>norm(p.name)===norm(n)))throw Error("Введите уникальное имя (до 24 символов)");
@@ -217,12 +218,32 @@ export class Game{
  }
  tick(){if(this.phase==="question"&&this.now()>=this.deadline)this.resolve();else if(this.phase==="creative-vote"&&this.now()>=this.deadline)this.finishVote();else if(this.phase==="tie-question"&&this.now()>=this.deadline)this.resolveTie()}
 
- resetLobby(){this.winnerId=null;this.tie=null;this.phase="lobby";this.roundId=null;this.deadline=null;this.answers={};this.results={};this.ballot=[];this.votes={};this.scores={};this.pack=null;this.questions=[];this.index=0;this.revision++}
+ resetLobby(){this.lobbyEpoch=randomUUID();this.stage=null;this.winnerId=null;this.tie=null;this.phase="lobby";this.roundId=null;this.deadline=null;this.answers={};this.results={};this.ballot=[];this.votes={};this.scores={};this.pack=null;this.questions=[];this.index=0;this.revision++}
+ // The presentation cursor is separate from scores and game phases.
+ scene(){
+  const key=this.phase+":"+this.roundId;
+  if(this.stage?.key!==key)this.stage={key,seq:0,cluePage:0,resultPage:0,revealPage:"answer"};
+  const q=this.current(),social=SOCIAL.is(q?.input)&&this.phase==="reveal"?SOCIAL.tally(q,this.players,this.answers):null;
+  const bounds=sceneBounds({phase:this.phase,q,players:this.players.map(p=>({...p,result:this.results[p.id]})),groups:social?.groups??[],detail:this.stage.revealPage});
+  if(this.phase==="tie-reveal"&&this.tie?.board)bounds.details=true;
+  return {...this.stage,...bounds};
+ }
+ changeScene(a){
+  const v=this.scene();
+  if(a.phase!==this.phase||a.roundId!==this.roundId||a.seq!==v.seq)throw Error("Экран уже сменился");
+  if(a.target==="clue"){if(!Number.isInteger(a.page)||a.page<0||a.page>=v.clues||a.page===v.cluePage)throw Error("Другие подсказки недоступны");this.stage.cluePage=a.page}
+  else if(a.target==="result"){if(!Number.isInteger(a.page)||a.page<0||a.page>=v.results||a.page===v.resultPage)throw Error("Другие ответы недоступны");this.stage.resultPage=a.page}
+  else if(a.target==="video"){if(this.phase!=="media"||!this.current()?.clip||!["toggle","restart"].includes(a.page))throw Error("Управление видео недоступно");this.stage.videoCommand={kind:a.page,seq:this.stage.seq+1}}
+  else if(a.target==="detail"){if(!v.details||!["answer","details"].includes(a.page)||a.page===v.revealPage)throw Error("Этот экран недоступен");this.stage.revealPage=a.page;this.stage.resultPage=0;this.stage.cluePage=0}
+  else throw Error("Неизвестный экран");
+  this.stage.seq++;this.revision++;
+ }
  action(token,a,packLookup){
   const role=this.role(token);if(!role)throw Error("Подключитесь повторно");
   this.tick();
-  if(a.type==="start"){if(!role.host)throw Error("Только ТВ");const pack=packLookup(a.packId);if(!pack)throw Error("Игра не найдена");this.start(pack,{limit:[2,3,4,99].includes(a.limit)?a.limit:3,theme:a.theme??pack.theme});}
-  else if(a.type==="next"){if(!role.host&&!role.vip)throw Error("Следующий экран переключает ведущий");if(a.roundId!==this.roundId||a.phase!==this.phase)throw Error("Экран уже сменился");if(this.phase==="intro")this.begin();else if(this.phase==="media"){if(!role.host)throw Error("Запуск ответов после просмотра — только на ТВ");this.beginAnswers()}else if(this.phase==="creative-ready")this.beginVote();else if(this.phase==="reveal"){const prev=this.current();if(++this.index>=this.questions.length){this.beginFinal();}else if(this.current().mode!==prev.mode){this.phase="intro";this.roundId=randomUUID();this.revision++;}else this.begin();}else if(this.phase==="tie-ready")this.openTie();else if(this.phase==="tie-reveal"){if(this.winnerId)this.enterFinal();else this.prepareTie()}else throw Error("Сначала завершите вопрос");}
+  if(a.type==="start"){if(!role.host&&!role.vip)throw Error("Только ведущий");if(role.vip&&a.lobbyEpoch!==this.lobbyEpoch)throw Error("Комната уже изменилась");const pack=packLookup(a.packId);if(!pack)throw Error("Игра не найдена");this.start(pack,{limit:[2,3,4,99].includes(a.limit)?a.limit:3,theme:a.theme??pack.theme});}
+  else if(a.type==="next"){if(!role.host&&!role.vip)throw Error("Следующий экран переключает ведущий");if(a.roundId!==this.roundId||a.phase!==this.phase)throw Error("Экран уже сменился");if(this.phase==="intro")this.begin();else if(this.phase==="media"){this.beginAnswers()}else if(this.phase==="creative-ready")this.beginVote();else if(this.phase==="reveal"){const prev=this.current();if(++this.index>=this.questions.length){this.beginFinal();}else if(this.current().mode!==prev.mode){this.phase="intro";this.roundId=randomUUID();this.revision++;}else this.begin();}else if(this.phase==="tie-ready")this.openTie();else if(this.phase==="tie-reveal"){if(this.winnerId)this.enterFinal();else this.prepareTie()}else throw Error("Сначала завершите вопрос");}
+  else if(a.type==="scene"){if(!role.host&&!role.vip)throw Error("Экран переключает ведущий");this.changeScene(a);}
   else if(a.type==="answer"&&this.phase==="tie-question"){
    const t=this.tie;if(!role.player||!t.leaders.includes(role.player)||a.roundId!==this.roundId||t.accepted.has(role.player))throw Error("Ответ тай-брейка недоступен");
    if(!Number.isInteger(a.value)||a.value<0||a.value>1e9)throw Error("Введите целое число от 0 до 1 000 000 000");
@@ -237,14 +258,14 @@ export class Game{
  else if(a.type==="leave"){if(!role.player||this.phase!=="lobby")throw Error("Выйти из комнаты можно в меню");this.players=this.players.filter(p=>p.id!==role.player);this.revision++;}
  else if(a.type==="remove"){if(!role.host||this.phase!=="lobby")throw Error("Удалять игрока можно только в меню");const n=this.players.length;this.players=this.players.filter(p=>p.id!==a.playerId);if(this.players.length===n)throw Error("Игрок уже отключён");this.revision++;}
   else if(a.type==="abort"){if(!role.host||this.phase==="lobby")throw Error("Только ТВ во время игры");this.resetLobby();}
-  else if(a.type==="finish"){if(!role.host)throw Error("Только ТВ");if(this.phase!=="final")throw Error("Игра ещё не завершена");this.resetLobby();}
+  else if(a.type==="finish"){if(!role.host&&!role.vip)throw Error("Только ведущий");if(role.vip&&(a.roundId!==this.roundId||a.phase!==this.phase))throw Error("Экран уже сменился");if(this.phase!=="final")throw Error("Игра ещё не завершена");this.resetLobby();}
   else throw Error("Неизвестное действие");return this.revision;
  }
  view(token){
   const role=this.role(token);if(!role)throw Error("Подключитесь повторно");
   const q=this.current(),reveal=this.phase==="reveal",voting=this.phase==="creative-vote";
   const tiePhase=["tie-ready","tie-question","tie-reveal"].includes(this.phase),t=this.tie;
-  const tieBreak=tiePhase?{leaders:[...t.leaders],attempt:t.attempt,seconds:TIE_SECONDS,answered:t.accepted.size,...(this.phase==="tie-question"?{prompt:t.prompt}:{}),...(this.phase==="tie-reveal"?{prompt:t.prompt,target:t.target,rows:t.rows}:{}),...(role.player&&t.accepted.has(role.player)?{mine:t.accepted.get(role.player)}:{})}:undefined;
+  const tieBreak=tiePhase?{leaders:[...t.leaders],attempt:t.attempt,seconds:TIE_SECONDS,answered:t.accepted.size,...(this.phase==="tie-question"?{prompt:t.prompt,...(t.board?{visual:true,...(role.host?{board:t.board}:{})}:{})}:{}),...(this.phase==="tie-reveal"?{prompt:t.prompt,target:t.target,rows:t.rows,...(t.board?{visual:true,...(role.host?{board:t.board}:{})}:{})}:{}),...(role.player&&t.accepted.has(role.player)?{mine:t.accepted.get(role.player)}:{})}:undefined;
   let creative;
   const social=SOCIAL.is(q?.input)&&reveal?SOCIAL.tally(q,this.players,this.answers):null;
   if(["creative","bluff"].includes(q?.input)&&["creative-ready","creative-vote","reveal"].includes(this.phase)){
@@ -254,6 +275,6 @@ export class Game{
     ...(voting||reveal?{entries:this.ballot.map(e=>({id:e.id,text:e.text,...(reveal?(bluff?{authorIds:e.authors,truth:e.truth,votes:Object.values(this.votes).filter(id=>id===e.id).length}:{authorId:e.author,votes:this.results[e.author]?.votes??0,points:this.results[e.author]?.points??0}):{})}))}:{})};
   }
   const question=q&&["media","question","creative-ready","creative-vote","reveal"].includes(this.phase)?{id:q.id,mode:q.mode,input:q.input,...(q.input==="number"?{numberRule:q.numberRule??"closest",...(q.numberRule==="tolerance"?{numberTolerance:q.numberTolerance}:{})}:{}),...(q.partialCredit?{partialCredit:true}:{}),prompt:q.memory&&this.phase==="media"?"Запомните детали":q.prompt,...(q.memory?{memory:true}:{}),rows:q.memory&&!reveal&&!(role.host&&this.phase==="media")?[]:q.rows.map((row,i)=>row.map((t,j)=>t.startsWith("data:image/")?"!photo:"+i+":"+j:t)),...(q.clip?{hasClip:true,...(role.host&&this.phase==="media"?{clip:{name:q.clip.name,start:q.clip.start,end:q.clip.end,duration:q.clip.duration}}:{})}:{}),options:q.memory&&this.phase==="media"?[]:q.options,...(q.visualOptions&&this.phase!=="media"?{visualOptions:q.visualOptions.map((t,i)=>t.startsWith("data:image/")?"!photo:6:"+i:t)}:{}),matchOptions:q.memory&&this.phase==="media"?undefined:q.matchOptions,segments:q.memory&&this.phase==="media"?undefined:q.segments,seconds:q.seconds,points:q.points,...(SOCIAL.is(q.input)?{socialScoring:q.socialScoring}:{}),voteSeconds:q.voteSeconds,...(q.input==="bluff"?{bluffPoints:q.bluffPoints}:{}),...(reveal?{...(q.input==="bluff"?{truth:q.truth}:{}),correct:["poll","rating","fill","hotspot","creative","bluff","player-poll","consensus"].includes(q.input)?undefined:q.correct,hotspot:q.hotspot,gaps:q.gaps,ratingCounts:q.input==="rating"?Array.from({length:5},(_,i)=>Object.values(this.answers).filter(a=>a===i+1).length):undefined,correctMatch:q.correctMatch,pollCounts:q.input==="poll"?q.options.map((_,i)=>Object.values(this.answers).filter(a=>a===i).length):undefined,acceptedTexts:q.acceptedTexts,targetNumber:q.targetNumber,correctOrder:q.correctOrder,correctChoices:q.correctChoices,explanation:q.explanation}:{})}:null;
-  return {code:this.code,phase:this.phase,revision:this.revision,roundId:this.roundId,serverNow:this.now(),deadline:this.deadline,host:!!role.host,vip:!!role.vip,you:role.player??null,players:this.players.map(({id,name,avatar,look})=>({id,name,avatar,...(look?{look}:{}),score:this.scores[id]??0,done:tiePhase?t.accepted.has(id):Object.hasOwn(voting?this.votes:this.answers,id),...(reveal?{result:this.results[id]}:{})})),title:this.pack?.title??"Видеологика",theme:this.pack?.theme??"studio",mode:q?.mode??null,modeTitle:this.pack?.roundTitles?.[q?.mode]??modeTitles[q?.mode]??"",number:Math.min((this.index??0)+1,this.questions?.length??0),total:this.questions?.length??0,question,...(tieBreak?{tieBreak}:{}),...(this.winnerId?{winnerId:this.winnerId}:{}),...(this.phase==="final"&&t?{winnerDecidedByTie:true}:{}),...(creative?{creative}:{}),...(social?{social:{groups:social.groups,submitted:social.submitted,max:social.max}}:{}),mine:tiePhase?role.player&&t.accepted.has(role.player)?t.accepted.get(role.player):null:role.player&&Object.hasOwn(this.answers,role.player)?this.answers[role.player]:null};
+  return {code:this.code,phase:this.phase,revision:this.revision,roundId:this.roundId,serverNow:this.now(),deadline:this.deadline,host:!!role.host,vip:!!role.vip,...(role.host||role.vip?{stage:this.scene(),...(this.phase==="lobby"?{lobbyEpoch:this.lobbyEpoch}:{})}:{}),you:role.player??null,players:this.players.map(({id,name,avatar,look})=>({id,name,avatar,...(look?{look}:{}),score:this.scores[id]??0,done:tiePhase?t.accepted.has(id):Object.hasOwn(voting?this.votes:this.answers,id),...(reveal?{result:this.results[id]}:{})})),title:this.pack?.title??"Видеологика",theme:this.pack?.theme??"studio",mode:q?.mode??null,modeTitle:this.pack?.roundTitles?.[q?.mode]??modeTitles[q?.mode]??"",number:Math.min((this.index??0)+1,this.questions?.length??0),total:this.questions?.length??0,question,...(tieBreak?{tieBreak}:{}),...(this.winnerId?{winnerId:this.winnerId}:{}),...(this.phase==="final"&&t?{winnerDecidedByTie:true}:{}),...(creative?{creative}:{}),...(social?{social:{groups:social.groups,submitted:social.submitted,max:social.max}}:{}),mine:tiePhase?role.player&&t.accepted.has(role.player)?t.accepted.get(role.player):null:role.player&&Object.hasOwn(this.answers,role.player)?this.answers[role.player]:null};
  }
 }

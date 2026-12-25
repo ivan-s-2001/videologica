@@ -1,6 +1,6 @@
 {
   "name": "videologica",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "private": true,
   "type": "module",
   "scripts": {
@@ -32,6 +32,8 @@
     "test:social": "node scripts/test-social-browser.mjs",
     "test:playtest": "node scripts/playtest.mjs",
     "test:tiebreak": "node scripts/test-tiebreak-browser.mjs",
+    "test:vip": "node scripts/test-vip-browser.mjs",
+    "test:geometry": "node scripts/test-geometry-browser.mjs",
     "test:visual-options": "node scripts/test-visual-options-browser.mjs"
   },
   "dependencies": {

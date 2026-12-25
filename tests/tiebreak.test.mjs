@@ -55,3 +55,5 @@ test('Генератор даёт положительные целые цели
  for(let i=1;i<100;i++){const q=tieQuestion(i);assert(q.prompt&&Number.isSafeInteger(q.target)&&q.target>0);}
  const map=new Map([['b',10],['a',8]]);const result=rankTie(['a','b','c'],map,9);assert.equal(result.winnerId,'b');assert.deepEqual(result.rows.map(x=>[x.playerId,x.distance,x.order]),[['b',1,1],['a',1,2],['c',null,null]]);assert.deepEqual([...map],[['b',10],['a',8]]);
 });
+
+test("Визуальная россыпь: ровно 48 предметов, сервер считает только заданные, телефоны не получают поле",()=>{for(let i=0;i<50;i++){const q=tieQuestion(1);assert.equal(q.board.objects.length,48);assert.equal(q.target,q.board.objects.filter(o=>o.asset===q.board.goal).length);assert(q.target>=15&&q.target<=25);assert(q.board.objects.every(o=>o.scale>=86&&o.scale<=105));}const {g,players,next}=room(4);next();assert(g.view(g.host).tieBreak.board);assert.equal(g.view(players[0].token).tieBreak.board,undefined);assert.equal(g.view(g.host).tieBreak.target,undefined);});

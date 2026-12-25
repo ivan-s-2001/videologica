@@ -18,7 +18,7 @@ try {
  const filename=path.join(data,'Фрагмент.webm');
  const f=spawnSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-threads','2','-f','lavfi','-i','testsrc2=size=1280x720:rate=24','-t','5','-c:v','libvpx','-deadline','realtime','-cpu-used','7','-b:v','3M','-an',filename],{encoding:'utf8'});assert.equal(f.status,0,f.stderr);
  const clipFile=await readFile(filename);assert(clipFile.length>1500000&&clipFile.length<8*1024*1024,`Проверка больших черновиков: ${clipFile.length}`);
- browser=await chromium.launch({...(process.env.VIDEOLOGICA_CHROMIUM?{executablePath:process.env.VIDEOLOGICA_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-gpu']}:{headless:true})});
+ browser=await chromium.launch({...(process.env.VIDEOLOGICA_CHROMIUM?{executablePath:process.env.VIDEOLOGICA_CHROMIUM,args:['--autoplay-policy=no-user-gesture-required','--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-gpu']}:{headless:true,args:['--autoplay-policy=no-user-gesture-required']})});
  await mkdir('dist/media',{recursive:true});const errors=[];
  const page=async(w,h)=>{const p=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));return p};
  const tv=await page(1920,1080),phone=await page(320,640),editor=await page(1440,900);
@@ -54,9 +54,10 @@ try {
  const clipURL=base+'/api/media/clip?round='+s.roundId+'&token=';
  assert.equal((await fetch(clipURL+players[0].token)).status,403);
  assert.equal((await fetch(clipURL+host,{headers:{Range:'bytes=0-31'}})).status,206);
- await tv.locator('#clipPlay').click();await tv.waitForFunction(()=>document.querySelector('#clipVideo').currentTime>.65);
- await tv.locator('#clipPlay').click();assert(await tv.locator('#clipVideo').evaluate(v=>v.paused));
- await tv.locator('#clipReplay').click();await tv.waitForFunction(()=>{const v=document.querySelector('#clipVideo');return !v.paused&&v.currentTime<1.6});
+ const elementBefore=await tv.locator('#clipVideo').elementHandle();await phone.locator('[data-scene-target="video"][data-scene-page="toggle"]').click();await tv.waitForFunction(()=>document.querySelector('#clipVideo').currentTime>.65);
+ assert(await tv.evaluate(el=>document.querySelector('#clipVideo')===el,elementBefore),'Пульт не пересоздаёт проигрыватель');
+ await phone.locator('[data-scene-target="video"][data-scene-page="toggle"]').click();await tv.waitForFunction(()=>document.querySelector('#clipVideo').paused);
+ await phone.locator('[data-scene-target="video"][data-scene-page="restart"]').click();await tv.waitForFunction(()=>{const v=document.querySelector('#clipVideo');return !v.paused&&v.currentTime<1.6});
  await tv.waitForFunction(()=>{const v=document.querySelector('#clipVideo');return v.paused&&v.currentTime>=1.9&&v.currentTime<=2.1});
  await tv.screenshot({path:'dist/media/tv-video.png'});await phone.screenshot({path:'dist/media/phone-video-wait.png'});
  await tv.locator('#next').click();await phone.locator('.phone-question').waitFor();s=await state();assert.equal(s.phase,'question');assert(s.deadline-s.serverNow>57000);assert.equal(s.question.correct,undefined);
@@ -73,6 +74,6 @@ try {
  // Re-run the exact same media question with five participants and skip playback at the host's decision.
  await tv.locator('#next').click();await tv.locator('.tie-ready,.final').waitFor();await finishTestTie(base,host,players);await tv.locator('.final').waitFor();await tv.locator('#finish').click();await tv.locator('.lobby').waitFor();
  for(const p of players.slice(5))await api('/api/action',{type:'remove',playerId:p.id},host);
- await api('/api/action',{type:'start',packId:'media-test'},host);s=await state();await api('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);await tv.locator('#clipVideo').waitFor();s=await state();assert.equal(s.players.length,5);const forbidden=await fetch(base+'/api/action',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+players[0].token},body:JSON.stringify({type:'next',phase:s.phase,roundId:s.roundId})});assert(!forbidden.ok);await tv.locator('#next').click();await tv.locator('.question:not(.reveal)').waitFor();s=await state();for(const p of players.slice(0,5))await api('/api/action',{type:'answer',roundId:s.roundId,value:s.question.options.indexOf('Красный')},p.token);assert.equal((await state()).phase,'reveal');
+ await api('/api/action',{type:'start',packId:'media-test'},host);s=await state();await api('/api/action',{type:'next',roundId:s.roundId,phase:s.phase},host);await tv.locator('#clipVideo').waitFor();s=await state();assert.equal(s.players.length,5);const forbidden=await fetch(base+'/api/action',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+players[1].token},body:JSON.stringify({type:'next',phase:s.phase,roundId:s.roundId})});assert(!forbidden.ok);await tv.locator('#next').click();await tv.locator('.question:not(.reveal)').waitFor();s=await state();for(const p of players.slice(0,5))await api('/api/action',{type:'answer',roundId:s.roundId,value:s.question.options.indexOf('Красный')},p.token);assert.equal((await state()).phase,'reveal');
  assert.deepEqual(errors,[]);console.log('Видео, фото, 8 игроков, черновик IndexedDB, локальный экспорт/импорт и диапазоны видео проверены.');
 }finally{await browser?.close();server.kill();await rm(data,{recursive:true,force:true})}

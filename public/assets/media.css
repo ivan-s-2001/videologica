@@ -287,3 +287,82 @@
 }
 .tv .tie-result.tie-winner{background:transparent}
 .tv .tie-result.tie-winner::before{background:#ffdf94}
+
+/* Развязка — живая визуальная задача: один фон, свободная россыпь без сетки рамок. */
+.tv .tie-question.visual-tie .challenge-scene{grid-template-rows:auto minmax(0,1fr);align-content:stretch;gap:.45cqw;min-height:0;}
+.tv .tie-question.visual-tie .challenge-scene h1{font-size:clamp(28px,3.8cqw,73px);line-height:1.04;}
+.tv .tie-visual-stage{display:grid;grid-template-columns:12cqw minmax(0,1fr);gap:1.6cqw;width:min(88cqw,100%);height:100%;min-height:0;justify-self:center;align-items:center;}
+.tv .tie-target-key{display:grid;justify-items:center;align-content:center;gap:.4cqw;padding:1cqw .65cqw;isolation:isolate;position:relative;text-align:center;}
+.tv .tie-target-key::before{content:"";position:absolute;inset:0;z-index:-1;background:#fffdf6;clip-path:var(--paper-tear-2);transform:rotate(-2deg);}
+.tv .tie-target-key img{width:7.6cqw;height:7.6cqw;object-fit:contain;filter:drop-shadow(.15cqw .2cqw .15cqw #17252f30);}
+.tv .tie-target-key b{font:800 1.65cqw/1.1 var(--vl-font);}
+.tv .tie-target-key small{font-size:1.1cqw;color:#526063}
+.tv .tie-scatter{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:.15cqw .4cqw;height:100%;max-height:27cqw;width:100%;min-height:0;position:relative;isolation:isolate;align-items:center;justify-items:center;padding:.5cqw 1cqw;}
+.tv .tie-scatter::before{content:"";position:absolute;inset:0;z-index:-1;background:#fffaf0;clip-path:var(--paper-tear-1);transform:rotate(.25deg);filter:drop-shadow(.2cqw .3cqw .15cqw #17252f20);}
+.tv .tie-token{display:grid;place-items:center;position:relative;min-width:0;min-height:0;height:100%;width:100%;transform:rotate(var(--tilt));}
+.tv .tie-token img{width:100%;height:100%;max-height:3.85cqw;max-width:5.2cqw;object-fit:contain;transform:scale(var(--scale));filter:drop-shadow(.08cqw .12cqw .08cqw #17252f22);}
+.tv .question.reveal.tie-proof-scene{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.55cqw;justify-items:center;align-content:stretch;}
+.tv .tie-proof-scene .reveal-header{width:100%;}
+.tv .tie-proof-scene .tie-scatter{width:min(82cqw,100%);}
+.tv .tie-proof .tie-token.not-target{opacity:.23;}
+.tv .tie-proof .tie-token.is-target b{position:absolute;bottom:.03cqw;right:13%;font:800 1.2cqw/1 var(--vl-font);color:#fffdf6;background:#176440;border-radius:50%;min-width:1.55cqw;height:1.55cqw;display:grid;place-items:center;transform:rotate(calc(-1 * var(--tilt)));}
+.tv .tie-footer{display:flex;align-items:center;justify-content:center;gap:1.2cqw;}
+@media(prefers-reduced-motion:no-preference){.tv .studio[data-motion=scene] .tie-token{animation:tie-arrive .32s cubic-bezier(.15,.8,.25,1) both;animation-delay:calc(mod(var(--item), 8) * 21ms)}
+@keyframes tie-arrive{from{opacity:0;translate:0 .6cqw;scale:.7}to{opacity:1;translate:0 0;scale:1}}}
+/* Не вращаем ячейку целиком: только сам предмет, без вылета сетки за поля. */
+.tv .tie-token{transform:none}
+.tv .tie-token img{transform:rotate(var(--tilt)) scale(var(--scale));max-height:3.35cqw;}
+.tv .tie-proof .tie-token.is-target b{transform:none}
+.tv .tie-target-key{min-width:0;overflow:clip;padding:1cqw .8cqw}
+.tv .tie-target-key::before{inset:.3cqw}
+.tv .tie-target-key b,.tv .tie-target-key small{min-width:0;max-width:100%;overflow-wrap:anywhere}
+/* Geometry regression: the middle track is the available space, not the
+   intrinsic image height. Reserve the question title and answer status. */
+.tv .question:not(.reveal)[data-input="hotspot"]>.challenge-scene .challenge-body.no-art{
+ height:100%; min-height:0; align-self:stretch; grid-template-rows:minmax(0,1fr);
+}
+.tv .question:not(.reveal)[data-input="hotspot"] .spot-stage{
+ height:100%; min-height:0; max-height:100%; grid-template-rows:minmax(0,1fr) auto; align-items:center;
+ gap:.25cqw; padding:.45cqw 0;
+}
+.tv .question:not(.reveal)[data-input="hotspot"] .spot-stage .hotspot-map{
+ min-height:0; height:100%; max-height:100%; max-width:100%;
+ display:flex; align-items:center; justify-content:center;
+}
+.tv .question:not(.reveal)[data-input="hotspot"] .spot-stage .hotspot-map img{
+ height:100%; width:auto; max-height:100%; max-width:min(86cqw,100%);
+}
+.tv .question:not(.reveal)[data-input="hotspot"] .spot-stage>p{font-size:clamp(14px,1.45cqw,28px);line-height:1.15;}
+/* Player-answer rows must fit the actual center track, including long titles. */
+.tv .question:not(.reveal)[data-input="player-poll"]>.challenge-scene .challenge-body.no-art{
+ height:100%; min-height:0; align-self:stretch; grid-template-rows:minmax(0,1fr); padding:.3cqw 0;
+}
+.tv .question:not(.reveal)[data-input="player-poll"] .social-candidate{padding:.18cqw 1.4cqw;}
+.tv .question:not(.reveal)[data-input="player-poll"] .social-candidate .social-avatar{
+ width:3.75cqw; height:auto; max-height:100%; max-width:100%; aspect-ratio:1;
+}
+/* Multi-row illustrations and order cards retain a visible breathing gap before
+   the answer status; photos and revealing frames are left unchanged. */
+.tv .question:not(.reveal)[data-input="text"] .challenge-body.has-art .clue-token img:not(.user-photo){
+ width:12.4cqw; height:12.4cqw;
+}
+.tv .question:not(.reveal)[data-input="text"] .challenge-body.has-art .multi-row .clue-token img:not(.user-photo){
+ width:3.6cqw; height:3.6cqw;
+}
+.tv .question:not(.reveal)[data-input="order"] .challenge-body.has-art:not(.paged-clues):not(.wide-answers) .answer-field .tv-option{
+ min-height:4.85cqw; padding:.3cqw 1.25cqw;
+}
+.tv .question:not(.reveal)[data-input="order"] .challenge-body.has-art:not(.paged-clues):not(.wide-answers) .answer-field .tv-options{gap:.44cqw;}
+/* Compact editor glyphs are still real clickable controls. */
+.visual-edit-card .row .small.danger[data-vremove],
+.option .small.danger[data-rmopt]{
+ min-width:36px;min-height:36px;display:inline-grid;place-items:center;flex:none;
+}
+@media(max-width:760px){
+ .visual-edit-card .row .small.danger[data-vremove],
+ .option .small.danger[data-rmopt]{min-width:40px;min-height:40px;}
+}
+.phone .spot-adjust #spotSet{width:100%;min-height:44px;padding:8px 12px;}
+.phone .spot-adjust summary{min-height:44px;padding:12px 0;}
+.phone .creative-phone-vote{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px));}
+.phone .creative-phone-vote #voteSubmit:disabled{opacity:1;background:#e4e6dc;color:#657368;}

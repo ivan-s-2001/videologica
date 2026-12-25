@@ -19,7 +19,8 @@ test('video phase has no timer, players cannot advance or answer, no clip bytes 
  now=50000;game.tick();assert.equal(game.phase,'media');
  const view=game.view(game.host),phone=game.view(players[0].token);
  assert.equal(view.question.clip.data,undefined);assert.equal(view.question.correct,undefined);assert.equal(phone.question.clip,undefined);
- assert.throws(()=>game.action(players[0].token,{type:'next',phase:'media',roundId:game.roundId}));assert.throws(()=>game.action(players[0].token,{type:'answer',roundId:game.roundId,value:0}));
+ const videoControl={type:'scene',phase:'media',roundId:game.roundId,seq:game.scene().seq,target:'video',page:'toggle'};assert.throws(()=>game.action(players[1].token,videoControl));game.action(players[0].token,videoControl);assert.equal(game.scene().videoCommand.kind,'toggle');assert.equal(game.phase,'media');assert.throws(()=>game.action(players[0].token,videoControl));assert.equal(game.view(players[1].token).stage,undefined);
+ assert.throws(()=>game.action(players[1].token,{type:'next',phase:'media',roundId:game.roundId}));assert.throws(()=>game.action(players[0].token,{type:'answer',roundId:game.roundId,value:0}));
  const old=game.roundId;game.action(game.host,{type:'next',phase:'media',roundId:old});assert.equal(game.phase,'question');assert.equal(game.deadline,55000);assert.notEqual(old,game.roundId);
  assert.throws(()=>game.action(players[0].token,{type:'answer',roundId:old,value:0}));
  for(const p of players)game.action(p.token,{type:'answer',roundId:game.roundId,value:game.current().correct});

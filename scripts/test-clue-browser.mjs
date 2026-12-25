@@ -40,10 +40,10 @@ try {
   const positions=await tv.locator('.challenge-art .clue-token').evaluateAll(nodes=>nodes.map(el=>el.dataset.cluePosition));seen.push(...positions);
   await inspect(original.id+'-page-'+i);
   if(await tv.locator('#nextClues').isDisabled())break;
-  await tv.locator('#nextClues').click();
+  const before=await tv.locator('.clue-navigation span').textContent();await tv.locator('#nextClues').click();await tv.waitForFunction(old=>document.querySelector('.clue-navigation span')?.textContent!==old,before);
  }
  assert.deepEqual(seen,original.rows.flatMap((r,i)=>r.map((_,j)=>i+':'+j)));
- while(!(await tv.locator('#prevClues').isDisabled()))await tv.locator('#prevClues').click();
+ while(!(await tv.locator('#prevClues').isDisabled())){const before=await tv.locator('.clue-navigation span').textContent();await tv.locator('#prevClues').click();await tv.waitForFunction(old=>document.querySelector('.clue-navigation span')?.textContent!==old,before);}
  await phone.locator('#toggleClues').click();
  const value=q.input==='text'?'ответ':q.input==='multiple'?[0,1]:0;for(const p of players)await api('/api/action',{type:'answer',roundId:s.roundId,value},p.token);await tv.locator('.question.reveal').waitFor();
  await inspect(original.id+'-reveal');s=await state();await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);
