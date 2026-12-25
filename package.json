@@ -1,6 +1,6 @@
 {
   "name": "videologica",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "private": true,
   "type": "module",
   "scripts": {
@@ -20,7 +20,8 @@
     "test:stand": "node scripts/test-stand-browser.mjs",
     "start:desktop": "electron .",
     "build:server-exe": "node scripts/build-sea.mjs",
-    "test:server-exe": "node scripts/smoke-exe.mjs"
+    "test:server-exe": "node scripts/smoke-exe.mjs",
+    "test:scenarios": "node scripts/test-scenarios-browser.mjs"
   },
   "dependencies": {
     "@dicebear/core": "9.4.3",
