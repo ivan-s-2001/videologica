@@ -107,3 +107,58 @@
  .studio[data-motion=scene] .result-seal{animation:vl-ink-stamp .45s .2s cubic-bezier(.16,.8,.25,1.3) both}
  @keyframes vl-ink-stamp{0%{opacity:0;scale:1.35;rotate:-12deg}65%{opacity:1;scale:.96;rotate:2deg}100%{opacity:1;scale:1;rotate:0deg}}
 }
+/* Знак и баллы читаются как единая рукописная отметка, без отдельной плитки. */
+.tv .result-seal{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:.45cqw;color:#6b756d}
+.tv .result-seal::before{display:none!important}
+.tv .result-seal .seal-outline{stroke:#fffaf0;stroke-width:8}
+.tv .result-seal .seal-fill{stroke:currentColor;stroke-width:5.7}
+.tv .result-seal svg{flex:none;transform:none;width:2cqw;height:2cqw;overflow:visible}
+.tv .result-seal b{color:inherit;line-height:1;font-size:1.75cqw}
+.tv .player-answer:has(.result-seal){grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) 1.8cqw;gap:.07cqw;padding:.18cqw .38cqw .39cqw}
+.tv .player-answer:has(.result-seal)>span{grid-row:1;grid-column:1;max-height:2.1cqw;font-size:1.22cqw}
+.tv .player-answer:has(.result-seal)>small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.tv .player-answer .result-seal{grid-row:2;grid-column:1;width:auto;height:1.8cqw;max-width:100%;margin:0}
+.tv .answer-roster:not(:has(.contestant:nth-child(7))) .player-answer:has(.result-seal)>span{font-size:1.42cqw;max-height:2.1cqw}
+.tv .answer-roster:not(:has(.contestant:nth-child(7))) .player-answer .result-seal{width:auto;height:1.8cqw}
+.tv .answer-roster:not(:has(.contestant:nth-child(7))) .result-seal svg{width:2.1cqw;height:2.1cqw}
+.tv .answer-roster:not(:has(.contestant:nth-child(7))) .result-seal b{font-size:1.9cqw}
+.tv .question.reveal .result-cards .result-card:has(.result-seal){grid-template-columns:8cqw minmax(0,1fr) 9cqw}
+.tv .result-cards .result-seal{width:9cqw;height:auto;gap:.6cqw}
+.tv .result-cards .result-seal svg{width:3.4cqw;height:3.4cqw}
+.tv .result-cards .result-seal b{font-size:2.7cqw}
+.tv .result-cards .result-card:has(.result-seal) .result-copy header small{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;pointer-events:none}
+/* Живой коллаж: различные лёгкие наклоны и высоты, без ломания строк. */
+.tv .answer-roster .contestant{--note-tilt:-1.6deg;--note-y:-.15cqw;--portrait-tilt:1.9deg}
+.tv .answer-roster .contestant:nth-child(4n+2){--note-tilt:1.9deg;--note-y:.22cqw;--portrait-tilt:-2.5deg}
+.tv .answer-roster .contestant:nth-child(4n+3){--note-tilt:-.8deg;--note-y:-.3cqw;--portrait-tilt:1.2deg}
+.tv .answer-roster .contestant:nth-child(4n+4){--note-tilt:1.3deg;--note-y:.06cqw;--portrait-tilt:-1.5deg}
+.tv .answer-roster .player-answer{rotate:var(--note-tilt);translate:0 var(--note-y);--result-angle:0deg}
+.tv .answer-roster .contestant .puppet{rotate:var(--portrait-tilt);transform-origin:50% 100%}
+.tv .answer-roster .result-seal svg{rotate:-7deg}
+.tv .answer-roster .contestant:nth-child(even) .result-seal svg{rotate:5deg}
+.tv .question.reveal .result-cards{width:98%;padding:.4cqw .48cqw;gap:1.2cqw 1.45cqw}
+.tv .question.reveal .result-cards .result-card{--note-tilt:-.9deg;--note-y:-.1cqw;rotate:var(--note-tilt);translate:0 var(--note-y)}
+.tv .question.reveal .result-cards .result-card:nth-child(4n+2){--note-tilt:1.1deg;--note-y:.22cqw}
+.tv .question.reveal .result-cards .result-card:nth-child(4n+3){--note-tilt:.6deg;--note-y:-.2cqw}
+.tv .question.reveal .result-cards .result-card:nth-child(4n+4){--note-tilt:-1.2deg;--note-y:.08cqw}
+.tv .question.reveal .result-cards .result-card:last-child:nth-child(odd){--note-tilt:.85deg;--note-y:0cqw}
+.tv .question.reveal .result-cards .result-card:is(.long-answer,.very-long){--note-tilt:0deg;--note-y:0cqw;--result-angle:0deg}
+.tv .result-cards .result-card .answer-portrait .puppet{rotate:-2.5deg}
+.tv .result-cards .result-card:nth-child(even) .answer-portrait .puppet{rotate:2.5deg}
+.tv .result-cards .result-card .result-seal svg{rotate:7deg}
+.tv .result-cards .result-card:nth-child(even) .result-seal svg{rotate:-7deg}
+/* На общей сцене короткая реплика и отметка разделены по высоте. Длинный
+   ответ сохраняется полностью в следующем кадре, а здесь показывается начало. */
+.tv .player-answer:has(.result-seal)>span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-height:1.55cqw;line-height:1.06;align-self:center;min-width:0}
+.tv .answer-roster:not(:has(.contestant:nth-child(7))) .player-answer:has(.result-seal)>span{max-height:1.55cqw}
+
+.tv .result-seal{background:transparent!important;border:0!important;box-shadow:none!important}
+/* Варианты ответа и картинки тоже не выглядят механически одинаковыми.
+   На плотных/длинных раскладках повороты не применяются. */
+.tv .question:not(.long-prompt) .challenge-body:not(.wide-answers):not(.paged-clues) .answer-field:not(.dense) .tv-option::before{clip-path:var(--paper-cut);rotate:var(--paper-angle);inset:.08cqw .15cqw}
+.tv .question:not(.long-prompt) .challenge-body:not(.wide-answers):not(.paged-clues) .answer-field:not(.dense) .tv-option:nth-child(even)::before{rotate:.44deg}
+.tv .question:not(.long-prompt) .challenge-body:not(.wide-answers):not(.paged-clues) .answer-field:not(.dense) .tv-option:nth-child(odd)::before{rotate:-.37deg}
+.tv .question:not(.long-prompt) .picture-option::before{rotate:var(--paper-angle);clip-path:var(--paper-cut)}
+.tv .question.reveal .result-cards{padding:.8cqw .65cqw 1.1cqw}
+
+.tv .question:not(.long-prompt) .picture-option::before{inset:.45cqw}

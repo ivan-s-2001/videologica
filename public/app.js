@@ -150,8 +150,8 @@ function resultCaption(q,p){
 function resultSeal(q,p){
  if(["poll","rating"].includes(q.input))return "";
  const tone=resultTone(q,p),points=p.result?.points??0;
- const mark=tone==="yes"?'<path d="M5 12.5 10 18l10-12"/>':tone==="no"?'<path d="m6 6 12 12M18 6 6 18"/>':'<path d="M6 12h12"/>';
- return `<div class="result-seal ${tone}" aria-label="${esc(resultCaption(q,p))}, ${points} очков"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${mark}</svg><b>${points?"+"+points:"0"}</b></div>`;
+ const mark=tone==="yes"?'M5 12.5 10 18l10-12':tone==="no"?'M6 6 18 18M18 6 6 18':'M6 12h12';
+ return `<div class="result-seal ${tone}" aria-label="${esc(resultCaption(q,p))}, ${points} очков"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="seal-outline" d="${mark}"/><path class="seal-fill" d="${mark}"/></svg><b>${points?"+"+points:"0"}</b></div>`;
 }
 function resultBubble(q,p){
  const tone=resultTone(q,p),raw=personalTV(q,p.result?.answer);
