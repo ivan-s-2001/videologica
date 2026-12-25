@@ -197,7 +197,7 @@ function renderHost(){
  function toggleSound(){stageAudio.setEnabled(!stageAudio.enabled);const button=$("#sound"),template=document.createElement("template");template.innerHTML=soundButton();button.replaceWith(template.content.firstElementChild);$("#sound").onclick=toggleSound;$("#sound").focus()}
  $("#sound").onclick=toggleSound;
  $("#music").onclick=openMusic;
- $("#full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
+ $("#full").onclick=()=>window.videologicaDesktop?window.videologicaDesktop.toggleFullscreen():document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
  if($("#lobbySettings"))$("#lobbySettings").ontoggle=e=>{settingsOpen=e.target.open};
  if($("#pack"))$("#pack").onchange=e=>{packId=e.target.value;limit=packId==="newyear-2027"?3:99;renderHost()};
  if($("#length")){$("#length").value=String(limit);$("#length").onchange=e=>limit=Number(e.target.value)}

@@ -1,0 +1,25 @@
+appId: org.videologica.desktop
+productName: Videologica
+copyright: Видеологика
+artifactName: Videologica.exe
+directories:
+  output: dist/desktop
+  buildResources: desktop
+asar: true
+files:
+  - desktop/main.mjs
+  - desktop/preload.cjs
+  - desktop/icon.png
+  - src/**/*
+  - public/**/*
+  - packs/**/*
+  - LICENSES/**/*
+  - package.json
+win:
+  icon: desktop/icon.ico
+  target:
+    - target: portable
+      arch: [x64]
+  signAndEditExecutable: false
+portable:
+  requestExecutionLevel: user

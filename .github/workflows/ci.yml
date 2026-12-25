@@ -10,6 +10,8 @@ jobs:
   test:
     name: Проверка исходного кода
     runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -52,12 +54,16 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run build:exe
-      - run: npm run test:exe
+      - name: Проверка автономного сервера
+        run: npm run build:server-exe && npm run test:server-exe
+      - name: Сборка самостоятельного оконного приложения
+        run: npm run build:exe
+      - name: Проверка настоящего Windows-окна, редактора, дисплеев и стенда
+        run: npm run test:exe
       - uses: actions/upload-artifact@v4
         with:
           name: Videologica-Windows
-          path: dist/Videologica.exe
+          path: dist/desktop/Videologica.exe
           if-no-files-found: error
   release:
     name: Публикация релиза
@@ -82,5 +88,5 @@ jobs:
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Версия уже опубликована. Для новой сборки увеличьте номер версии."
           else
-            gh release create "$tag" release/Videologica.exe release/SHA256SUMS --target "$GITHUB_SHA" --title "Видеологика $version" --notes "Windows x64. Самостоятельный EXE запускает локальный сервер, экран ТВ и редактор. Сборка без Authenticode; Windows может показать SmartScreen. Не публикует ваши игры автоматически. Изменения: https://github.com/ivan-s-2001/videologica/blob/main/CHANGELOG.md"
+            gh release create "$tag" release/Videologica.exe release/SHA256SUMS --target "$GITHUB_SHA" --title "Видеологика $version" --notes "Windows x64. Портативное самостоятельное приложение с собственным полноэкранным окном, редактором и локальным сервером. Внешний браузер на ПК не нужен. Сборка без Authenticode; Windows может показать SmartScreen. Не публикует ваши игры автоматически. Изменения: https://github.com/ivan-s-2001/videologica/blob/main/CHANGELOG.md"
           fi

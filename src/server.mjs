@@ -4,7 +4,6 @@ import path from "node:path";
 import os from "node:os";
 import {spawn} from "node:child_process";
 import {randomBytes,timingSafeEqual} from "node:crypto";
-import {isSea,getAsset,getAssetKeys} from "node:sea";
 import QRCode from "qrcode";
 import {networkInfo} from "./network.mjs";
 import {renderAvatar} from './avatar.mjs';
@@ -14,11 +13,12 @@ import studioDemo from "../packs/community/studio-demo.json" with {type:"json"};
 import friendsNight from "../packs/community/friends-night.json" with {type:"json"};
 const args=process.argv.slice(2),testMode=args.includes("--test-mode");
 const dataDir=path.resolve(process.env.VIDEOLOGICA_DATA??(process.platform==="win32"?path.join(process.env.LOCALAPPDATA??os.homedir(),"Videologica"):path.join(os.homedir(),".local","share","videologica")));
-const publicDir=path.resolve("public");
-const embedded=isSea()?new Set(getAssetKeys()):null;
+const publicDir=path.resolve(process.env.VIDEOLOGICA_PUBLIC_DIR??"public");
+const sea=process.versions.electron?null:process.getBuiltinModule("node:sea");
+const embedded=sea?.isSea()?new Set(sea.getAssetKeys()):null;
 const asset=(key)=>{
  if(!/^[a-zA-Z0-9_./-]+$/.test(key)||key.includes(".."))return null;
- if(embedded)return embedded.has(key)?Buffer.from(getAsset(key)):null;
+ if(embedded)return embedded.has(key)?Buffer.from(sea.getAsset(key)):null;
  const file=path.resolve(publicDir,key);if(!file.startsWith(publicDir+path.sep))return null;
  try{return fs.statSync(file).isFile()?fs.readFileSync(file):null}catch{return null}
 };
@@ -32,7 +32,7 @@ let editorToken;
 if(testMode)editorToken=randomBytes(12).toString("hex");else try{editorToken=fs.readFileSync(editorTokenFile,"utf8").trim();if(!/^[a-f0-9]{24}$/.test(editorToken))throw Error()}catch{editorToken=randomBytes(12).toString("hex");fs.writeFileSync(editorTokenFile,editorToken,{mode:0o600})}
 const gamesFile=path.join(dataDir,"games.json");
 let library=[];
-try{if(!testMode&&fs.existsSync(gamesFile)){const raw=JSON.parse(fs.readFileSync(gamesFile,"utf8"));library=raw.map(p=>validatePack(p,{assets:knownAssets}));}}catch(e){console.error("Не удалось прочитать библиотеку, исходный файл сохранён:",e.message);process.exit(1)}
+try{if(!testMode&&fs.existsSync(gamesFile)){const raw=JSON.parse(fs.readFileSync(gamesFile,"utf8"));library=raw.map(p=>validatePack(p,{assets:knownAssets}));}}catch(e){console.error("Не удалось прочитать библиотеку, исходный файл сохранён:",e.message);if(process.versions.electron)throw Error("Не удалось прочитать библиотеку. Исходный файл сохранён.");process.exit(1)}
 const allGames=()=>[...builtins,...library.filter(p=>!builtinIds.has(p.id))];
 const meta=()=>allGames().map(p=>({id:p.id,title:p.title,description:p.description,theme:p.theme,count:p.items.length,builtin:builtinIds.has(p.id)}));
 const getPack=id=>allGames().find(p=>p.id===id);
@@ -119,6 +119,10 @@ async function handler(req,res){
  }catch(e){if(!res.headersSent)json(res,400,{error:e.message||"Не удалось выполнить действие"});else res.end()}
 }
 const server=http.createServer(handler);
+let resolveReady,rejectReady;
+export const localServerReady=new Promise((resolve,reject)=>{resolveReady=resolve;rejectReady=reject});
+// The CLI observes startup errors via its own exit code; the desktop awaits readiness.
+localServerReady.catch(()=>{});
 const tick=setInterval(()=>{game.tick();broadcast()},200);tick.unref();
 const pulse=setInterval(()=>{for(const {res} of clients)res.write(": keepalive\n\n")},15000);pulse.unref();
 const portArg=args.find(x=>x.startsWith("--port="));const requested=testMode?0:portArg?Number(portArg.split("=")[1]):Number(process.env.PORT??8787);
@@ -127,6 +131,7 @@ async function launch(){
  // Браузер ограничивает HTTP/1.1 шестью соединениями на origin. Разносим
  // пять пультов по двум дополнительным loopback-портам, иначе SSE блокирует запросы.
  if(testMode)for(let i=0;i<2;i++){const endpoint=http.createServer(handler);await new Promise((resolve,reject)=>{endpoint.once("error",reject);endpoint.listen(0,"127.0.0.1",resolve)});testPorts.push(endpoint.address().port)}
- const port=server.address().port,url="http://127.0.0.1:"+port;if(testMode)console.log("Тестовый стенд: "+url+"/test (данные только в памяти)");console.log("\nВидеологика — локальная игра\nТВ: "+url+"\nКабинет: "+url+"/editor\nПароль кабинета: "+editorToken+"\nПодключение телефонов: "+(addrList().map(ip=>"http://"+ip+":"+port+"/join?room="+game.code).join(" или ")||"Нет локальной сети. Подключитесь к Wi-Fi и обновите сеть на экране ТВ.")+"\nОстановка: Ctrl+C\n");if(process.platform==="win32"&&!args.includes("--no-open"))spawn("cmd.exe",["/c","start","",url+(testMode?"/test":"")],{detached:true,stdio:"ignore",windowsHide:true}).unref()}
-server.once("error",e=>{if(e.code==="EADDRINUSE"&&!portArg){server.listen(0,bind,launch)}else{console.error(e.message);process.exit(1)}});
-server.listen(requested,bind,launch);
+ const port=server.address().port,url="http://127.0.0.1:"+port;if(testMode)console.log("Тестовый стенд: "+url+"/test (данные только в памяти)");console.log("\nВидеологика — локальная игра\nТВ: "+url+"\nКабинет: "+url+"/editor\nПароль кабинета: "+editorToken+"\nПодключение телефонов: "+(addrList().map(ip=>"http://"+ip+":"+port+"/join?room="+game.code).join(" или ")||"Нет локальной сети. Подключитесь к Wi-Fi и обновите сеть на экране ТВ.")+"\nОстановка: Ctrl+C\n");resolveReady({url,port,testPorts:[...testPorts],testMode});if(process.platform==="win32"&&!process.versions.electron&&!args.includes("--no-open"))spawn("cmd.exe",["/c","start","",url+(testMode?"/test":"")],{detached:true,stdio:"ignore",windowsHide:true}).unref()}
+server.once("error",e=>{if(e.code==="EADDRINUSE"&&!portArg){server.listen(0,bind,onListening)}else{console.error(e.message);rejectReady(e);if(!process.versions.electron)process.exit(1)}});
+const onListening=()=>launch().catch(e=>{rejectReady(e);if(!process.versions.electron){console.error(e.message);process.exit(1)}});
+server.listen(requested,bind,onListening);
