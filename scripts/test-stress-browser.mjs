@@ -35,7 +35,7 @@ try {
  }
  await api('/api/action',{type:'start',packId:pack.id},host);
  for(const original of pack.items){let s=await state();if(s.phase==='intro'){await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);s=await state()}const q=s.question;await tv.locator('.question:not(.reveal)[data-input="'+q.input+'"]').waitFor();await phone.locator('.phone-question[data-input="'+q.input+'"]').waitFor();await inspect(q.input+'-question');
- const value=q.input==='match'?original.correctMatch.map(i=>q.matchOptions.indexOf(original.matchOptions[i])):q.input==='fill'?original.gaps.map(g=>g[0]):q.input==='rating'?4:q.input==='text'?original.acceptedTexts[0]:q.input==='number'?-999999999:q.input==='hotspot'?{x:.5,y:.5}:q.input==='order'?original.correctOrder:q.input==='multiple'?original.correctChoices:0;
+ const value=q.input==='match'?original.correctMatch.map(i=>q.matchOptions.indexOf(original.matchOptions[i])):q.input==='fill'?original.gaps.map(g=>g[0]):q.input==='rating'?4:q.input==='text'?original.acceptedTexts[0]:q.input==='number'?-999999999:q.input==='hotspot'?{x:.5,y:.5}:q.input==='order'?original.correctOrder.map(i=>q.options.indexOf(original.options[i])):q.input==='multiple'?original.correctChoices.map(i=>q.options.indexOf(original.options[i])):0;
  for(const p of players)await api('/api/action',{type:'answer',roundId:s.roundId,value},p.token);await tv.locator('.question.reveal').waitFor();await inspect(q.input+'-reveal');if(await tv.locator('#revealDetails').count()){
   await tv.locator('#revealDetails').click();await tv.locator('.reveal-details').waitFor();
   await inspect(q.input+'-details');assert.equal(await tv.locator('.explanation').textContent(),original.explanation);
@@ -48,7 +48,7 @@ try {
      const answer=await card.locator('.result-copy>span').textContent();
      assert(answer.length>0,'Полный ответ присутствует');
      if(q.input==='text')assert.equal(answer,original.acceptedTexts[0]);
-     if(q.input==='order')assert.equal(answer,original.correctOrder.map(i=>q.options[i]).join(' → '));
+     if(q.input==='order')assert.equal(answer,original.correctOrder.map(i=>original.options[i]).join(' → '));
     }
     const next=tv.locator('#nextResults');
     if(!await next.count()||await next.isDisabled())break;

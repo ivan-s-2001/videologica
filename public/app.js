@@ -84,13 +84,15 @@ async function api(url,body=null,credential=null){
  }catch(e){if(e.name==="AbortError"||e instanceof TypeError)throw Error("Нет связи с компьютером. Проверьте Wi-Fi.");throw e}finally{clearTimeout(timeout)}
 }
 function puppet(n,action="idle",label="",look=null){const avatar=AVATARS[n]??AVATARS[0],pose=["think","ready","cheer","miss"].includes(action)?action:"idle";return `<img class="puppet ${pose}" alt="${esc(label||avatar.name)}" src="${esc(customAvatarUrl(Number(avatar.asset),pose,look))}" draggable="false">`}
-function img(token){if(token.startsWith("@"))return `<img alt="${esc(token.slice(1).replaceAll("-"," "))}" src="./festival/logic/${esc(token.slice(1))}.svg" draggable="false">`;if(token.startsWith("data:image/webp;base64,"))return `<img alt="Фото загадки" src="${esc(token)}" draggable="false">`;return `<span class="clue-symbol">${esc(token)}</span>`}
+function windowToken(){return token??""}
+function img(token){if(token.startsWith("@"))return `<img alt="${esc(token.slice(1).replaceAll("-"," "))}" src="./festival/logic/${esc(token.slice(1))}.svg" draggable="false">`;if(/^!photo:[0-5]:(?:[0-9]|1[01])$/.test(token)){const [,r,c]=token.split(":");return `<img class="user-photo" alt="Фото задания" src="./api/media/photo?round=${encodeURIComponent(state.roundId)}&amp;row=${r}&amp;col=${c}&amp;token=${encodeURIComponent(windowToken())}" draggable="false">`}if(token.startsWith("data:image/webp;base64,"))return `<img class="user-photo" alt="Фото задания" src="${esc(token)}" draggable="false">`;return `<span class="clue-symbol">${esc(token)}</span>`}
 function clueRows(q,rows=q.rows.map((tokens,row)=>({tokens,row,start:0}))){
  return `<div class="clues ${rows.length>1?"multi-row":""} ${q.mode==="odd"?"odd":""}">${rows.map(({tokens,row,start})=>`<div class="clue-line">${tokens.map((t,i)=>`<div class="clue-token" data-clue-position="${row}:${start+i}">${img(t)}${q.mode==="odd"?`<small>${start+i+1}</small>`:""}</div>`).join("")}</div>`).join("")}</div>`;
 }
 function stageClues(q){
  const {pages,compact}=visualCluePages(q.rows),index=Math.min(cluePage,pages.length-1);
- return `<div class="clue-pages ${compact?"compact-clues":""}">${clueRows(q,pages[index])}${pages.length>1?`<div class="clue-navigation"><button id="prevClues" type="button" aria-label="Предыдущие подсказки" ${index===0?"disabled":""}>←</button><span>Подсказки ${index+1} / ${pages.length}<small>Все на телефоне</small></span><button id="nextClues" type="button" aria-label="Следующие подсказки" ${index===pages.length-1?"disabled":""}>→</button></div>`:""}</div>`;
+ const onlyPhotos=q.rows.flat().length&&q.rows.flat().every(t=>t.startsWith("!photo:")||t.startsWith("data:image/"));
+ return `<div class="clue-pages ${compact?"compact-clues":""} ${onlyPhotos?"photo-gallery":""}">${clueRows(q,pages[index])}${pages.length>1?`<div class="clue-navigation"><button id="prevClues" type="button" aria-label="Предыдущие подсказки" ${index===0?"disabled":""}>←</button><span>Подсказки ${index+1} / ${pages.length}<small>${q.memory&&state.phase==="media"?"Все кадры на ТВ":"Все на телефоне"}</small></span><button id="nextClues" type="button" aria-label="Следующие подсказки" ${index===pages.length-1?"disabled":""}>→</button></div>`:""}</div>`;
 }
 function wireCluePages(){
  const set=(step,id)=>{const q=state.question,container=$(".challenge-art");if(!q||!container)return;
@@ -159,7 +161,7 @@ function resultBubble(q,p){
  const compact=label.length>36?label.slice(0,35).trimEnd()+"…":label;
  return `<div class="player-answer ${tone}" title="${esc(personal(q,p.result?.answer))}"><span>${esc(compact)}</span><small>${esc(resultCaption(q,p))}</small>${resultSeal(q,p)}</div>`;
 }
-function scoreboard(reveal=false){if(state.phase==="lobby"&&!state.players.length)return `<div class="roster"><div class="empty-players" data-player="empty-preview"><div class="empty-seats"><i></i><i></i><i></i></div><b>Здесь появятся игроки</b><small>Подключитесь по QR-коду</small></div></div>`;const showAnswers=reveal&&state.question&&state.question.input!=="creative"&&revealPage!=="details";return `<div class="roster ${showAnswers?"answer-roster":""}" style="--count:${Math.max(state.players.length,2)}">${state.players.map(p=>`<div data-player="${esc(p.id)}" class="contestant ${p.name.length>16?"long-name":""} ${p.done?"is-done":""} ${p.result?.correct?"is-correct":""}">${showAnswers?resultBubble(state.question,p):""}${puppet(p.avatar,p.result?(p.result.correct===null?(state.question?.input==="creative"&&p.result.points>0?"cheer":"idle"):p.result.correct?"cheer":"miss"):["question","creative-vote"].includes(state.phase)?(p.done?"ready":"think"):"idle",p.name,p.look)}<div class="desk"><span>${esc(p.name)}</span>${state.phase==="lobby"?"":`<b>${p.score}${reveal&&!showAnswers&&p.result?.points?`<small>+${p.result.points}</small>`:""}</b>`}</div>${["question","creative-vote"].includes(state.phase)?`<div class="status-light ${p.done?"ready":""}" role="img" aria-label="${p.done?(state.phase==="creative-vote"?"Голос принят":"Ответ принят"):(state.phase==="creative-vote"?"Ждём голос":"Ждём ответ")}"></div>`:state.phase==="lobby"?`<button class="remove-player" data-remove="${esc(p.id)}" aria-label="Убрать ${esc(p.name)}">×</button>`:""}</div>`).join("")}</div>`}
+function scoreboard(reveal=false){if(state.phase==="lobby"&&!state.players.length)return `<div class="roster"><div class="empty-players" data-player="empty-preview"><div class="empty-seats"><i></i><i></i><i></i></div><b>Здесь появятся игроки</b><small>Подключитесь по QR-коду</small></div></div>`;const showAnswers=reveal&&state.question&&state.question.input!=="creative"&&revealPage!=="details";return `<div class="roster ${showAnswers?"answer-roster":""}" style="--count:${Math.max(state.players.length,2)}">${state.players.map((p,i)=>`<div data-player="${esc(p.id)}" data-seat="${i}" class="contestant ${p.name.length>16?"long-name":""} ${p.done?"is-done":""} ${p.result?.correct?"is-correct":""}">${showAnswers?resultBubble(state.question,p):""}${puppet(p.avatar,p.result?(p.result.correct===null?(state.question?.input==="creative"&&p.result.points>0?"cheer":"idle"):p.result.correct?"cheer":"miss"):["question","creative-vote"].includes(state.phase)?(p.done?"ready":"think"):"idle",p.name,p.look)}<div class="desk"><span>${esc(p.name)}</span>${state.phase==="lobby"?"":`<b>${p.score}${reveal&&!showAnswers&&p.result?.points?`<small>+${p.result.points}</small>`:""}</b>`}</div>${["question","creative-vote"].includes(state.phase)?`<div class="status-light ${p.done?"ready":""}" role="img" aria-label="${p.done?(state.phase==="creative-vote"?"Голос принят":"Ответ принят"):(state.phase==="creative-vote"?"Ждём голос":"Ждём ответ")}"></div>`:state.phase==="lobby"?`<button class="remove-player" data-remove="${esc(p.id)}" aria-label="Убрать ${esc(p.name)}">×</button>`:""}</div>`).join("")}</div>`}
 function nextButton(label){return `<button class="primary next" id="next">${label} <span>→</span></button>`}
 const timerText=()=>String(Math.max(0,Math.ceil(((state?.deadline??serverNow)-serverNow-(Date.now()-baseNow))/1000))).padStart(2,"0");
 function hostMenu(){
@@ -190,7 +192,7 @@ function resultPages(q){
 }
 function revealRows(q){
  const pages=resultPages(q),page=Math.min(resultPage,pages.length-1),cards=pages[page];
- return `<div class="reveal-answer-row result-cards" data-count="${cards.length}">${cards.map(({p,answer})=>`<div class="${resultTone(q,p)} result-card ${answer.length>300?"very-long":answer.length>110?"long-answer":""}"><div class="answer-portrait">${puppet(p.avatar,p.result?.correct?"cheer":"idle",p.name,p.look)}</div><div class="result-copy"><header><b>${esc(p.name)}</b><small>${esc(resultCaption(q,p))}</small></header><span>${esc(answer)}</span></div>${resultSeal(q,p)}</div>`).join("")}</div>`;
+ return `<div class="reveal-answer-row result-cards" data-count="${cards.length}">${cards.map(({p,answer})=>`<div class="${resultTone(q,p)} result-card ${answer.length>300?"very-long":answer.length>110?"long-answer":""}" data-seat="${state.players.findIndex(x=>x.id===p.id)}"><div class="answer-portrait">${puppet(p.avatar,p.result?.correct?"cheer":"idle",p.name,p.look)}</div><div class="result-copy"><header><b>${esc(p.name)}</b><small>${esc(resultCaption(q,p))}</small></header><span>${esc(answer)}</span></div>${resultSeal(q,p)}</div>`).join("")}</div>`;
 }
 function revealFrame(q,promptClass){
  const details=revealPage==="details",label=state.number===state.total?"К финалу":"Дальше";
@@ -215,15 +217,46 @@ function creativeFrame(q,promptClass){
  if(details)return `<section class="question reveal reveal-details creative-reveal" data-input="creative"><div class="reveal-header"><div><span class="eyebrow">Творческий конкурс · ${state.number} / ${state.total}</span><h1>${longPrompt?"Вопрос и пояснение":"Пояснение"}</h1></div>${nextButton(next)}</div><div class="detail-body">${longPrompt?`<p class="creative-original-prompt">${esc(q.prompt)}</p>`:""}<p class="explanation">${esc(q.explanation)}</p></div><button id="revealDetails" class="reveal-toggle">← К результатам</button></section>`;
  return `<section class="question reveal creative-reveal ${promptClass}" data-input="creative"><div class="reveal-header"><div><span class="eyebrow">${longPrompt?"Творческий конкурс":"Голоса раскрыты"} · ${state.number} / ${state.total}</span><h1>${longPrompt?"Голоса раскрыты":esc(q.prompt)}</h1></div>${nextButton(next)}</div>${creativeBallot(true)}<div class="creative-result-foot"><span>${!canVote?(state.players.length<3?"Два игрока · без голосования":"Недостаточно ответов для голосования"):c.voted+" / "+state.players.length+" проголосовали"}</span>${hasDetails?`<button id="revealDetails" class="reveal-toggle">${longPrompt?"Вопрос и пояснение":"Пояснение"} →</button>`:q.explanation?`<span>${esc(q.explanation)}</span>`:""}</div></section>`;
 }
+function mediaFrame(q){
+ if(q.memory&&!q.clip)return `<section class="video-scene memory-scene"><div class="video-heading"><div class="video-copy"><span class="eyebrow">Задание на память · ${state.number} / ${state.total}</span><h1>Запомните детали!</h1></div><div class="video-next"><span><strong>${q.seconds} сек.</strong> на ответы после просмотра</span>${nextButton("Скрыть и ответить")}</div></div><div class="challenge-art memory-art">${stageClues(q)}</div><p class="memory-caption">Рассмотрите все подсказки. Вопрос откроется после того, как ведущий их скроет.</p></section>`;
+
+ const c=q.clip,src=previewMode?c.data:`./api/media/clip?round=${encodeURIComponent(state.roundId)}&amp;token=${encodeURIComponent(token)}`;
+ const ctl=(name)=>name==="play"?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3.5 21 12 7 20.5Z"/></svg>':name==="pause"?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3M4.5 4v8h8"/></svg>';
+ return `<section class="video-scene">
+  <div class="video-heading"><div class="video-copy"><span class="eyebrow">Фрагмент · ${state.number} / ${state.total}</span><h1>${esc(q.prompt)}</h1></div><div class="video-next"><span><strong>${q.seconds} сек.</strong> на ответы после просмотра</span>${nextButton("К ответам")}</div></div>
+  <div class="video-frame"><video id="clipVideo" src="${previewMode?esc(src):src}" preload="auto" playsinline aria-label="Видео задания"></video><button id="clipOverlay" class="clip-overlay" type="button" aria-label="Воспроизвести видео"><span aria-hidden="true" class="clip-icon-play">${ctl("play")}</span><span aria-hidden="true" class="clip-icon-replay">${ctl("replay")}</span></button></div>
+  <div class="video-transport"><button type="button" id="clipPlay" class="clip-button" disabled><i class="clip-icon-play">${ctl("play")}</i><i class="clip-icon-pause">${ctl("pause")}</i> <span>Воспроизвести</span></button><button type="button" id="clipReplay" class="clip-button" disabled>${ctl("replay")} С начала</button><label class="clip-timeline"><span id="clipPosition">0:00 / 0:00</span><input id="clipSeek" aria-label="Позиция видеофрагмента" type="range" min="0" max="${Math.max(.25,c.end-c.start)}" step=".1" value="0" disabled></label><span id="clipStatus" class="clip-status" aria-live="polite">Загрузка видео…</span></div>
+ </section>`;
+}
+function wireClip(){
+ const video=$("#clipVideo");if(!video)return;
+ const c=state.question.clip,play=$("#clipPlay"),replay=$("#clipReplay"),seek=$("#clipSeek"),overlay=$("#clipOverlay"),position=$("#clipPosition"),status=$("#clipStatus");
+ const start=c.start,end=c.end,duration=end-start;
+ let ready=false,finished=false;
+ const time=x=>Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0");
+ const mark=()=>{const t=Math.max(0,Math.min(duration,video.currentTime-start));seek.value=String(t);position.textContent=time(t)+" / "+time(duration);play.classList.toggle("is-playing",!video.paused);play.querySelector("span").textContent=video.paused?"Воспроизвести":"Пауза";overlay.hidden=!video.paused;overlay.classList.toggle("is-finished",finished);};
+ function clamp(){if(!ready)return;if(video.currentTime>=end-.025){finished=true;video.pause();if(video.currentTime>end+.04)video.currentTime=end;}else if(video.currentTime<start-.025){video.currentTime=start}mark()}
+ function fail(){ready=false;video.pause();status.textContent="Не удалось воспроизвести видео. Можно перейти к ответам.";play.disabled=replay.disabled=seek.disabled=overlay.disabled=true;}
+ video.addEventListener("loadedmetadata",()=>{if(!Number.isFinite(video.duration)||video.duration<end-.1||video.videoWidth<1||video.videoHeight<1||Math.max(video.videoWidth,video.videoHeight)>4096){fail();return}ready=true;video.currentTime=start;play.disabled=replay.disabled=seek.disabled=overlay.disabled=false;status.textContent="Таймер ответов ещё не идёт";mark()},{once:true});
+ video.addEventListener("error",fail);video.addEventListener("timeupdate",clamp);
+ for(const e of ["pause","play","seeked","ended"])video.addEventListener(e,mark);
+ const toggle=async()=>{if(!ready)return;if(!video.paused){video.pause();return}if(finished||video.currentTime>=end-.025){finished=false;video.currentTime=start;}try{await video.play();status.textContent="Таймер ответов ещё не идёт";}catch{status.textContent="Не удалось запустить видео. Нажмите ещё раз или перейдите к ответам.";mark()}};
+ play.onclick=overlay.onclick=toggle;
+ replay.onclick=()=>{if(!ready)return;finished=false;video.pause();video.currentTime=start;mark();toggle()};
+ seek.oninput=()=>{if(!ready)return;finished=false;video.currentTime=start+Number(seek.value);mark()};
+ // timeupdate бывает редким; не показываем кадры за выбранным концом фрагмента.
+ const guard=setInterval(()=>{if(!video.isConnected){clearInterval(guard);video.pause();return}if(!video.paused)clamp()},40);
+}
 function hostContent(){
  if(state.phase==="lobby")return hostMenu();
  if(state.phase==="intro")return `<section class="intro"><div class="eyebrow">Раунд · ${state.number} / ${state.total}</div><h1>${esc(state.modeTitle)}</h1><div class="intro-art" data-mode="${esc(state.mode)}" aria-hidden="true">${(({rebus:["film-frames","film-projector"],common:["key","calendar","feather"],odd:["lemon","carrot","coin"],phrase:["open-book","ribbon"],logic:["chess-pawn","compass","coin"]})[state.mode]??["gem-stone","hand"]).map((asset,i)=>`<span class="intro-print print-${i}"><img src="./festival/logic/${asset}.svg" alt=""></span>`).join("")}</div><p>Смотрите на большой экран. Ответы отправляйте с телефона.</p>${nextButton("Начать раунд")}</section>`;
  if(state.phase==="final"){
   const ranks=[...state.players].sort((a,b)=>b.score-a.score),winnerCount=ranks.filter(p=>p.score===ranks[0]?.score).length,single=winnerCount===1;
-  const rank=(p,i)=>{const place=ranks.findIndex(r=>r.score===p.score)+1,winning=place===1;return `<div class="rank ${winning?"winner":""}"><strong class="place">${place}<small>место</small></strong><div class="rank-portrait">${puppet(p.avatar,winning?"cheer":"idle",p.name,p.look)}</div><div class="rank-info"><b>${esc(p.name)}</b><span>${p.score} очков</span></div></div>`};
+  const rank=(p,i)=>{const place=ranks.findIndex(r=>r.score===p.score)+1,winning=place===1;return `<div class="rank ${winning?"winner":""}" data-seat="${state.players.findIndex(x=>x.id===p.id)}"><strong class="place">${place}<small>место</small></strong><div class="rank-portrait">${puppet(p.avatar,winning?"cheer":"idle",p.name,p.look)}</div><div class="rank-info"><b>${esc(p.name)}</b><span>${p.score} очков</span></div></div>`};
   return `<section class="final ${single?"single-winner":"multi-winner"}"><div class="final-heading"><div class="eyebrow">Финал игры</div><h1>${single?"У нас победитель!":winnerCount===ranks.length?"Победили все!":"У нас несколько победителей!"}</h1></div>${single?`<div class="podium single"><div class="winner-stage">${rank(ranks[0],0)}</div><div class="ranking-list">${ranks.slice(1).map((p,i)=>rank(p,i+1)).join("")}</div></div>`:`<div class="podium shared" style="--rank-cols:${Math.min(4,Math.max(2,ranks.length))}">${ranks.map(rank).join("")}</div>`}<button class="primary" id="finish">В меню</button></section>`;
  }
  const q=state.question;if(!q)return "<p>Загрузка…</p>";
+ if(state.phase==="media")return mediaFrame(q);
  const promptClass=q.prompt.length>135?"long-prompt":q.prompt.length>68?"medium-prompt":"";
  if(q.input==="creative"&&["creative-ready","creative-vote","reveal"].includes(state.phase))return creativeFrame(q,promptClass);
  if(state.phase==="reveal")return revealFrame(q,promptClass);
@@ -263,7 +296,7 @@ function renderHost(){
   if(nextRoster&&oldRoster)patchRoster(nextRoster,priorPositions);else if(nextRoster)studio.append(nextRoster);else oldRoster?.remove();
   studio.querySelector(".toast")?.remove();const toast=fresh.querySelector(".toast");if(toast)studio.append(toast);
  }
- wireCluePages();
+ wireCluePages();wireClip();
  function toggleSound(){stageAudio.setEnabled(!stageAudio.enabled);const button=$("#sound"),template=document.createElement("template");template.innerHTML=soundButton();button.replaceWith(template.content.firstElementChild);$("#sound").onclick=toggleSound;$("#sound").focus()}
  if($("#sound"))$("#sound").onclick=()=>{if(hostMenuView==="settings"&&state.phase==="lobby"){stageAudio.setEnabled(!stageAudio.enabled);renderHost();$("#sound")?.focus()}else toggleSound()};
  if($("#music"))$("#music").onclick=openMusic;
@@ -288,7 +321,7 @@ function renderHost(){
  if($("#connectionSettings"))$("#connectionSettings").ontoggle=e=>{networkSettingsOpen=e.target.open};
  if($("#interface"))$("#interface").onchange=e=>refreshNetwork(e.target.value);
  if($("#refreshNetwork"))$("#refreshNetwork").onclick=()=>refreshNetwork();
- if($("#next"))$("#next").onclick=()=>act({type:"next",phase:state.phase,roundId:state.roundId});
+ if($("#next"))$("#next").onclick=()=>{if(previewMode&&state.phase==="media"){window.parent.postMessage({type:"vl:preview-clip-next"},location.origin);return}act({type:"next",phase:state.phase,roundId:state.roundId})};
  for(const [id,delta] of [["#prevResults",-1],["#nextResults",1]])if($(id))$(id).onclick=()=>{resultPage=Math.max(0,Math.min(resultPages(state.question).length-1,resultPage+delta));renderHost();if(!$(id)?.disabled)$(id)?.focus({preventScroll:true});else $("#revealDetails")?.focus({preventScroll:true})};
  if($("#revealDetails"))$("#revealDetails").onclick=()=>{revealPage=revealPage==="details"?"answer":"details";resultPage=0;renderHost();$("#revealDetails")?.focus({preventScroll:true})};
  if($("#finish"))$("#finish").onclick=()=>{hostMenuView=directLobby?"lobby":"home";act({type:"finish"})};
@@ -369,6 +402,7 @@ function phoneContent(){
  if(state.phase==="intro")return `<div class="wait"><div class="eyebrow">Раунд</div><h1>${esc(state.modeTitle)}</h1><p>Смотри на ТВ.</p>${state.vip?nextButton("Начать"):''}</div>`;
  if(state.phase==="final")return `<div class="wait">${puppet(me?.avatar??0,"cheer",me?.name,me?.look)}<h1>${me?.score??0}</h1><p>Твои очки</p><p>Итоги на телевизоре.</p></div>`;
  const q=state.question;
+ if(state.phase==="media")return `<div class="wait video-wait">${puppet(me?.avatar??0,"idle",me?.name,me?.look)}<div class="eyebrow">${q.memory?"Задание на память":"Видео задания"}</div><h1>Смотри на ТВ</h1><p>${q.memory?"Запоминай детали.":esc(q.prompt)}</p><p>Ответы откроются после просмотра.</p></div>`;
  if(q.input==="creative"&&state.phase==="creative-ready")return `<div class="wait creative-phone-ready"><div class="eyebrow">Творческий конкурс</div><h1>Ответы собраны</h1><p>${state.mine!==null?esc(state.mine):"Ты не успел отправить ответ."}</p><p>${state.players.length<3?"Вдвоём играем без голосования.":state.creative.submitted<2?"Для голосования нужны хотя бы два ответа.":"Сейчас проголосуем за самый понравившийся ответ."}</p>${state.vip?nextButton(state.creative.submitted<2||state.players.length<3?"К итогам":"Открыть голосование"):"<p>Ждём ведущего</p>"}</div>`;
  if(q.input==="creative"&&state.phase==="creative-vote"){const c=state.creative;if(c.mineVote)return `<div class="wait"><div class="locked">✓</div><h1>Голос принят</h1><p>Ждём остальных игроков.</p></div>`;
  return `<div class="phone-question creative-phone-vote" data-input="creative"><div class="eyebrow">Анонимное голосование</div><h1>Какой ответ лучше?</h1><p>Выбери понравившийся вариант, кроме своего.</p><div class="phone-ballot">${c.entries.map((e,i)=>`<button class="phone-option ${creativeVoteDraft===e.id?"chosen":""}" data-vote="${esc(e.id)}" aria-pressed="${creativeVoteDraft===e.id}" ${e.id===c.ownEntry||answerPending?"disabled":""}><span>${ballotLetter(i)}</span><b>${esc(e.text)}${e.id===c.ownEntry?"<small>Твой ответ</small>":""}</b></button>`).join("")}</div><button id="voteSubmit" class="primary" ${!creativeVoteDraft||answerPending?"disabled":""}>Голосовать</button></div>`;}
@@ -394,7 +428,7 @@ function renderPhone(){
  const caret=prior?.matches?.("input,textarea")&&typeof prior.selectionStart==="number"?[prior.selectionStart,prior.selectionEnd]:null;
  app.className="phone";app.dataset.theme=state.theme??"studio";app.innerHTML=`<header class="phone-strip"><img src="./assets/logo.svg" alt=""><b>Видеологика</b><span>${["question","creative-vote"].includes(state.phase)?`<span id="timer">${timerText()}</span>`:state.number?state.number+" / "+state.total:state.code}</span></header><section class="phone-body">${phoneContent()}${notice?`<div role="status" class="notice">${esc(notice)}</div>`:""}</section>`;
  if($("#leaveRoom"))$("#leaveRoom").onclick=async()=>{if(reconnecting||leaving||!confirm("Выйти из комнаты? Можно подключиться заново."))return;leaving=true;$("#leaveRoom").disabled=true;try{await api("/api/action",{type:"leave"},token);if(state&&leaving)await returnToJoin("Вы вышли из комнаты.")}catch(e){if(state){leaving=false;notice=e.message;renderPhone()}}};
- if($("#next"))$("#next").onclick=()=>act({type:"next",phase:state.phase,roundId:state.roundId});
+ if($("#next"))$("#next").onclick=()=>{if(previewMode&&state.phase==="media"){window.parent.postMessage({type:"vl:preview-clip-next"},location.origin);return}act({type:"next",phase:state.phase,roundId:state.roundId})};
  if($("#toggleClues"))$("#toggleClues").onclick=()=>{cluesShown=!cluesShown;renderPhone()};
  if($("#answer"))$("#answer").oninput=e=>{draft=e.target.value;if($("#creativeCount"))$("#creativeCount").textContent=draft.length+" / 140"};
  for(const el of app.querySelectorAll("[data-vote]"))el.onclick=()=>{creativeVoteDraft=el.dataset.vote;renderPhone()};
@@ -466,7 +500,7 @@ function setupPreview(){
  });
  // A preview never controls the active room. Editing focus is a local parent message.
  app.addEventListener("click",e=>{
-  if(e.target.closest("#prevClues,#nextClues,#revealDetails,#prevResults,#nextResults,#toggleClues"))return;
+  if(e.target.closest("#prevClues,#nextClues,#revealDetails,#prevResults,#nextResults,#toggleClues,#clipPlay,#clipReplay,#clipOverlay,#clipSeek")||state?.phase==="media"&&e.target.closest("#next"))return;
   if(e.target.closest("button,a,form")){e.preventDefault();e.stopImmediatePropagation()}
   const prompt=e.target.closest(".challenge-scene h1,.question h1,.phone-question h1");
   const clue=e.target.closest("[data-clue-position]");

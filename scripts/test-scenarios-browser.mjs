@@ -16,7 +16,7 @@ try{
  for(const [w,h] of [[1440,900],[390,844],[320,640]]){
   const p=await browser.newPage({viewport:{width:w,height:h},reducedMotion:"reduce"});p.on("pageerror",e=>failures.push(e.message));
   await p.goto(base+"/editor");await p.locator("#newBtn").click();await p.locator("#scenarioDialog[open]").waitFor();
-  assert.equal(await p.locator("[data-scenario]").count(),34);await shot(p,"01-catalog-"+w);
+  assert.equal(await p.locator("[data-scenario]").count(),37);await shot(p,"01-catalog-"+w);
   await p.locator('[data-group="party"]').click();assert.equal(await p.locator("[data-scenario]").count(),8);await shot(p,"02-party-"+w);
   await p.locator("#scenarioSearch").fill("фото");assert.ok(await p.locator('[data-scenario="caption"]').isVisible());
   await p.locator("#closeScenario").click();assert.equal(await p.locator("#list .item").count(),0);
@@ -31,7 +31,7 @@ try{
  }
  const all=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});all.on("pageerror",e=>failures.push(e.message));await all.goto(base+"/editor");
  const definitions=await all.evaluate(()=>globalThis.VideologicaScenarios.items);
- for(const p of definitions){await all.locator("#newBtn").click();await all.locator('[data-scenario="'+p.id+'"]').click();assert.equal(await all.locator("#inputType").inputValue(),p.input,p.id);assert.equal(await all.locator("#mode").inputValue(),p.mode,p.id);assert.ok((await all.locator("#chooseScenario").innerText()).includes(p.title),p.id);if(p.input==="number")assert.equal(await all.locator("#numberRule").inputValue(),p.numberRule);assert.ok(await all.locator("#prompt").isVisible())}
- assert.equal(await all.locator("#list .item").count(),34);await all.close();
- assert.deepEqual(failures,[]);console.log("34 сценария, 3 размера, поиск, фильтры, отмена, переключение и перезагрузка.");
+ for(const p of definitions){await all.locator("#newBtn").click();await all.locator('[data-scenario="'+p.id+'"]').click();assert.equal(await all.locator("#inputType").inputValue(),p.input,p.id);assert.equal(await all.locator("#mode").inputValue(),p.mode,p.id);assert.ok((await all.locator("#chooseScenario").innerText()).includes(p.title),p.id);if(p.input==="number")assert.equal(await all.locator("#numberRule").inputValue(),p.numberRule);if(p.memory)assert(await all.locator("#memoryToggle").isChecked());assert.ok(await all.locator("#prompt").isVisible())}
+ assert.equal(await all.locator("#list .item").count(),37);await all.close();
+ assert.deepEqual(failures,[]);console.log("37 сценариев, 3 размера, поиск, фильтры, отмена, переключение и перезагрузка.");
 }finally{await browser?.close();server.kill();await rm(data,{recursive:true,force:true})}

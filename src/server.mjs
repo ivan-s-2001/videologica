@@ -9,6 +9,7 @@ import QRCode from "qrcode";
 import {networkInfo} from "./network.mjs";
 import {renderAvatar,renderAvatarPreviewSprite} from './avatar.mjs';
 import {Game,validatePack} from "./engine.mjs";
+import {MEDIA,decodeData} from "./media.mjs";
 import {starter} from "./packs.mjs";
 import studioDemo from "../packs/community/studio-demo.json" with {type:"json"};
 import friendsNight from "../packs/community/friends-night.json" with {type:"json"};
@@ -60,11 +61,12 @@ const addrList=()=>currentNetwork().addresses;
 function savePack(p){
  if(builtinIds.has(p.id))throw Error("Скопируйте встроенный набор под новым ID");
  const next=library.filter(x=>x.id!==p.id);next.push(p);const text=JSON.stringify(next);
- if(next.length>100||Buffer.byteLength(text)>40*1024*1024)throw Error("Локальная библиотека заполнена");
+ if(next.length>100||Buffer.byteLength(text)>MEDIA.MAX_DRAFT_BYTES)throw Error("Локальная библиотека заполнена");
  if(testMode){library=next;return}
  const temp=gamesFile+".tmp";fs.writeFileSync(temp,text,{mode:0o600});fs.renameSync(temp,gamesFile);library=next;
 }
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".ogg":"audio/ogg",".webp":"image/webp",".png":"image/png",".woff2":"font/woff2",".svg":"image/svg+xml",".webmanifest":"application/manifest+json",".txt":"text/plain; charset=utf-8"};
+let deliveredQuestion=null;const decodedMedia=new Map();
 const testPorts=[];let avatarPreviewGzip=null;
 async function handler(req,res){
  try{
@@ -106,6 +108,29 @@ async function handler(req,res){
   const join="http://"+address+":"+server.address().port+"/join?room="+game.code;
   json(res,200,{join,localOnly:address==="127.0.0.1",qr:await QRCode.toDataURL(join,{margin:2,width:360,errorCorrectionLevel:"M",color:{dark:"#102235",light:"#ffffff"}})});return
  }
+ if((p==="/api/media/photo"||p==="/api/media/clip")&&req.method==="GET"){
+  const token=u.searchParams.get("token")??"",role=game.role(token),q=game.current();
+  if(!role||!q||u.searchParams.get("round")!==game.roundId||!["media","question","creative-ready","creative-vote","reveal"].includes(game.phase)){json(res,404,{error:"Медиа недоступно"});return}
+  const clip=p.endsWith("/clip");
+  if(!clip&&q.memory&&game.phase!=="reveal"&&!(role.host&&game.phase==="media"&&loopback(req))){json(res,403,{error:"Подсказки скрыты до разбора"});return}
+  if(clip&&(!role.host||game.phase!=="media"||!loopback(req))){json(res,403,{error:"Видео доступно только на экране ТВ"});return}
+  const row=u.searchParams.get("row"),col=u.searchParams.get("col");
+  if(!clip&&(!/^[0-5]$/.test(row??"")||! /^(?:[0-9]|1[01])$/.test(col??""))){json(res,404,{error:"Фото не найдено"});return}
+  const data=clip?q.clip?.data:q.rows[Number(row)]?.[Number(col)];
+  if(typeof data!=="string"||!(clip?data.startsWith("data:video/"):data.startsWith("data:image/webp;"))){json(res,404,{error:"Медиа не найдено"});return}
+  if(deliveredQuestion!==q){decodedMedia.clear();deliveredQuestion=q}
+  const key=clip?"clip":row+":"+col;
+  if(!decodedMedia.has(key))decodedMedia.set(key,decodeData(data));
+  const {mime,bytes}=decodedMedia.get(key),headers={"Content-Type":mime,"X-Content-Type-Options":"nosniff","Cache-Control":"private, max-age=120","Accept-Ranges":"bytes","Content-Security-Policy":"default-src 'none'"};
+  const range=req.headers.range;
+  if(range){
+   const m=/^bytes=(\d*)-(\d*)$/.exec(range);let start=0,end=bytes.length-1;
+   if(m&&(m[1]||m[2])){if(m[1]){start=Number(m[1]);if(m[2])end=Math.min(end,Number(m[2]))}else start=Math.max(0,bytes.length-Number(m[2]))}
+   if(!m||!(m[1]||m[2])||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>=bytes.length||start>end){res.writeHead(416,{...headers,"Content-Range":"bytes */"+bytes.length});res.end();return}
+   res.writeHead(206,{...headers,"Content-Range":"bytes "+start+"-"+end+"/"+bytes.length,"Content-Length":end-start+1});res.end(bytes.subarray(start,end+1));return;
+  }
+  res.writeHead(200,{...headers,"Content-Length":bytes.length});res.end(bytes);return;
+ }
  if(p==="/api/logic-editor"){
   if(!editorAuthorized(req)){json(res,401,{error:"Неверный пароль кабинета"});return}
   if(req.method==="GET"){
@@ -113,7 +138,7 @@ async function handler(req,res){
    const requested=u.searchParams.get("id"),pack=requested?getPack(requested):library.at(-1)??demo;
    if(!pack){json(res,404,{error:"Игра не найдена"});return}json(res,200,pack);return
   }
-  if(req.method==="POST"){const pack=validatePack(await body(req,4*1024*1024),{assets:knownAssets});savePack(pack);json(res,200,{ok:true,id:pack.id,count:pack.items.length});return}
+  if(req.method==="POST"){const pack=validatePack(await body(req,MEDIA.MAX_PACK_BYTES),{assets:knownAssets});savePack(pack);json(res,200,{ok:true,id:pack.id,count:pack.items.length});return}
  }
  if(req.method!=="GET"){json(res,405,{error:"Метод не поддерживается"});return}
  if(p.startsWith("/api/")){json(res,404,{error:"Не найдено"});return}

@@ -21,7 +21,7 @@ try{
   colors.add(await tf.locator(".studio").evaluate(el=>getComputedStyle(el).backgroundColor));
   await tf.locator(".studio").evaluate(async el=>{await document.fonts.ready;await Promise.all([...el.querySelectorAll("img")].map(x=>x.decode().catch(()=>{})))});
   const metrics=await tf.locator(".studio").evaluate(el=>{const r=el.getBoundingClientRect();return {w:r.width,h:r.height,players:el.querySelectorAll(".contestant").length,broken:[...el.querySelectorAll("img")].filter(x=>!x.complete||!x.naturalWidth).length}});
-  assert.equal(metrics.players,5);assert.equal(metrics.broken,0);assert(Math.abs(metrics.w/metrics.h-16/9)<.01);
+  assert.equal(metrics.players,5);assert.equal(metrics.broken,0);const seatColors=await tf.locator(".roster").evaluate(el=>({back:getComputedStyle(el,"::before").backgroundColor,colors:[...el.querySelectorAll(".contestant")].map(c=>getComputedStyle(c,"::before").backgroundColor)}));const rgb=v=>{if(v.startsWith("color(srgb"))return v.match(/[-\d.]+/g).slice(0,3).map(Number);return v.match(/[-\d.]+/g).slice(0,3).map(x=>Number(x)/255)};const lum=v=>rgb(v).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0);const back=lum(seatColors.back);assert.equal(new Set(seatColors.colors).size,5);for(const seat of seatColors.colors){const light=lum(seat);assert((Math.max(back,light)+.05)/(Math.min(back,light)+.05)>1.35,"Цвет персонажа сливается с общей подложкой: "+id+" "+seat)};assert(Math.abs(metrics.w/metrics.h-16/9)<.01);
   await tf.locator(".studio").screenshot({path:path.join(out,id+"-tv.png"),animations:"disabled"});
  }
  assert.equal(colors.size,10);

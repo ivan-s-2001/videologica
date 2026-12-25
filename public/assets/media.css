@@ -1,0 +1,61 @@
+/* Сцена просмотра: экран и контроль ведущего, время ответа отделено. */
+.tv .studio[data-phase=media]{grid-template-rows:8.5% minmax(0,1fr) 21%}
+.video-scene{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.7cqw;min-height:0;padding:1cqw 2.2cqw!important;align-content:stretch}
+.video-heading{display:flex;align-items:center;justify-content:space-between;gap:1.6cqw;min-width:0}
+.video-copy{min-width:0;max-width:68cqw}
+.video-heading h1{font:800 clamp(20px,2.4cqw,50px)/1.07 var(--vl-headline);color:#17252f;overflow-wrap:anywhere;margin:.35cqw 0 0}
+.video-heading .eyebrow{font-size:1.2cqw}
+.video-next{display:flex;align-items:center;gap:.8cqw;flex-shrink:0}.video-next>span{display:grid;gap:.2cqw;font-size:.95cqw;color:#505d60;text-align:right}.video-next>span strong{font:700 1.5cqw/1 var(--vl-display);color:#203c3b}.video-next .primary{min-height:3.3cqw;font-size:1.5cqw;white-space:nowrap}
+.video-frame{position:relative;min-width:0;min-height:0;background:#17252f;align-self:stretch;width:min(100%,73cqw);justify-self:center;isolation:isolate;box-shadow:.2cqw .65cqw .9cqw #203c3b25}
+.video-frame::before{content:"";position:absolute;inset:-.4cqw -.65cqw;z-index:-1;background:#fffdf6;clip-path:var(--paper-tear-2);pointer-events:none}
+.video-frame video{display:block;width:100%;height:100%;object-fit:contain;max-height:100%;position:absolute;inset:0;background:#17252f}
+.clip-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:5.7cqw;height:5.7cqw;border:0;border-radius:50%;background:#fffaf0ea;color:#203c3b;display:grid;place-items:center;cursor:pointer;font-size:2.9cqw;font-weight:800}.clip-overlay[hidden]{display:none}
+.video-transport{display:flex;align-items:center;justify-content:center;gap:.7cqw;min-height:3.2cqw;flex-wrap:wrap}
+.clip-button{font:750 1.2cqw var(--vl-font);white-space:nowrap;background:#fffdf6;color:#203c3b;padding:.65cqw 1cqw;border:0;min-height:2.7cqw;border-radius:.4cqw}.clip-button:disabled{opacity:.5}.clip-timeline{display:grid;gap:.18cqw;min-width:10cqw;width:17cqw;font-variant-numeric:tabular-nums;font:650 1.02cqw var(--vl-font);color:#344449}.clip-timeline input{min-height:1.4cqw;width:100%;padding:0;accent-color:#203c3b}.clip-status{font:650 .96cqw/1.2 var(--vl-font);color:#505d60;max-width:18cqw}
+.video-wait .puppet{transform:rotate(-4deg);background:#e8dfcb}
+.phone .clue-token .user-photo{width:min(136px,35vw)!important;height:auto!important;max-height:136px;object-fit:contain;box-shadow:0 2px 6px #17252f24}
+.tv .clue-token .user-photo{background:#fffdf6;padding:.25cqw;border-radius:0;box-shadow:0 .25cqw .45cqw #17252f1c}
+.tv .question:not(.reveal) .clue-line:not(:has(.clue-token:nth-child(4))) .clue-token .user-photo{object-fit:contain}
+.tv .picture-option .user-photo{padding:.3cqw;background:#fffdf6;object-fit:contain}
+
+/* Pure photo tasks use real contact sheets, not thumbnail-sized clue icons. */
+.tv .photo-gallery .clue-line{gap:.65cqw;display:flex;flex-wrap:wrap}
+.tv .photo-gallery .clue-token{flex:0 1 auto;min-width:0;max-width:100%}
+.tv .question:not(.reveal) .challenge-body:has(.photo-gallery) .photo-gallery .clue-token .user-photo{width:15cqw;height:11.2cqw;max-height:11.2cqw;min-width:0;object-fit:contain}
+.tv .question:not(.reveal) .challenge-body:has(.photo-gallery) .photo-gallery .clue-line:has(.clue-token:only-child) .user-photo{width:30cqw;height:17cqw;max-height:17cqw}
+.tv .question:not(.reveal) .challenge-body:has(.photo-gallery):has(.answer-field){grid-template-columns:minmax(0,.52fr) minmax(0,.48fr);grid-template-rows:minmax(0,1fr);gap:1.55cqw}
+.tv .question:not(.reveal) .challenge-body:has(.photo-gallery):has(.answer-field) .clue-line{flex-wrap:wrap}
+.tv .question:not(.reveal) .challenge-body:has(.photo-gallery):has(.answer-field) .clue-line:has(.clue-token:nth-child(3)) .user-photo,.tv .question:not(.reveal) .challenge-body:has(.photo-gallery):has(.answer-field) .multi-row .user-photo{width:12.5cqw;height:9.4cqw;max-height:9.4cqw}
+.tv .question:not(.reveal).long-prompt .challenge-body:has(.photo-gallery):has(.answer-field) .photo-gallery .user-photo{width:9cqw;height:6.7cqw;max-height:6.7cqw}
+.tv .question:not(.reveal) .challenge-body:has(.photo-gallery).open-task{grid-template-columns:minmax(0,1fr);gap:1cqw}
+.tv .question:not(.reveal) .challenge-body:has(.photo-gallery).open-task .open-answer{padding:.35cqw 1cqw}
+.tv .question:not(.reveal) .challenge-body:has(.photo-gallery).open-task .photo-gallery .user-photo{width:17cqw;height:12cqw;max-height:12cqw}
+.tv .question:not(.reveal) .challenge-body:has(.photo-gallery).open-task .photo-gallery .multi-row .user-photo{width:12cqw;height:8cqw;max-height:8cqw}
+.tv .question:not(.reveal).long-prompt .challenge-body:has(.photo-gallery).open-task .photo-gallery .user-photo{width:11.5cqw;height:8cqw;max-height:8cqw}
+.tv .clip-button{display:flex;align-items:center;gap:.45cqw;justify-content:center}
+.clip-button i,.clip-overlay span{display:grid;place-items:center}
+.clip-button svg{width:1.25cqw;height:1.25cqw}
+.clip-overlay svg{width:2.9cqw;height:2.9cqw}
+.clip-button .clip-icon-pause,.clip-button.is-playing .clip-icon-play,.clip-overlay .clip-icon-replay,.clip-overlay.is-finished .clip-icon-play{display:none}
+.clip-button.is-playing .clip-icon-pause,.clip-overlay.is-finished .clip-icon-replay{display:grid}
+
+.tv .photo-gallery,.tv .photo-gallery .clues,.tv .photo-gallery .clue-line{width:100%;min-width:0}
+.tv .question:not(.reveal) .challenge-body:has(.photo-gallery).open-task .photo-gallery .clue-token{flex:0 1 17cqw;width:17cqw}
+.tv .question:not(.reveal) .challenge-body:has(.photo-gallery).open-task .photo-gallery .multi-row .clue-token{flex:0 1 12cqw;width:12cqw}
+.tv .question:not(.reveal).long-prompt .challenge-body:has(.photo-gallery).open-task .photo-gallery .clue-token{flex:0 1 11.5cqw;width:11.5cqw}
+.tv .photo-gallery .clue-token:nth-child(odd) .user-photo{rotate:-.8deg}.tv .photo-gallery .clue-token:nth-child(even) .user-photo{rotate:.8deg}
+.memory-scene{grid-template-rows:auto minmax(0,1fr) auto;gap:.75cqw}
+.memory-scene .memory-art{height:100%;display:grid;align-content:center;justify-items:center;min-height:0;width:100%}
+.memory-scene .memory-art .clue-token img{width:12cqw;height:12cqw}
+.memory-scene .memory-art .photo-token img{object-fit:contain}
+.memory-caption{font-size:1.55cqw;font-weight:650;text-align:center;color:#385751}
+.memory-toggle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.memory-toggle input{width:18px!important;height:18px!important;accent-color:#286149}
+.tv .memory-art .clue-pages{width:100%;max-width:89cqw}
+.tv .memory-art .clue-token:has(img):not(:has(.user-photo)){position:relative;isolation:isolate;padding:1.02cqw;rotate:-1.35deg}
+.tv .memory-art .clue-token:nth-child(even):has(img):not(:has(.user-photo)){rotate:1.15deg}
+.tv .memory-art .clue-token:has(img):not(:has(.user-photo))::before{content:"";position:absolute;inset:0;z-index:-1;background:#fffdf6;clip-path:var(--paper-tear-2);filter:drop-shadow(.15cqw .15cqw .1cqw #51412e18)}
+.tv .memory-art .multi-row .clue-token img,.tv .memory-art .compact-clues:not(.photo-gallery) .clue-token img{width:6.5cqw;height:6.5cqw}
+.tv .memory-art .compact-clues:not(.photo-gallery) .clue-token:has(img):not(:has(.user-photo)){padding:.55cqw}
+.tv .memory-art .photo-gallery .user-photo{width:17cqw;height:13cqw;max-height:13cqw}
+.tv .memory-art .photo-gallery .multi-row .user-photo{width:15cqw;height:9.5cqw;max-height:9.5cqw}

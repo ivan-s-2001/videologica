@@ -17,6 +17,7 @@ export class StageMusic {
  }
  async play(){if(!this.hasTracks)return false;this.enabled=true;return this.switchTrack()}
  async switchTrack(){
+  if(this.currentScene==="media"){try{this.active?.audio.pause()}catch{}this.active=null;return false}
   const target=this.tracks.get(this.currentScene)??this.tracks.get("all")??null,old=this.active;
   if(old&&old!==target){try{old.audio.pause();old.audio.currentTime=0}catch{}}
   this.active=target;
@@ -24,7 +25,7 @@ export class StageMusic {
   try{target.audio.volume=this.volume*(this.ducked?.6:1);await target.audio.play();if(this.active!==target||!this.enabled)target.audio.pause();this.error="";return true}catch{if(this.active===target){this.error="Не удалось воспроизвести файл. Попробуйте другой формат.";this.enabled=false}return false}
  }
  setScene(phase){
-  const scene=supported.has(phase)?phase:phase==="creative-ready"?"reveal":"question";
+  const scene=phase==="media"?"media":supported.has(phase)?phase:phase==="creative-ready"?"reveal":"question";
   if(scene===this.currentScene)return;
   this.currentScene=scene;
   if(this.enabled)this.switchTrack();

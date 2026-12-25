@@ -1,7 +1,7 @@
 name: Сборка приложения для Windows
 on:
   push:
-    branches: [main, design/television-identity, design/scenography, design/response-paper]
+    branches: [main, design/television-identity, design/scenography, design/response-paper, feat/authoring-media]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -26,7 +26,7 @@ jobs:
       - name: Проверка экранов телевизора, телефонов и редактора
         run: npm run test:visual
       - name: Проверка новых механик, переподключения и редактора
-        run: npm run test:mechanics && npm run test:hotspot && npm run test:stress && npm run test:avatar && npm run test:clues && npm run test:recovery && npm run test:creative && npm run test:stand && npm run test:scenarios && npm run test:themes && npm run test:motion && npm run test:results
+        run: npm run test:mechanics && npm run test:hotspot && npm run test:stress && npm run test:avatar && npm run test:clues && npm run test:recovery && npm run test:creative && npm run test:stand && npm run test:scenarios && npm run test:themes && npm run test:motion && npm run test:results && npm run test:media && npm run test:memory
       - name: Сохранение скриншотов проверки
         if: always()
         uses: actions/upload-artifact@v4

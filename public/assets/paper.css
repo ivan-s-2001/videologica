@@ -229,3 +229,20 @@
 .tv .player-answer:has(.result-seal){grid-template-columns:minmax(0,1fr)!important}
 .tv .player-answer:has(.result-seal)>span{width:100%;min-width:0;max-width:100%;text-align:center}
 .tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .player-answer:has(.result-seal)>span{font-size:1.04cqw}
+/* Стабильный цвет места: достаточно насыщенный, чтобы не исчезнуть
+   на любой светлой тематической сцене, но тёмный контур лица читается. */
+.tv [data-seat="0"]{--seat-color:#a8b86d}
+.tv [data-seat="1"]{--seat-color:#d5a25c}
+.tv [data-seat="2"]{--seat-color:#76aa9d}
+.tv [data-seat="3"]{--seat-color:#d38b8b}
+.tv [data-seat="4"]{--seat-color:#a094ca}
+.tv [data-seat="5"]{--seat-color:#7fa6cc}
+.tv [data-seat="6"]{--seat-color:#d0b367}
+.tv [data-seat="7"]{--seat-color:#c18bb0}
+.tv .studio:not([data-phase=lobby]) .roster::before{background:color-mix(in srgb,var(--theme-paper) 78%,#cecebd 22%)}
+.tv .studio .contestant[data-seat]::before,.tv .studio[data-phase=reveal] .answer-roster .contestant[data-seat]::before{background:var(--seat-color)!important;opacity:1}
+.tv .result-cards .result-card[data-seat] .answer-portrait::before,.tv .result-cards .result-card[data-seat]:nth-child(n) .answer-portrait::before{background:var(--seat-color)!important;opacity:1}
+.tv .final .rank[data-seat] .rank-portrait::before{background:var(--seat-color)!important}
+
+/* Общая подложка нейтральная и не повторяет ни цвет героя, ни яркий слой сцены. */
+.tv .studio:not([data-phase=lobby]) .roster::before{background:color-mix(in srgb,var(--theme-paper) 76%,#b4bab1 24%)!important}
