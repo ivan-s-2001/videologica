@@ -151,3 +151,39 @@
 .compact-lobby .lobby-copy h1{font-size:3.9cqw;max-width:none;line-height:1.05}
 .connection-settings .network-address{display:block;font:600 .85cqw/1.2 var(--vl-font);overflow-wrap:anywhere;margin:.2cqw 0;color:#516456}
 .tv .studio[data-screen=lobby] .roster::before{inset:2.1cqw -3.3cqw -.8cqw;background:var(--theme-desk);opacity:.52;border-radius:20% 14% 0 0 / 13% 11% 0 0;box-shadow:none}
+
+
+/* Бумажная сценография: оригинальные раздельные векторные слои. Не меняют сетку, пульт и логику. */
+.tv .studio[data-theme="studio"]{--theme-scene-art:url("scenery/studio-stage.svg");--theme-motif-a:url("scenery/studio-left.svg");--theme-motif-b:url("scenery/studio-right.svg")}
+.tv [data-theme-option="studio"] .theme-mini{--mini-scene:url("scenery/studio-stage.svg");--mini-left:url("scenery/studio-left.svg");--mini-right:url("scenery/studio-right.svg")}
+.tv .studio[data-theme="newyear"]{--theme-scene-art:url("scenery/newyear-stage.svg");--theme-motif-a:url("scenery/newyear-left.svg");--theme-motif-b:url("scenery/newyear-right.svg")}
+.tv [data-theme-option="newyear"] .theme-mini{--mini-scene:url("scenery/newyear-stage.svg");--mini-left:url("scenery/newyear-left.svg");--mini-right:url("scenery/newyear-right.svg")}
+.tv .studio[data-theme="birthday"]{--theme-scene-art:url("scenery/birthday-stage.svg");--theme-motif-a:url("scenery/birthday-left.svg");--theme-motif-b:url("scenery/birthday-right.svg")}
+.tv [data-theme-option="birthday"] .theme-mini{--mini-scene:url("scenery/birthday-stage.svg");--mini-left:url("scenery/birthday-left.svg");--mini-right:url("scenery/birthday-right.svg")}
+.tv .studio[data-theme="wedding"]{--theme-scene-art:url("scenery/wedding-stage.svg");--theme-motif-a:url("scenery/wedding-left.svg");--theme-motif-b:url("scenery/wedding-right.svg")}
+.tv [data-theme-option="wedding"] .theme-mini{--mini-scene:url("scenery/wedding-stage.svg");--mini-left:url("scenery/wedding-left.svg");--mini-right:url("scenery/wedding-right.svg")}
+.tv .studio[data-theme="party"]{--theme-scene-art:url("scenery/party-stage.svg");--theme-motif-a:url("scenery/party-left.svg");--theme-motif-b:url("scenery/party-right.svg")}
+.tv [data-theme-option="party"] .theme-mini{--mini-scene:url("scenery/party-stage.svg");--mini-left:url("scenery/party-left.svg");--mini-right:url("scenery/party-right.svg")}
+.tv .studio[data-theme="family"]{--theme-scene-art:url("scenery/family-stage.svg");--theme-motif-a:url("scenery/family-left.svg");--theme-motif-b:url("scenery/family-right.svg")}
+.tv [data-theme-option="family"] .theme-mini{--mini-scene:url("scenery/family-stage.svg");--mini-left:url("scenery/family-left.svg");--mini-right:url("scenery/family-right.svg")}
+.tv .studio[data-theme="spring"]{--theme-scene-art:url("scenery/spring-stage.svg");--theme-motif-a:url("scenery/spring-left.svg");--theme-motif-b:url("scenery/spring-right.svg")}
+.tv [data-theme-option="spring"] .theme-mini{--mini-scene:url("scenery/spring-stage.svg");--mini-left:url("scenery/spring-left.svg");--mini-right:url("scenery/spring-right.svg")}
+.tv .studio[data-theme="cinema"]{--theme-scene-art:url("scenery/cinema-stage.svg");--theme-motif-a:url("scenery/cinema-left.svg");--theme-motif-b:url("scenery/cinema-right.svg")}
+.tv [data-theme-option="cinema"] .theme-mini{--mini-scene:url("scenery/cinema-stage.svg");--mini-left:url("scenery/cinema-left.svg");--mini-right:url("scenery/cinema-right.svg")}
+.tv .studio[data-theme="halloween"]{--theme-scene-art:url("scenery/halloween-stage.svg");--theme-motif-a:url("scenery/halloween-left.svg");--theme-motif-b:url("scenery/halloween-right.svg")}
+.tv [data-theme-option="halloween"] .theme-mini{--mini-scene:url("scenery/halloween-stage.svg");--mini-left:url("scenery/halloween-left.svg");--mini-right:url("scenery/halloween-right.svg")}
+.tv .studio[data-theme="corporate"]{--theme-scene-art:url("scenery/corporate-stage.svg");--theme-motif-a:url("scenery/corporate-left.svg");--theme-motif-b:url("scenery/corporate-right.svg")}
+.tv [data-theme-option="corporate"] .theme-mini{--mini-scene:url("scenery/corporate-stage.svg");--mini-left:url("scenery/corporate-left.svg");--mini-right:url("scenery/corporate-right.svg")}
+
+.tv .studio:is([data-phase=lobby],:not([data-phase=lobby])){background-image:var(--theme-scene-art,none);background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.tv .studio .theme-decor{display:block;pointer-events:none}
+.tv .studio .theme-decor::before,.tv .studio .theme-decor::after{display:none}
+.tv .studio:not([data-phase=lobby]) .theme-decor i{opacity:.34}
+.tv .studio:not([data-phase=lobby]) .theme-decor i+i{opacity:.34}
+.tv .studio[data-phase=lobby] .theme-decor i{opacity:.56}
+.tv .studio[data-phase=lobby] .theme-decor i+i{opacity:.56}
+.tv .studio[data-screen=settings] .theme-decor i{opacity:.14}
+.tv .studio[data-screen=settings] .theme-decor i+i{opacity:.22}
+.tv .theme-mini{background-image:var(--mini-left,none),var(--mini-right,none),var(--mini-scene,none);background-size:43% auto,43% auto,100% 100%;background-position:left center,right center,center;background-repeat:no-repeat}
+.tv .theme-mini i{display:none}
+@media (prefers-reduced-motion:no-preference){.tv .studio[data-phase=intro] .theme-decor i{animation:scenery-paper-arrive .6s cubic-bezier(.15,.6,.25,1) both}.tv .studio[data-phase=intro] .theme-decor i+i{animation-delay:.09s}@keyframes scenery-paper-arrive{from{opacity:0;scale:.94}to{opacity:.34;scale:1}}}

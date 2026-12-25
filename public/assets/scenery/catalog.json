@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "description": "Оригинальная бумажная сценография Видеологики. SVG, прозрачные вырезки отдельно от 16:9 фона.",
+  "themes": [
+    {
+      "id": "studio",
+      "background": "studio-stage.svg",
+      "decor": [
+        "studio-left.svg",
+        "studio-right.svg"
+      ],
+      "palette": {
+        "base": "#f6f0df",
+        "ink": "#203c3b",
+        "mid": "#7caaa0",
+        "light": "#d7e3d2",
+        "accent": "#e9b56b",
+        "shade": "#e8d9b8"
+      },
+      "quietCenter": {
+        "x": 330,
+        "y": 200,
+        "width": 1260,
+        "height": 660
+      }
+    },
+    {
+      "id": "newyear",
+      "background": "newyear-stage.svg",
+      "decor": [
+        "newyear-left.svg",
+        "newyear-right.svg"
+      ],
+      "palette": {
+        "base": "#f3f5e9",
+        "ink": "#264638",
+        "mid": "#7c9f8c",
+        "light": "#d2e3db",
+        "accent": "#c8a562",
+        "shade": "#e9dfbc"
+      },
+      "quietCenter": {
+        "x": 330,
+        "y": 200,
+        "width": 1260,
+        "height": 660
+      }
+    },
+    {
+      "id": "birthday",
+      "background": "birthday-stage.svg",
+      "decor": [
+        "birthday-left.svg",
+        "birthday-right.svg"
+      ],
+      "palette": {
+        "base": "#fff1e0",
+        "ink": "#583a55",
+        "mid": "#bb90ad",
+        "light": "#e7d8f1",
+        "accent": "#d87969",
+        "shade": "#f4d0bd"
+      },
+      "quietCenter": {
+        "x": 330,
+        "y": 200,
+        "width": 1260,
+        "height": 660
+      }
+    },
+    {
+      "id": "wedding",
+      "background": "wedding-stage.svg",
+      "decor": [
+        "wedding-left.svg",
+        "wedding-right.svg"
+      ],
+      "palette": {
+        "base": "#fff5ef",
+        "ink": "#4c5449",
+        "mid": "#a4b09a",
+        "light": "#dfe6d7",
+        "accent": "#b77a78",
+        "shade": "#f1d8d0"
+      },
+      "quietCenter": {
+        "x": 330,
+        "y": 200,
+        "width": 1260,
+        "height": 660
+      }
+    },
+    {
+      "id": "party",
+      "background": "party-stage.svg",
+      "decor": [
+        "party-left.svg",
+        "party-right.svg"
+      ],
+      "palette": {
+        "base": "#f0f0f8",
+        "ink": "#34385d",
+        "mid": "#838fb7",
+        "light": "#d6dcf0",
+        "accent": "#d1996d",
+        "shade": "#eed9c5"
+      },
+      "quietCenter": {
+        "x": 330,
+        "y": 200,
+        "width": 1260,
+        "height": 660
+      }
+    },
+    {
+      "id": "family",
+      "background": "family-stage.svg",
+      "decor": [
+        "family-left.svg",
+        "family-right.svg"
+      ],
+      "palette": {
+        "base": "#fff4df",
+        "ink": "#594a3a",
+        "mid": "#a89d76",
+        "light": "#e9e3ca",
+        "accent": "#cc9563",
+        "shade": "#f3d9b8"
+      },
+      "quietCenter": {
+        "x": 330,
+        "y": 200,
+        "width": 1260,
+        "height": 660
+      }
+    },
+    {
+      "id": "spring",
+      "background": "spring-stage.svg",
+      "decor": [
+        "spring-left.svg",
+        "spring-right.svg"
+      ],
+      "palette": {
+        "base": "#f6f5eb",
+        "ink": "#395b4d",
+        "mid": "#8fae8a",
+        "light": "#d5e8d4",
+        "accent": "#b49bc6",
+        "shade": "#e9d8eb"
+      },
+      "quietCenter": {
+        "x": 330,
+        "y": 200,
+        "width": 1260,
+        "height": 660
+      }
+    },
+    {
+      "id": "cinema",
+      "background": "cinema-stage.svg",
+      "decor": [
+        "cinema-left.svg",
+        "cinema-right.svg"
+      ],
+      "palette": {
+        "base": "#faf0e4",
+        "ink": "#4c303c",
+        "mid": "#af909d",
+        "light": "#e5d4cb",
+        "accent": "#c7a366",
+        "shade": "#ebd9b9"
+      },
+      "quietCenter": {
+        "x": 330,
+        "y": 200,
+        "width": 1260,
+        "height": 660
+      }
+    },
+    {
+      "id": "halloween",
+      "background": "halloween-stage.svg",
+      "decor": [
+        "halloween-left.svg",
+        "halloween-right.svg"
+      ],
+      "palette": {
+        "base": "#f3e5d7",
+        "ink": "#392b43",
+        "mid": "#997895",
+        "light": "#dfd1e4",
+        "accent": "#c57a4c",
+        "shade": "#f0ccae"
+      },
+      "quietCenter": {
+        "x": 330,
+        "y": 200,
+        "width": 1260,
+        "height": 660
+      }
+    },
+    {
+      "id": "corporate",
+      "background": "corporate-stage.svg",
+      "decor": [
+        "corporate-left.svg",
+        "corporate-right.svg"
+      ],
+      "palette": {
+        "base": "#eef5f5",
+        "ink": "#29465d",
+        "mid": "#89a7b2",
+        "light": "#d3e6e5",
+        "accent": "#79aeb0",
+        "shade": "#d9e1eb"
+      },
+      "quietCenter": {
+        "x": 330,
+        "y": 200,
+        "width": 1260,
+        "height": 660
+      }
+    }
+  ]
+}
