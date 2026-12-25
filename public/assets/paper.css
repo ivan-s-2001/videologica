@@ -38,3 +38,72 @@
 .answer-field[data-input=order] .tv-option>span.answer-index,.preview-challenge[data-input=order] .preview-letter{background:#eee3cf!important;color:#70412e}
 .answer-field[data-input=order].is-reveal .tv-option>span.answer-index{background:#176440!important;color:white}
 .phone-question .phone-option b{font-weight:650;font-size:18px}
+
+/* Реплика игрока — та же бумага, что варианты ответа. Цвет — только
+   рукописная отметка результата, лицо и имя остаются частью композиции. */
+.tv .player-answer,.tv .question.reveal .result-cards .result-card{
+ --result-paper:#fffaf0;--result-cut:var(--paper-tear-1);--result-angle:-.7deg;
+ position:relative;isolation:isolate;background:transparent!important;clip-path:none;box-shadow:none;
+ filter:drop-shadow(0 .17cqw .13cqw #4b3b2724);
+}
+.tv .contestant:nth-child(3n+2)>.player-answer,.tv .result-cards .result-card:nth-child(3n+2){--result-cut:var(--paper-tear-2);--result-angle:.8deg}
+.tv .contestant:nth-child(3n+3)>.player-answer,.tv .result-cards .result-card:nth-child(3n+3){--result-cut:var(--paper-tear-3);--result-angle:-.35deg}
+.tv .player-answer::before,.tv .question.reveal .result-cards .result-card::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--result-paper);
+ clip-path:var(--result-cut);transform:rotate(var(--result-angle));
+}
+.tv .player-answer::after{content:"";position:absolute;z-index:-1;width:1.55cqw;height:.77cqw;bottom:-.24cqw;left:calc(50% - .77cqw);background:var(--result-paper);clip-path:polygon(0 0,100% 0,48% 100%);transform:rotate(var(--result-angle))}
+.tv .player-answer small{justify-self:center;align-self:center;position:relative;isolation:isolate;padding:0 .24cqw}
+.tv .player-answer.yes small,.tv .result-cards .yes header small{color:#176440}
+.tv .player-answer.no small,.tv .result-cards .no header small{color:#a65532}
+.tv .player-answer.missing small,.tv .result-cards .missing header small{color:#686a61}
+.tv .player-answer.yes small::after,.tv .player-answer.no small::after,.tv .result-cards .yes header small::after,.tv .result-cards .no header small::after{content:"";position:absolute;inset:52% -.15cqw -8%;background:#c9e2c6;clip-path:polygon(0 15%,100% 0,97% 88%,2% 100%);z-index:-1;transform:rotate(-1.5deg)}
+.tv .player-answer.no small::after,.tv .result-cards .no header small::after{background:#efd7c4;transform:rotate(.7deg)}
+.tv .result-cards .result-copy header small{position:relative;isolation:isolate;padding:0 .4cqw}
+.tv .result-cards .result-card::before{inset:.3cqw .2cqw .4cqw 2.4cqw}
+.tv .result-cards .result-card:nth-child(even)::before{inset:.4cqw .25cqw .25cqw 2.2cqw}
+.tv .result-cards .answer-portrait{position:relative;isolation:isolate}
+.tv .result-cards .answer-portrait::before{content:"";position:absolute;width:6.7cqw;height:6.7cqw;border-radius:49% 44% 46% 52%;background:#d6dfd0;z-index:-1;rotate:-9deg;opacity:.85}
+.tv .result-cards .result-card:nth-child(3n+2) .answer-portrait::before{background:#ead0aa;rotate:7deg}
+.tv .result-cards .result-card:nth-child(3n+3) .answer-portrait::before{background:#e8c1ad;rotate:-13deg}
+.tv .result-cards .result-copy header b{font-weight:740;color:#70412e}
+.tv .question.reveal .result-cards{gap:.9cqw 1.15cqw}
+.tv .studio[data-phase=reveal] .answer-roster .contestant::before{left:16%;right:16%;background:#d9e3ce}
+.tv .studio[data-phase=reveal] .answer-roster .contestant:nth-child(3n+2)::before{background:#e9c08a}
+.tv .studio[data-phase=reveal] .answer-roster .contestant:nth-child(3n+3)::before{background:#c7d9ce}
+.tv .studio[data-phase=reveal] .answer-roster .desk{grid-template-columns: minmax(0,1fr) auto;max-width:100%;width:max-content;margin:auto;gap:.45cqw}
+.tv .studio[data-phase=reveal] .answer-roster .desk span{font-size:1.12cqw;justify-content:center;text-align:center}
+.tv .studio[data-phase=reveal] .answer-roster .desk b{font-size:1.42cqw;color:#233733}
+.tv .studio[data-phase=reveal] .answer-roster .is-correct .desk b{color:#176440}
+.tv .question.reveal .result-cards:is([data-count="3"],[data-count="5"]) .result-card:last-child{grid-column:1/-1;width:calc(50% - .575cqw);justify-self:center}
+.tv .studio[data-phase=reveal] .answer-roster .desk b::before{content:"";display:inline-block;width:.27cqw;height:.27cqw;margin:0 .45cqw .19cqw .2cqw;border-radius:50%;background:#73867a;vertical-align:middle}
+
+/* Панорамный лист с длинным ответом не выдвигает углы за сцену. */
+.tv .question.reveal .result-cards .result-card.very-long::before{transform:none}
+/* Смысловой знак и очки — самостоятельная крупная печать на записке. */
+.tv .player-answer:has(.result-seal){grid-template-columns:minmax(0,1fr) 3.05cqw;grid-template-rows:minmax(0,1fr) 1.05cqw;padding-right:.48cqw;column-gap:.22cqw}
+.tv .player-answer:has(.result-seal)>span{grid-column:1;grid-row:1}
+.tv .player-answer:has(.result-seal)>small{grid-column:1;grid-row:2}
+.tv .result-seal{position:relative;display:grid;place-items:center;align-content:center;justify-self:center;gap:.03cqw;color:#6b756d;min-width:0;font:800 1.37cqw/1 var(--vl-headline);text-align:center;isolation:isolate}
+.tv .result-seal::before{content:"";position:absolute;inset:-.14cqw -.15cqw;z-index:-1;background:#e6e5db;clip-path:var(--paper-tear-2);transform:rotate(5deg)}
+.tv .result-seal.yes{color:#176440}
+.tv .result-seal.yes::before{background:#d4e5cb}
+.tv .result-seal.no{color:#9b4c32}
+.tv .result-seal.no::before{background:#f0d9c8;transform:rotate(-5deg)}
+.tv .result-seal svg{display:block;width:1.75cqw;height:1.75cqw;transform:rotate(-7deg)}
+.tv .result-seal b{font:800 1.38cqw/1 var(--vl-display);letter-spacing:-.03em;white-space:nowrap}
+.tv .player-answer .result-seal{grid-row:1/-1;grid-column:2;width:2.9cqw;height:3.1cqw}
+.tv .answer-roster:not(:has(.contestant:nth-child(7))) .player-answer:has(.result-seal){grid-template-columns:minmax(0,1fr) 3.4cqw}
+.tv .answer-roster:not(:has(.contestant:nth-child(7))) .player-answer .result-seal{width:3.15cqw;height:3.2cqw}
+.tv .answer-roster:not(:has(.contestant:nth-child(7))) .result-seal svg{width:1.85cqw;height:1.85cqw}
+.tv .answer-roster:not(:has(.contestant:nth-child(7))) .result-seal b{font-size:1.5cqw}
+.tv .question.reveal .result-cards .result-card:has(.result-seal){grid-template-columns:8cqw minmax(0,1fr) 5.2cqw}
+.tv .result-cards .result-seal{width:4.7cqw;height:6.25cqw;align-self:center;gap:.18cqw}
+.tv .result-cards .result-seal svg{width:3.15cqw;height:3.15cqw}
+.tv .result-cards .result-seal b{font-size:2.55cqw}
+.tv .result-cards .result-seal::before{inset:-.12cqw;transform:rotate(4deg)}
+.tv .result-cards .result-seal.no::before{transform:rotate(-4deg)}
+@media(prefers-reduced-motion:no-preference){
+ .studio[data-motion=scene] .result-seal{animation:vl-ink-stamp .45s .2s cubic-bezier(.16,.8,.25,1.3) both}
+ @keyframes vl-ink-stamp{0%{opacity:0;scale:1.35;rotate:-12deg}65%{opacity:1;scale:.96;rotate:2deg}100%{opacity:1;scale:1;rotate:0deg}}
+}

@@ -147,11 +147,17 @@ function resultCaption(q,p){
  const tone=resultTone(q,p);
  return tone==="missing"?"Нет ответа":tone==="neutral"?"Ответ принят":tone==="yes"?"Верно":"Неверно";
 }
+function resultSeal(q,p){
+ if(["poll","rating"].includes(q.input))return "";
+ const tone=resultTone(q,p),points=p.result?.points??0;
+ const mark=tone==="yes"?'<path d="M5 12.5 10 18l10-12"/>':tone==="no"?'<path d="m6 6 12 12M18 6 6 18"/>':'<path d="M6 12h12"/>';
+ return `<div class="result-seal ${tone}" aria-label="${esc(resultCaption(q,p))}, ${points} очков"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${mark}</svg><b>${points?"+"+points:"0"}</b></div>`;
+}
 function resultBubble(q,p){
  const tone=resultTone(q,p),raw=personalTV(q,p.result?.answer);
  const label=q.input==="hotspot"?(tone==="yes"?"В точку":tone==="no"?"Мимо":"Нет ответа"):raw;
  const compact=label.length>36?label.slice(0,35).trimEnd()+"…":label;
- return `<div class="player-answer ${tone}" title="${esc(personal(q,p.result?.answer))}"><span>${esc(compact)}</span><small>${esc(resultCaption(q,p))}${!["poll","rating"].includes(q.input)&&p.result?.points?" · +"+p.result.points:""}</small></div>`;
+ return `<div class="player-answer ${tone}" title="${esc(personal(q,p.result?.answer))}"><span>${esc(compact)}</span><small>${esc(resultCaption(q,p))}</small>${resultSeal(q,p)}</div>`;
 }
 function scoreboard(reveal=false){if(state.phase==="lobby"&&!state.players.length)return `<div class="roster"><div class="empty-players" data-player="empty-preview"><div class="empty-seats"><i></i><i></i><i></i></div><b>Здесь появятся игроки</b><small>Подключитесь по QR-коду</small></div></div>`;const showAnswers=reveal&&state.question&&state.question.input!=="creative"&&revealPage!=="details";return `<div class="roster ${showAnswers?"answer-roster":""}" style="--count:${Math.max(state.players.length,2)}">${state.players.map(p=>`<div data-player="${esc(p.id)}" class="contestant ${p.name.length>16?"long-name":""} ${p.done?"is-done":""} ${p.result?.correct?"is-correct":""}">${showAnswers?resultBubble(state.question,p):""}${puppet(p.avatar,p.result?(p.result.correct===null?(state.question?.input==="creative"&&p.result.points>0?"cheer":"idle"):p.result.correct?"cheer":"miss"):["question","creative-vote"].includes(state.phase)?(p.done?"ready":"think"):"idle",p.name,p.look)}<div class="desk"><span>${esc(p.name)}</span>${state.phase==="lobby"?"":`<b>${p.score}${reveal&&!showAnswers&&p.result?.points?`<small>+${p.result.points}</small>`:""}</b>`}</div>${["question","creative-vote"].includes(state.phase)?`<div class="status-light ${p.done?"ready":""}" role="img" aria-label="${p.done?(state.phase==="creative-vote"?"Голос принят":"Ответ принят"):(state.phase==="creative-vote"?"Ждём голос":"Ждём ответ")}"></div>`:state.phase==="lobby"?`<button class="remove-player" data-remove="${esc(p.id)}" aria-label="Убрать ${esc(p.name)}">×</button>`:""}</div>`).join("")}</div>`}
 function nextButton(label){return `<button class="primary next" id="next">${label} <span>→</span></button>`}
@@ -184,7 +190,7 @@ function resultPages(q){
 }
 function revealRows(q){
  const pages=resultPages(q),page=Math.min(resultPage,pages.length-1),cards=pages[page];
- return `<div class="reveal-answer-row result-cards" data-count="${cards.length}">${cards.map(({p,answer})=>`<div class="${resultTone(q,p)} result-card ${answer.length>300?"very-long":answer.length>110?"long-answer":""}"><div class="answer-portrait">${puppet(p.avatar,p.result?.correct?"cheer":"idle",p.name,p.look)}</div><div class="result-copy"><header><b>${esc(p.name)}</b><small>${esc(resultCaption(q,p))}${!["poll","rating"].includes(q.input)&&p.result?.points?" · +"+p.result.points:""}</small></header><span>${esc(answer)}</span></div></div>`).join("")}</div>`;
+ return `<div class="reveal-answer-row result-cards" data-count="${cards.length}">${cards.map(({p,answer})=>`<div class="${resultTone(q,p)} result-card ${answer.length>300?"very-long":answer.length>110?"long-answer":""}"><div class="answer-portrait">${puppet(p.avatar,p.result?.correct?"cheer":"idle",p.name,p.look)}</div><div class="result-copy"><header><b>${esc(p.name)}</b><small>${esc(resultCaption(q,p))}</small></header><span>${esc(answer)}</span></div>${resultSeal(q,p)}</div>`).join("")}</div>`;
 }
 function revealFrame(q,promptClass){
  const details=revealPage==="details",label=state.number===state.total?"К финалу":"Дальше";
