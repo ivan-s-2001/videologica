@@ -21,6 +21,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run pages
+      - name: Подготовка FFmpeg для тестового видео
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Подготовка Chromium для проверки интерфейса
         run: npx playwright install --with-deps chromium
       - name: Проверка экранов телевизора, телефонов и редактора
