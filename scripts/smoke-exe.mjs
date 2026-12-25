@@ -12,6 +12,10 @@ try{
  if(!(await fetch("http://127.0.0.1:8919/assets/music.js")).ok)throw Error("Local scene music module missing");
  const portrait=await fetch("http://127.0.0.1:8919/api/avatar.svg?base=0&pose=cheer&head=longCurly&accessory=glasses&shirt=315b54&hair=c93305&skin=d08b5b&beard=none");
  if(!portrait.ok||!(await portrait.text()).startsWith("<svg"))throw Error("Offline avatar generator failed");
+ const module=await fetch("http://127.0.0.1:8919/assets/avatar-options.js?v=019");if(!module.ok||module.headers.get("cache-control")!=="no-cache")throw Error("Stale module cache");
+ const sprite=await fetch("http://127.0.0.1:8919/api/avatar-previews.svg",{headers:{"Accept-Encoding":"gzip"}});const spriteText=await sprite.text();if(!sprite.ok||!spriteText.includes('id="head-longCurly"')||(spriteText.match(/<symbol /g)||[]).length!==44)throw Error("Offline avatar carousel failed");
+ const cap=await fetch("http://127.0.0.1:8919/api/avatar.svg?base=0&pose=idle&head=hatBeanie&accessory=none&shirt=e9b56b&hair=353442&skin=edb98a&beard=none&headwear=315b54&v=2");if(!cap.ok||!(await cap.text()).includes('fill="#315b54"'))throw Error("Headwear color failed");
+
  console.log("Executable starts its own server and serves bundled assets.");
 }finally{proc.kill();await new Promise(r=>{if(proc.exitCode!==null)r();else proc.once("exit",r)});fs.rmSync(dir,{recursive:true,force:true})}
 const standDir=fs.mkdtempSync(path.join(os.tmpdir(),"video-stand-exe-"));

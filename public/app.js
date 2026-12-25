@@ -5,12 +5,12 @@ import { AVATARS, answerLetter } from "./assets/avatar-roster.js";
 import {StageAudio,cueFor} from "./assets/sfx.js";
 import {StageMusic,MUSIC_SCENES} from "./assets/music.js";
 import {visualCluePages} from "./assets/clue-pages.js";
-import {PRESET_LOOKS,HEADS,ACCESSORIES,FACIAL_HAIR,SKINS,HAIRS,SHIRTS,normalizeLook,customAvatarUrl} from "./assets/avatar-options.js";
+import {PRESET_LOOKS,HEADS,ACCESSORIES,FACIAL_HAIR,SKINS,HAIRS,SHIRTS,COLORABLE_HEADWEAR,COVERED_HAIR,HEADWEAR_COLORS,normalizeLook,customAvatarUrl} from "./assets/avatar-options.js?v=019";
 const names=AVATARS.map(a=>a.name);
 let token=null,state=null,boot=null,qr=null,packId="",limit=99,interfaceIp="",order=[],selected=[],matches=[],fillDraft=[],ratingDraft=0,hotspotDraft=null,draft="",cluesShown=false,answerPending=false,notice="",source=null,joinAvatar=0,games=[],settingsOpen=false,revealPage="answer",joinLook=null,joinPoll=null,lobbyInfo=null,pollBusy=false,cluePage=0,resumeInfo=null,creativeVoteDraft=null;
 const params=new URLSearchParams(location.search), joinPage=location.pathname==="/join";
 const previewMode=location.pathname.endsWith("/stage-preview.html");
-const directLobby=params.get("lobby")==="1";let hostMenuView=directLobby?"lobby":"home",settingsBack="home";
+const directLobby=params.get("lobby")==="1";let hostMenuView=directLobby?"lobby":"home",settingsBack="home",networkSettingsOpen=false;
 const themes=globalThis.VideologicaThemes;let roomTheme=null;const currentTheme=()=>roomTheme??games.find(g=>g.id===packId)?.theme??"studio";
 const ROOM_THEME_KEY="videologica-room-theme-v2";
 function readRoomTheme(){try{const v=localStorage.getItem(ROOM_THEME_KEY);return Object.hasOwn(themes,v)?v:null}catch{return null}}
@@ -142,8 +142,10 @@ function hostMenu(){
 }
 function hostLobby(){
  const g=games.find(x=>x.id===packId)??games[0];
- return `<section class="lobby clean-lobby"><div class="lobby-copy"><div class="lobby-top"><button class="launch-back" id="menuBack">← Выбор игры</button><button class="launch-back" id="menuSettings">Настройки</button></div><div class="eyebrow"><span class="live-dot"></span> Комната открыта</div><h1>${esc(g?.title??"Видеологика")}</h1><p class="lobby-desc">${esc(g?.description??"Подключите телефоны и начните шоу.")}</p><div class="lobby-summary"><span><svg class="vl-icon"><use href="./assets/icons.svg#i-list-numbers"/></svg>${g?.count??0} заданий</span><span>${esc(themes[currentTheme()]?.title??themes.studio.title)}</span></div>
- <button class="primary" id="start" ${state.players.length<2?"disabled":""}>${state.players.length<2?"Ждём игроков":"Начать шоу"} <svg class="vl-icon"><use href="./assets/icons.svg#i-play"/></svg></button></div><div class="join-board"><div class="eyebrow">${interfaceIp==="127.0.0.1"?"Тест на этом ПК":"Подключите телефон"}</div>${qr?`<img class="qr" src="${qr.qr}" alt="QR код подключения"><a class="join-url" href="${esc(qr.join)}" target="_blank" rel="noopener">${esc(qr.join)}</a>`:'<div class="qr-placeholder">QR недоступен</div>'}<div class="roomcode">${state.code}</div><p id="lobbyCount">${state.players.length} из 8 участников</p><p class="join-hint">${interfaceIp==="127.0.0.1"?(boot.addresses.length?"Локальный тест: QR только для этого ПК.":"Нет локальной сети. Подключитесь к Wi-Fi."):"Телефоны и компьютер в одной сети Wi-Fi"}</p><div class="network-controls">${boot.addresses.length?`<select id="interface" aria-label="Сеть для подключения" ${networkBusy?"disabled":""}>${(boot.networks??boot.addresses.map(address=>({address,name:address}))).map(n=>`<option value="${esc(n.address)}" ${n.address===interfaceIp?"selected":""}>${esc(n.name===n.address?n.address:n.name+" · "+n.address)}</option>`).join("")}<option value="127.0.0.1" ${interfaceIp==="127.0.0.1"?"selected":""}>Тест на этом ПК</option></select>`:""}<button id="refreshNetwork" type="button" ${networkBusy?"disabled":""}>${networkBusy?"Проверяем…":"Проверить сеть"}</button></div>${networkNotice?`<p class="network-notice" role="status">${esc(networkNotice)}</p>`:""}</div></section>`;
+ return `<section class="lobby compact-lobby"><div class="lobby-top"><button class="launch-back" id="menuBack">← Выбор игры</button><button class="launch-back" id="menuSettings">Настройки</button></div>
+ <div class="lobby-center"><div class="join-board"><div class="eyebrow">${interfaceIp==="127.0.0.1"?"Тест на этом ПК":"Подключите телефон"}</div>${qr?`<img class="qr" src="${qr.qr}" alt="QR код подключения"><a class="join-url" href="${esc(qr.join)}" target="_blank" rel="noopener">Ссылка на подключение</a>`:'<div class="qr-placeholder">QR недоступен</div>'}<div class="roomcode">${state.code}</div>
+ <details id="connectionSettings" class="connection-settings" ${networkSettingsOpen||interfaceIp==="127.0.0.1"||!qr?"open":""}><summary>${interfaceIp==="127.0.0.1"?"Нет локальной сети":"Подключение"}</summary><p class="join-hint">${interfaceIp==="127.0.0.1"?(boot.addresses.length?"QR для теста на ПК.":"Подключитесь к Wi-Fi."):"Телефоны и компьютер в одной сети Wi-Fi"}</p>${qr?`<small class="network-address">${esc(qr.join)}</small>`:""}<div class="network-controls">${boot.addresses.length?`<select id="interface" aria-label="Сеть для подключения" ${networkBusy?"disabled":""}>${(boot.networks??boot.addresses.map(address=>({address,name:address}))).map(n=>`<option value="${esc(n.address)}" ${n.address===interfaceIp?"selected":""}>${esc(n.name===n.address?n.address:n.name+" · "+n.address)}</option>`).join("")}<option value="127.0.0.1" ${interfaceIp==="127.0.0.1"?"selected":""}>Тест на этом ПК</option></select>`:""}<button id="refreshNetwork" type="button" ${networkBusy?"disabled":""}>${networkBusy?"Проверяем…":"Проверить сеть"}</button></div>${networkNotice?`<p class="network-notice" role="status">${esc(networkNotice)}</p>`:""}</details></div>
+ <div class="lobby-copy"><p class="eyebrow"><span class="live-dot"></span> Комната открыта</p><h1>${esc(g?.title??"Видеологика")}</h1><p class="lobby-count" id="lobbyCount">${state.players.length} из 8 участников</p><button class="primary" id="start" ${state.players.length<2?"disabled":""}>${state.players.length<2?"Ждём игроков":"Начать шоу"} <svg class="vl-icon"><use href="./assets/icons.svg#i-play"/></svg></button></div></div></section>`;
 }
 // Длинный разбор получает собственный кадр: сохраняем крупный ответ, полный текст и игроков.
 function revealRows(q){return `<div class="reveal-answer-row" ${q.input==="hotspot"?'hidden style="display:none"':""}>${state.players.map(p=>`<div class="${["poll","rating"].includes(q.input)?"neutral":p.result?.correct?"yes":"no"}"><b>${esc(p.name)}</b><span>${esc(personalTV(q,p.result?.answer))}</span>${["poll","rating"].includes(q.input)?"":`<i aria-label="${p.result?.correct?"Верно":"Неверно"}">${p.result?.correct?"✓":"–"}</i>`}</div>`).join("")}</div>`}
@@ -200,7 +202,7 @@ function patchRoster(nextRoster=null){
  for(const orphan of byId.values())orphan.remove();
 }
 function renderHost(){
- app.className="tv";const markup=`<div class="studio" data-phase="${esc(state.phase)}" data-screen="${state.phase==="lobby"?hostMenuView:"game"}" data-theme="${state.phase==="lobby"?esc(currentTheme()):esc(state.theme)}"><div class="theme-decor" aria-hidden="true"><i></i><i></i></div><header class="show-header"><div class="brand"><img src="./assets/logo.svg" alt=""><b>ВИДЕОЛОГИКА</b></div><div class="show-title">${state.phase!=="lobby"?esc(state.title):""}</div><div class="header-end"><span>${state.phase!=="lobby"||hostMenuView==="lobby"?state.code:""}</span>${state.phase!=="lobby"&&state.phase!=="final"?'<button aria-label="Остановить игру" id="abort">×</button>':""}${state.phase!=="lobby"?soundButton()+musicButton():""}<button aria-label="На весь экран" id="full"><svg class="vl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button></div></header><div class="led">${hostContent()}</div>${state.phase!=="final"?scoreboard(state.phase==="reveal"):""}${notice?`<div class="toast">${esc(notice)}</div>`:""}</div>`;
+ app.className="tv";const markup=`<div class="studio" data-phase="${esc(state.phase)}" data-screen="${state.phase==="lobby"?hostMenuView:"game"}" data-theme="${state.phase==="lobby"?esc(currentTheme()):esc(state.theme)}"><div class="theme-decor" aria-hidden="true"><i></i><i></i></div><header class="show-header"><div class="brand"><img src="./assets/logo.svg" alt=""><b>ВИДЕОЛОГИКА</b></div><div class="show-title">${state.phase!=="lobby"?esc(state.title):""}</div><div class="header-end"><span>${state.phase!=="lobby"?state.code:""}</span>${state.phase!=="lobby"&&state.phase!=="final"?'<button aria-label="Остановить игру" id="abort">×</button>':""}${state.phase!=="lobby"?soundButton()+musicButton():""}<button aria-label="На весь экран" id="full"><svg class="vl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button></div></header><div class="led">${hostContent()}</div>${state.phase!=="final"?scoreboard(state.phase==="reveal"):""}${notice?`<div class="toast">${esc(notice)}</div>`:""}</div>`;
  const incoming=document.createElement("template");incoming.innerHTML=markup;const fresh=incoming.content.firstElementChild,studio=$(".studio");
  // Keep the stage's background and cast layer alive between phases.
  if(!studio){app.replaceChildren(fresh)}else{
@@ -232,6 +234,7 @@ function renderHost(){
  if($("#length")){$("#length").value=String(limit);$("#length").onchange=e=>limit=Number(e.target.value)}
  if($("#start"))$("#start").onclick=()=>{settingsOpen=false;act({type:"start",packId,limit,theme:currentTheme()})};
  if($("#refreshGames"))$("#refreshGames").onclick=async()=>{await refreshPacks();renderHost()};
+ if($("#connectionSettings"))$("#connectionSettings").ontoggle=e=>{networkSettingsOpen=e.target.open};
  if($("#interface"))$("#interface").onchange=e=>refreshNetwork(e.target.value);
  if($("#refreshNetwork"))$("#refreshNetwork").onclick=()=>refreshNetwork();
  if($("#next"))$("#next").onclick=()=>act({type:"next",phase:state.phase,roundId:state.roundId});
@@ -241,24 +244,42 @@ function renderHost(){
  if(reconnecting)for(const b of app.querySelectorAll("#start,#next,#finish,#abort,[data-remove]"))b.disabled=true;
  for(const b of app.querySelectorAll("[data-remove]"))b.onclick=()=>{if(confirm("Убрать игрока из комнаты?"))act({type:"remove",playerId:b.dataset.remove})};
 }
+// Keep the last complete portrait visible until a newly selected image is decoded.
+const portraitJobs=new WeakMap();
+function swapPortrait(img,url){
+ if(!img)return;
+ if(img.getAttribute("src")===url&&!portraitJobs.has(img)){img.dataset.portraitStatus="ready";return}
+ const mark={url};portraitJobs.set(img,mark);img.dataset.portraitStatus="loading";
+ const fresh=new Image();fresh.onload=async()=>{try{await fresh.decode()}catch{}if(portraitJobs.get(img)!==mark||!img.isConnected)return;img.src=url;img.dataset.portraitStatus="ready";portraitJobs.delete(img)};
+ fresh.onerror=()=>{if(portraitJobs.get(img)===mark){img.dataset.portraitStatus="failed";portraitJobs.delete(img)}};fresh.src=url;
+}
 function openAvatarDialog(){
- const dialog=$("#avatarDialog");let draft={...PRESET_LOOKS[joinAvatar],...joinLook};
- const select=(key,label,values)=>`<label class="avatar-field">${label}<select data-feature="${key}">${values.map(([value,name])=>`<option value="${value}" ${draft[key]===value?"selected":""}>${esc(name)}</option>`).join("")}</select></label>`;
- const colors=(key,label,values)=>`<fieldset class="avatar-colors" data-color-group="${key}"><legend>${label}</legend><div class="avatar-swatches">${values.map(([value,name])=>`<button type="button" class="avatar-swatch" data-color="${key}" data-value="${value}" aria-label="${esc(label+": "+name)}" aria-pressed="${draft[key]===value}" style="--swatch:#${value}"></button>`).join("")}</div></fieldset>`;
- dialog.innerHTML=`<div class="avatar-dialog-top"><h2>Свой персонаж</h2><button class="avatar-close" id="avatarCancel" type="button" aria-label="Закрыть">×</button></div><div class="avatar-preview"><div id="avatarPreview">${puppet(joinAvatar,"cheer","Предпросмотр",normalizeLook(joinAvatar,draft))}</div><div><strong>Твой герой</strong><small>Та же внешность во всех раундах</small><button type="button" class="avatar-random" id="avatarRandom">Случайный образ</button></div></div><div class="avatar-fields">${select("head","Причёска и головной убор",HEADS)}${select("accessory","Очки и аксессуары",ACCESSORIES)}${select("beard","Борода и усы",FACIAL_HAIR)}${colors("skin","Оттенок кожи",SKINS)}${colors("hair","Цвет волос",HAIRS)}${colors("shirt","Цвет одежды",SHIRTS)}</div><div class="avatar-dialog-actions"><button type="button" id="avatarReset" class="secondary">Сбросить</button><button type="button" id="avatarApply" class="primary">Выбрать героя</button></div>`;
- const refresh=()=>{
-  $("#avatarPreview img").src=customAvatarUrl(joinAvatar,"cheer",normalizeLook(joinAvatar,draft));
-  const hair=dialog.querySelector('[data-color-group="hair"]');hair.hidden=["noHair1","hatBeanie","hatHip","hijab","turban","bear"].includes(draft.head)&&draft.beard==="none";
-  for(const el of dialog.querySelectorAll("[data-feature]"))el.value=draft[el.dataset.feature];
-  for(const el of dialog.querySelectorAll("[data-color]"))el.setAttribute("aria-pressed",String(draft[el.dataset.color]===el.dataset.value));
+ const dialog=$("#avatarDialog");let draft={...PRESET_LOOKS[joinAvatar],...joinLook},previewTimer=null;
+ const arrows=key=>`<div class="avatar-rail-nav"><button type="button" data-rail-scroll="${key}" data-step="-1" aria-label="Предыдущие">‹</button><button type="button" data-rail-scroll="${key}" data-step="1" aria-label="Следующие">›</button></div>`;
+ const features=(key,label,values)=>`<div class="avatar-feature-group"><div class="avatar-rail-header"><span class="avatar-rail-label">${label}</span>${arrows(key)}</div><div class="avatar-carousel" data-rail="${key}" role="group" aria-label="${label}">${values.map(([value,name])=>`<button type="button" class="avatar-option" data-feature="${key}" data-value="${value}" aria-pressed="${draft[key]===value}"><svg class="avatar-thumb" viewBox="0 0 704 704" aria-hidden="true"><use href="/api/avatar-previews.svg?v=2#${key}-${value}"/></svg><span>${esc(name)}</span></button>`).join("")}</div></div>`;
+ const colors=(key,label,values)=>`<div class="avatar-colors" data-color-group="${key}"><div class="avatar-rail-header"><span class="avatar-rail-label" id="avatarLabel-${key}">${label}</span>${arrows(key)}</div><div class="avatar-carousel avatar-color-rail" data-rail="${key}" role="group" aria-label="${label}">${values.map(([value,name])=>`<button type="button" class="avatar-swatch" data-color="${key}" data-value="${value}" aria-label="${esc(label+": "+name)}" aria-pressed="${(draft[key]??(key==="headwear"?draft.shirt:""))===value}" style="--swatch:#${value}"><i></i><span>${esc(name)}</span></button>`).join("")}</div></div>`;
+ dialog.innerHTML=`<div class="avatar-dialog-top"><h2>Свой персонаж</h2><button class="avatar-close" id="avatarCancel" type="button" aria-label="Закрыть">×</button></div><div class="avatar-preview"><div id="avatarPreview">${puppet(joinAvatar,"cheer","Предпросмотр",draft)}</div><div><strong>Твой герой</strong><small>Та же внешность во всех раундах</small><button type="button" class="avatar-random" id="avatarRandom">Случайный образ</button></div></div><div class="avatar-fields">${features("head","Причёска и головной убор",HEADS)}${features("accessory","Очки и аксессуары",ACCESSORIES)}${features("beard","Борода и усы",FACIAL_HAIR)}${colors("skin","Оттенок кожи",SKINS)}${colors("hair","Цвет волос",HAIRS)}${colors("headwear","Цвет головного убора",HEADWEAR_COLORS)}${colors("shirt","Цвет одежды",SHIRTS)}<p class="avatar-fixed-color" id="fixedHeadColor" hidden>Для этого головного убора цвет фиксирован.</p></div><div class="avatar-dialog-actions"><button type="button" id="avatarReset" class="secondary">Сбросить</button><button type="button" id="avatarApply" class="primary">Выбрать героя</button></div>`;
+ const scrollSelected=()=>{for(const rail of dialog.querySelectorAll("[data-rail]")){const chosen=rail.querySelector('[aria-pressed="true"]');if(chosen){const left=chosen.getBoundingClientRect().left-rail.getBoundingClientRect().left+rail.scrollLeft;rail.scrollLeft=Math.max(0,left-(rail.clientWidth-chosen.offsetWidth)/2)}}};
+ const refresh=(scroll=false)=>{
+  clearTimeout(previewTimer);portraitJobs.delete($("#avatarPreview img"));previewTimer=setTimeout(()=>{if(dialog.open)swapPortrait($("#avatarPreview img"),customAvatarUrl(joinAvatar,"cheer",draft))},45);
+  const covered=COVERED_HAIR.includes(draft.head),hat=COLORABLE_HEADWEAR.includes(draft.head);
+  const hair=dialog.querySelector('[data-color-group="hair"]'),headwear=dialog.querySelector('[data-color-group="headwear"]');
+  hair.hidden=covered&&draft.beard==="none";headwear.hidden=!hat;
+  $("#avatarLabel-hair").textContent=covered?"Цвет бороды":draft.beard==="none"?"Цвет волос":"Цвет волос и бороды";
+  $("#fixedHeadColor").hidden=!(covered&&!hat&&draft.head!=="noHair1"&&draft.beard==="none");
+  for(const el of dialog.querySelectorAll("[data-feature]"))el.setAttribute("aria-pressed",String(draft[el.dataset.feature]===el.dataset.value));
+  for(const el of dialog.querySelectorAll("[data-color]"))el.setAttribute("aria-pressed",String((draft[el.dataset.color]??(el.dataset.color==="headwear"?draft.shirt:""))===el.dataset.value));
+  if(scroll)requestAnimationFrame(scrollSelected);
  };
- for(const el of dialog.querySelectorAll("[data-feature]"))el.onchange=()=>{draft[el.dataset.feature]=el.value;refresh()};
+ for(const el of dialog.querySelectorAll("[data-feature]"))el.onclick=()=>{draft[el.dataset.feature]=el.dataset.value;refresh()};
  for(const el of dialog.querySelectorAll("[data-color]"))el.onclick=()=>{draft[el.dataset.color]=el.dataset.value;refresh()};
- $("#avatarReset").onclick=()=>{draft={...PRESET_LOOKS[joinAvatar]};refresh()};
- $("#avatarRandom").onclick=()=>{const pick=xs=>xs[Math.floor(Math.random()*xs.length)][0];draft={head:pick(HEADS),accessory:pick(ACCESSORIES),beard:Math.random()<.25?pick(FACIAL_HAIR):"none",skin:pick(SKINS),hair:pick(HAIRS),shirt:pick(SHIRTS)};refresh()};
+ for(const el of dialog.querySelectorAll("[data-rail-scroll]"))el.onclick=()=>{const rail=dialog.querySelector('[data-rail="'+el.dataset.railScroll+'"]');rail.scrollBy({left:Number(el.dataset.step)*rail.clientWidth*.8,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+ $("#avatarReset").onclick=()=>{draft={...PRESET_LOOKS[joinAvatar]};refresh(true)};
+ $("#avatarRandom").onclick=()=>{const pick=xs=>xs[Math.floor(Math.random()*xs.length)][0];draft={head:pick(HEADS),accessory:pick(ACCESSORIES),beard:Math.random()<.25?pick(FACIAL_HAIR):"none",skin:pick(SKINS),hair:pick(HAIRS),shirt:pick(SHIRTS)};if(COLORABLE_HEADWEAR.includes(draft.head))draft.headwear=pick(HEADWEAR_COLORS);refresh(true)};
  $("#avatarCancel").onclick=()=>dialog.close();
  $("#avatarApply").onclick=()=>{joinLook=normalizeLook(joinAvatar,draft);dialog.close();updateJoinAvatar()};
- refresh();dialog.showModal();
+ dialog.addEventListener("close",()=>{clearTimeout(previewTimer)},{once:true});
+ dialog.showModal();refresh(true);
 }
 function updateJoinAvailability(info=lobbyInfo){
  if(!info||!$("#joinForm"))return;lobbyInfo=info;
@@ -275,7 +296,7 @@ function watchJoin(){
 function updateJoinAvatar(){
  for(const b of app.querySelectorAll("[data-avatar]")){
   const picked=Number(b.dataset.avatar)===joinAvatar;b.classList.toggle("picked",picked);b.setAttribute("aria-pressed",String(picked));
-  b.querySelector("img").src=customAvatarUrl(Number(b.dataset.avatar),"idle",picked?joinLook:null);
+  const img=b.querySelector("img"),url=customAvatarUrl(Number(b.dataset.avatar),"idle",picked?joinLook:null);swapPortrait(img,url);
  }
  const btn=$("#customizeAvatar");if(btn)btn.textContent=joinLook?"Изменить свой образ":"Настроить выбранного героя";
  save("video-avatar-draft",JSON.stringify({avatar:joinAvatar,look:joinLook}));updateJoinAvailability();

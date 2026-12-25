@@ -4,9 +4,10 @@ import path from "node:path";
 import os from "node:os";
 import {spawn} from "node:child_process";
 import {randomBytes,timingSafeEqual} from "node:crypto";
+import {gzipSync} from "node:zlib";
 import QRCode from "qrcode";
 import {networkInfo} from "./network.mjs";
-import {renderAvatar} from './avatar.mjs';
+import {renderAvatar,renderAvatarPreviewSprite} from './avatar.mjs';
 import {Game,validatePack} from "./engine.mjs";
 import {starter} from "./packs.mjs";
 import studioDemo from "../packs/community/studio-demo.json" with {type:"json"};
@@ -64,17 +65,20 @@ function savePack(p){
  const temp=gamesFile+".tmp";fs.writeFileSync(temp,text,{mode:0o600});fs.renameSync(temp,gamesFile);library=next;
 }
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".ogg":"audio/ogg",".webp":"image/webp",".png":"image/png",".woff2":"font/woff2",".svg":"image/svg+xml",".webmanifest":"application/manifest+json",".txt":"text/plain; charset=utf-8"};
-const testPorts=[];
+const testPorts=[];let avatarPreviewGzip=null;
 async function handler(req,res){
  try{
  const u=new URL(req.url,"http://local"),p=u.pathname;
  if(testMode&&!loopback(req)){json(res,403,{error:"Стенд доступен только на этом компьютере"});return}
  if((p==="/test"||p==="/test.html")&&!testMode){res.writeHead(404);res.end("Не найдено");return}
  if(req.method!=="GET"&&req.headers.origin){let origin;try{origin=new URL(req.headers.origin).host}catch{throw Error("Неверный origin")};if(origin!==req.headers.host){json(res,403,{error:"Только локальная игра"});return}}
+ if(p==="/api/avatar-previews.svg"&&req.method==="GET"){
+  const gzip=/\bgzip\b/.test(req.headers["accept-encoding"]??"");const sprite=gzip?(avatarPreviewGzip??=gzipSync(renderAvatarPreviewSprite())):renderAvatarPreviewSprite();res.writeHead(200,{"Content-Type":"image/svg+xml; charset=utf-8","Cache-Control":"public, max-age=86400","X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'","Vary":"Accept-Encoding",...(gzip?{"Content-Encoding":"gzip"}:{})});res.end(sprite);return;
+ }
  if(p==="/api/avatar.svg"&&req.method==="GET"){
   const base=u.searchParams.get("base"),pose=u.searchParams.get("pose");
-  if(!/^(?:[0-9]|1[0-5])$/.test(base??"")||[...u.searchParams.keys()].length!==8)throw Error("Некорректный персонаж");
-  const raw=Object.fromEntries([...u.searchParams].filter(([key])=>key!=="base"&&key!=="pose"));
+  if(!/^(?:[0-9]|1[0-5])$/.test(base??"")||![8,9].includes([...u.searchParams.keys()].filter(k=>k!=="v").length))throw Error("Некорректный персонаж");
+  const raw=Object.fromEntries([...u.searchParams].filter(([key])=>key!=="base"&&key!=="pose"&&key!=="v"));
   const svg=renderAvatar(Number(base),pose,raw);
   res.writeHead(200,{"Content-Type":"image/svg+xml; charset=utf-8","Cache-Control":"public, max-age=86400","X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'"});res.end(svg);return;
  }
@@ -115,7 +119,7 @@ async function handler(req,res){
  if(p.startsWith("/api/")){json(res,404,{error:"Не найдено"});return}
  const key=p==="/"||p==="/join"?"index.html":p==="/editor"?"logic-editor.html":p==="/test"?"test.html":p.replace(/^\/festival\/logic\//,"/assets/logic/").slice(1);
  const bytes=asset(key);if(!bytes){res.writeHead(404);res.end("Не найдено");return}
- res.writeHead(200,{"Content-Type":mime[path.extname(key)]??"application/octet-stream","X-Content-Type-Options":"nosniff","Cache-Control":key.startsWith("assets/")?"public, max-age=86400":"no-cache"});res.end(bytes)
+ res.writeHead(200,{"Content-Type":mime[path.extname(key)]??"application/octet-stream","X-Content-Type-Options":"nosniff","Cache-Control":key.startsWith("assets/")&&![".js",".css",".html",".json",".webmanifest"].includes(path.extname(key))?"public, max-age=86400":"no-cache"});res.end(bytes)
  }catch(e){if(!res.headersSent)json(res,400,{error:e.message||"Не удалось выполнить действие"});else res.end()}
 }
 const server=http.createServer(handler);

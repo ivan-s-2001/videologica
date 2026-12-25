@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Game,validatePack} from '../src/engine.mjs';
-import {renderAvatar} from '../src/avatar.mjs';
+import {renderAvatar,renderAvatarPreviewSprite} from '../src/avatar.mjs';
 import {PRESET_LOOKS,FACES,HEADS,ACCESSORIES,FACIAL_HAIR,SKINS,HAIRS,SHIRTS,normalizeLook,customAvatarUrl} from '../public/assets/avatar-options.js';
 test('Любой образ собирается локально из проверенных частей, пять выражений лица',()=>{
  for(const [key,values] of Object.entries({head:HEADS,accessory:ACCESSORIES,beard:FACIAL_HAIR,skin:SKINS,hair:HAIRS,shirt:SHIRTS})){
@@ -27,3 +27,19 @@ test('Внешность героя сохраняется в комнате, н
  game.action(game.host,{type:'next',roundId:game.roundId,phase:'reveal'});assert.deepEqual(view(game.host).look,look);
  game.action(game.host,{type:'finish'});assert.deepEqual(view(game.host).look,look);assert.equal(game.players[1].look,undefined);
 });
+test("Цвет всех видимых причесок меняется; головной убор можно окрасить отдельно",()=>{
+ const covered=new Set(["noHair1","hatBeanie","hatHip","hijab","turban","bear"]);
+ for(const [head] of HEADS.filter(([h])=>!covered.has(h))){
+  const red=renderAvatar(0,"idle",{...PRESET_LOOKS[0],head,hair:"c93305"}),blond=renderAvatar(0,"idle",{...PRESET_LOOKS[0],head,hair:"d6b370"});
+  const layer=svg=>svg.slice(svg.indexOf('<g transform="matrix(.99789 0 0 1 156 62)">'),svg.indexOf('<g transform="translate(315 248)">'));
+  assert.ok(layer(red).includes("#c93305"),head);assert.ok(layer(blond).includes("#d6b370"),head);assert.notEqual(red,blond);
+ }
+ for(const head of ["hatBeanie","hijab","turban"]){
+  const a=renderAvatar(0,"idle",{...PRESET_LOOKS[0],head,headwear:"315b54"}),b=renderAvatar(0,"idle",{...PRESET_LOOKS[0],head,headwear:"d46c51"});
+  assert.notEqual(a,b);assert.ok(a.includes('fill="#315b54"'));assert.ok(a.includes('fill="#e9b56b"'));
+ }
+});
+
+test("Локальная карусель содержит 44 реальных миниатюры",()=>{const svg=renderAvatarPreviewSprite();assert.equal((svg.match(/<symbol /g)||[]).length,44);assert.equal(svg,renderAvatarPreviewSprite());assert.ok(svg.includes('id="head-longCurly"'));assert.ok(!/<script|<foreignObject|onload=/i.test(svg));});
+
+test("Независимый цвет головного убора передаётся и хранится в комнате",()=>{const look={...PRESET_LOOKS[8],headwear:"315b54"};const g=new Game(),p=g.join("Герой",8,look);assert.deepEqual(g.view(g.host).players[0].look,look);assert.match(customAvatarUrl(8,"idle",look),/headwear=315b54/);assert.throws(()=>g.join("Ошибочный",9,{...PRESET_LOOKS[9],headwear:"bad"}))});

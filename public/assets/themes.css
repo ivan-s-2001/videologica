@@ -127,3 +127,27 @@
 .studio[data-screen=settings] .theme-decor i+i{opacity:.18;left:auto}
 .studio[data-screen=lobby] .theme-decor i{inset:11cqw auto auto -6cqw;width:13cqw;height:13cqw;opacity:.12}
 .studio[data-screen=lobby] .theme-decor i+i{inset:auto -3cqw 10cqw auto;width:15cqw;height:15cqw;opacity:.19}
+/* A room is a joining screen, not a second settings page. */
+.compact-lobby{display:flex!important;flex-direction:column;justify-content:center;gap:.8cqw;padding:1cqw 2.3cqw!important;overflow:hidden}
+.compact-lobby .lobby-top{display:flex;align-items:center;justify-content:space-between;gap:1cqw;flex:none}
+.compact-lobby .lobby-top .launch-back{font-size:1.15cqw}
+.compact-lobby .lobby-center{display:grid;grid-template-columns:42% minmax(0,58%);gap:2.5cqw;align-items:center;justify-items:center;min-height:0;flex:1}
+.compact-lobby .join-board{display:grid;justify-items:center;align-content:center;gap:.32cqw;width:100%;padding:0;max-height:100%;min-height:0;overflow:auto;background:none}
+.compact-lobby .join-board .qr{width:min(14.1cqw,100%);height:auto;max-height:14.1cqw;object-fit:contain;display:block}
+.compact-lobby .join-url{font-size:1.02cqw;color:#536456;text-decoration:underline}
+.compact-lobby .roomcode{font:800 3.2cqw/1.12 var(--vl-display);letter-spacing:.065em;margin:0;color:#172e31}
+.compact-lobby .join-board .eyebrow{font-size:1.2cqw;line-height:1.2;margin:0 0 .45cqw}
+.connection-settings{max-width:29cqw;text-align:center;padding:.15cqw .35cqw;font-size:1.05cqw;line-height:1.25;color:#516456}
+.connection-settings summary{cursor:pointer;font-weight:650;font-size:1.05cqw}
+.connection-settings p{margin:.35cqw 0;font-size:1cqw}
+.connection-settings .network-controls{margin:.2cqw 0;gap:.4cqw}
+.connection-settings .network-controls select{max-width:22cqw;font-size:1.05cqw}
+.compact-lobby .lobby-copy{display:grid;justify-items:start;gap:1.25cqw;min-width:0;width:100%;max-width:42cqw;padding:0;align-content:center}
+.compact-lobby .lobby-copy h1{font:800 4.8cqw/1.01 var(--vl-headline);text-wrap:balance;overflow-wrap:anywhere;max-width:100%;margin:0}
+.compact-lobby .lobby-copy .eyebrow{font-size:1.2cqw;margin:0}
+.compact-lobby .lobby-count{font:650 2.0cqw/1.15 var(--vl-font);color:#516456;margin:0}
+.compact-lobby .lobby-copy .primary{font:800 2.15cqw/1.15 var(--vl-font);min-height:4.7cqw;padding:1.0cqw 1.65cqw;background:var(--theme-lobby);color:#fffdf6;margin-top:.4cqw;border:0;border-radius:.9cqw}
+.compact-lobby .lobby-copy .primary:disabled{opacity:.62}
+.compact-lobby .lobby-copy h1{font-size:3.9cqw;max-width:none;line-height:1.05}
+.connection-settings .network-address{display:block;font:600 .85cqw/1.2 var(--vl-font);overflow-wrap:anywhere;margin:.2cqw 0;color:#516456}
+.tv .studio[data-screen=lobby] .roster::before{inset:2.1cqw -3.3cqw -.8cqw;background:var(--theme-desk);opacity:.52;border-radius:20% 14% 0 0 / 13% 11% 0 0;box-shadow:none}
