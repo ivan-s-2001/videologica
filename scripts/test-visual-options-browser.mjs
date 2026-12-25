@@ -38,7 +38,7 @@ try {
  await phone.goto(base+'/join');await phone.evaluate(token=>sessionStorage.setItem('video-player',token),players[0].token);await phone.reload();await api('/api/action',{type:'start',packId:'visual-test'},host);let s=await state();
  await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);
  for(let i=0;i<5;i++){
-  await phone.locator('.visual-options button').first().waitFor();await tv.locator('.visual-options .picture-option').first().waitFor();
+  await phone.locator('.phone-question .visual-options button').first().waitFor();await tv.locator('.question:not(.reveal) .visual-options .picture-option').first().waitFor();await tv.locator('.question:not(.reveal) .question-footer').waitFor();
   s=await state();const orig=exported.items.find(x=>x.id===s.question.id),q=s.question;
   assert.equal(q.visualOptions.length,orig.visualOptions.length);assert.equal(q.correct,undefined);assert(!JSON.stringify(s).includes('data:image/webp'));
   await tv.waitForFunction(()=>[...document.querySelectorAll('.visual-options img')].every(x=>x.complete&&x.naturalWidth));
@@ -56,7 +56,9 @@ try {
   await tv.locator('.question.reveal').waitFor();s=await state();assert.equal(s.players.every(p=>p.result.correct),true);
   if(q.input==='order')assert.deepEqual((await tv.locator('.visual-options .picture-option strong').allTextContents()).map(x=>x.split(' · ').at(-1)),actual.map(idx=>/^Кадр [1-9]\d*$/.test(q.options[idx])?"Кадр":q.options[idx]));
   await tv.screenshot({path:'dist/visual-options/reveal-'+q.input+'.png'});
-  await tv.locator('#next').click();
+  const previous=s.roundId;await tv.locator('#next').click();
+  await tv.waitForFunction(()=>!document.querySelector('.question.reveal'),undefined,{timeout:8000});
+  const advanced=await state();assert.notEqual(advanced.roundId,previous,'Следующий раунд имеет новый ID');
  }
  assert.deepEqual(errors,[]);console.log('Визуальный выбор 2–6 изображений, порядок, 8 игроков, удаление, экспорт и пульт 320px проверены.');
 }finally{await browser?.close();server.kill();await rm(data,{recursive:true,force:true})}
