@@ -51,9 +51,9 @@ try {
 
  const editor=await page(1440,950);await editor.goto(base+'/editor');await editor.locator('#librarySelect').waitFor();
  await editor.locator('#fileImport').setInputFiles({name:'clues.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(await api('/api/logic-editor?id=stress',undefined,b.editorToken)))});
- await editor.locator('.preview-clue-nav').waitFor({timeout:10000}).catch(async e=>{throw Error('Предпросмотр: '+await editor.locator('#toast').textContent()+'; '+e.message)});const before=await editor.locator('.preview-clue-nav span').textContent();
- await editor.locator('[data-preview-page="1"]').click();const after=await editor.locator('.preview-clue-nav span').textContent();assert.notEqual(before,after);
- await editor.locator('[data-preview-page="-1"]').click();assert.equal(await editor.locator('.preview-clue-nav span').textContent(),before);
+ const preview=editor.frameLocator('#stage iframe');await preview.locator('.clue-navigation').waitFor({timeout:10000}).catch(async e=>{throw Error('Предпросмотр: '+await editor.locator('#toast').textContent()+'; '+e.message)});const before=await preview.locator('.clue-navigation span').textContent();
+ await preview.locator('#nextClues').click();const after=await preview.locator('.clue-navigation span').textContent();assert.notEqual(before,after);
+ await preview.locator('#prevClues').click();assert.equal(await preview.locator('.clue-navigation span').textContent(),before);
  await editor.screenshot({path:out+'/editor-dense-preview.png'});
  console.log(JSON.stringify({issues,errors},null,2));assert.deepEqual(errors,[]);if(issues.length)process.exitCode=1;else console.log('Многорядные подсказки: полный порядок, все кадры ТВ и все подсказки на телефоне');
 }finally{await browser?.close();server.kill();await rm(data,{recursive:true,force:true})}
