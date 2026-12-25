@@ -1,0 +1,27 @@
+/* Editor preview uses the same scene renderer as the live game. These are demo players,
+   not room credentials or real responses. Nothing is sent to the game server. */
+globalThis.VideologicaPreviewState=function(raw,{title,theme,modeTitle,index,total,reveal,vote}){
+ if(!raw)return null;
+ const q=structuredClone(raw);q.prompt=q.prompt||"Ваш вопрос";q.explanation=q.explanation||"";q.rows=q.rows.filter(r=>r.length);
+ const input=q.input??"choice";q.input=input;q.options=q.options.map((o,i)=>o||"Вариант "+(i+1));
+ if(["choice","order","multiple","match","poll"].includes(input)&&q.options.length<2)q.options=["Вариант 1","Вариант 2"];
+ if(input==="boolean")q.options=["Верно","Неверно"];
+ const indices=q.options.map((_,i)=>i);
+ q.correct=indices.includes(q.correct)?q.correct:0;
+ q.correctOrder=q.correctOrder?.length===indices.length?q.correctOrder:indices;
+ q.correctChoices=q.correctChoices?.length?q.correctChoices:[0];
+ q.matchOptions=indices.map(i=>q.matchOptions?.[i]||"Соответствие "+(i+1));q.correctMatch=indices;
+ q.acceptedTexts=q.acceptedTexts?.filter(x=>x.trim()).length?q.acceptedTexts.filter(x=>x.trim()):["Пример ответа"];
+ q.targetNumber=Number.isFinite(q.targetNumber)?q.targetNumber:0;q.numberRule=q.numberRule??"closest";q.numberTolerance=Number.isFinite(q.numberTolerance)?q.numberTolerance:1;
+ q.segments=q.segments?.length>1?q.segments:["Начало "," конец"];q.gaps=q.segments.slice(1).map((_,i)=>q.gaps?.[i]?.filter(x=>x.trim()).length?q.gaps[i].filter(x=>x.trim()):["слово"]);
+ if(input==="hotspot"){q.rows=[[q.rows.flat().find(x=>x.startsWith("@")||x.startsWith("data:image/"))??"@christmas-tree"]];q.hotspot=q.hotspot??{x:.5,y:.5,rx:.12,ry:.12}}
+ q.seconds=q.seconds||35;q.voteSeconds=q.voteSeconds||30;
+ const phase=reveal?"reveal":vote&&input==="creative"?"creative-vote":"question";
+ const demoTexts=["Первый придуманный ответ","Самый неожиданный вариант","Ещё один смешной ответ","Идея четвёртого игрока","Пятый вариант"];
+ const normalAnswer=i=>{switch(input){case"choice":case"boolean":return i<3?q.correct:(q.correct+1)%q.options.length;case"multiple":return i<3?q.correctChoices:[(q.correctChoices[0]+1)%q.options.length];case"order":return i<3?q.correctOrder:[...q.correctOrder].reverse();case"match":return i<3?q.correctMatch:[...q.correctMatch].reverse();case"fill":return q.gaps.map(g=>g[0]);case"text":return i<3?q.acceptedTexts[0]:"Другой ответ";case"number":return q.targetNumber+(i<3?0:i);case"hotspot":return i<3?{x:q.hotspot.x,y:q.hotspot.y}:{x:.04,y:.04};case"rating":return i+1;case"poll":return i%q.options.length;case"creative":return demoTexts[i];default:return null}};
+ const neutral=["poll","rating","creative"].includes(input);
+ const players=Array.from({length:5},(_,i)=>({id:"preview-"+i,name:["Игрок 1","Игрок 2","Игрок 3","Игрок 4","Игрок 5"][i],avatar:i,score:reveal&&i<3?q.points:0,done:reveal,...(reveal?{result:{answer:normalAnswer(i),correct:neutral?null:i<3,points:neutral?input==="creative"?(i===0?2*q.points:0):0:i<3?q.points:0,...(input==="creative"?{votes:i===0?2:0}:{})}}:{})}));
+ q.pollCounts=q.options.map((_,i)=>players.filter((p,j)=>j%q.options.length===i).length);q.ratingCounts=[1,1,1,1,1];
+ const creative={submitted:5,entries:demoTexts.map((text,i)=>({id:"entry-"+i,text,...(reveal?{authorId:players[i].id,votes:i===0?2:i===1?1:0,points:i===0?q.points*2:i===1?q.points:0}:{})})),ownEntry:"entry-0",mineVote:null,voted:reveal?3:0,total:5};
+ const now=Date.now();return {code:"ЭСКИЗ",phase,roundId:"preview-"+q.id+"-"+phase,serverNow:now,deadline:phase==="reveal"?null:now+1000*(phase==="creative-vote"?q.voteSeconds:q.seconds),title:title||"Моя игра",theme,mode:q.mode,modeTitle,number:index,total:Math.max(total,index),players,question:q,creative,you:players[0].id,vip:false,host:true,mine:reveal?players[0].result.answer:null};
+};

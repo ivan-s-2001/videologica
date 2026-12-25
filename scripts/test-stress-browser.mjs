@@ -23,7 +23,7 @@ try {
  await api('/api/logic-editor',pack,b.editorToken);
  browser=await chromium.launch(process.env.VIDEOLOGICA_CHROMIUM?{executablePath:process.env.VIDEOLOGICA_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-gpu']}:{headless:true});await mkdir(out,{recursive:true});
  const errors=[],issues=[];const page=async(w,h)=>{const p=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));return p};
- const tv=await page(1366,768),phone=await page(320,640);await tv.goto(base);await tv.locator('.lobby').waitFor();
+ const tv=await page(1366,768),phone=await page(320,640);await tv.goto(base+"/?lobby=1");await tv.locator('.lobby').waitFor();
  const players=[];for(let i=0;i<8;i++){players.push(await api('/api/join',{code:b.code,name:long('Александровна Константина ',22)+i,avatar:i}));}
  await phone.goto(base+'/join');await phone.evaluate(token=>sessionStorage.setItem('video-player',token),players[0].token);await phone.reload();await phone.locator('.wait').waitFor();
  async function inspect(label){

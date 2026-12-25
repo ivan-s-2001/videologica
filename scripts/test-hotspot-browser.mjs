@@ -32,7 +32,7 @@ try {
  await editor.reload();assert.equal(await editor.locator('#inputType').inputValue(),'hotspot');assert.equal(await editor.locator('#validation').textContent(),'✓ Задание готово');
  const dl=editor.waitForEvent('download');await editor.locator('#exportBtn').click();const saved=await dl;const pack=JSON.parse(await readFile(await saved.path(),'utf8'));assert.equal(pack.items.length,2);assert.equal(pack.items[0].rows[0][0],'@christmas-tree');assert(pack.items[1].rows[0][0].startsWith('data:image/webp;base64,'));assert(Math.abs(pack.items[1].hotspot.x-.75)<.02);assert(Math.abs(pack.items[1].hotspot.y-.72)<.02);
  await api('/api/logic-editor',pack,b.editorToken);const fetched=await api('/api/logic-editor?id='+pack.id,undefined,b.editorToken);assert.deepEqual(fetched.items.map(x=>x.hotspot),pack.items.map(x=>x.hotspot));
- await tv.goto(base);await tv.locator('.lobby').waitFor();
+ await tv.goto(base+"/?lobby=1");await tv.locator('.lobby').waitFor();
  const players=[];for(let i=0;i<8;i++)players.push(await api('/api/join',{code:b.code,name:['Ваня','Наташа','Саша','Полина','Серёжа','Александр Александрович','Екатерина','Гость'][i],avatar:i}));
  await phone.goto(base+'/join');await phone.evaluate(token=>sessionStorage.setItem('video-player',token),players[0].token);await phone.reload();await phone.locator('.wait').waitFor();
  await api('/api/action',{type:'start',packId:pack.id},host);

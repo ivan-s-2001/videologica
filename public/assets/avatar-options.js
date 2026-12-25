@@ -28,6 +28,6 @@ export function normalizeLook(avatar,raw){
  return Object.keys(look).every(k=>look[k]===preset[k])?null:look;
 }
 export function customAvatarUrl(avatar,pose,look){
- if(!look)return '/assets/characters/'+avatar+'-'+pose+'.svg';
+ if(!look)return './assets/characters/'+avatar+'-'+pose+'.svg';
  return '/api/avatar.svg?'+new URLSearchParams({base:String(avatar),pose,...look}).toString();
 }

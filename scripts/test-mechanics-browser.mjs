@@ -19,7 +19,7 @@ try {
  const errors=[];
  const page=async(w,h)=>{const p=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));return p};
  const tv=await page(1920,1080),phone=await page(360,800),editor=await page(1366,900);
- await tv.goto(base);await tv.locator('.lobby').waitFor();
+ await tv.goto(base+"/?lobby=1");await tv.locator('.lobby').waitFor();
  const players=[];for(let i=0;i<5;i++)players.push(await api('/api/join',{code:b.code,name:['Ваня','Наташа','Саша','Полина','Серёжа'][i],avatar:i}));
  await phone.goto(base+'/join');await phone.evaluate(token=>sessionStorage.setItem('video-player',token),players[0].token);await phone.reload();await phone.locator('.wait').waitFor();
  const shot=async(p,name)=>{await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(380);await p.screenshot({path:'dist/mechanics/'+name+'.png'});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' ширина')};

@@ -59,13 +59,14 @@ function makeMenu(){
  ]));
 }
 ipcMain.handle("desktop:fullscreen",event=>{if(!localUrl(event.senderFrame?.url??""))return;const win=BrowserWindow.fromWebContents(event.sender);toggle(win)});
+ipcMain.handle("desktop:quit",event=>{if(localUrl(event.senderFrame?.url??"")&&BrowserWindow.fromWebContents(event.sender)===main)app.quit()});
 app.on("second-instance",()=>{if(main){if(main.isMinimized())main.restore();main.focus()}});
 app.on("window-all-closed",()=>app.quit());
 async function waitFor(win,selector){for(let i=0;i<100;i++){if(await win.webContents.executeJavaScript(`!!document.querySelector(${JSON.stringify(selector)})`).catch(()=>false))return;await new Promise(r=>setTimeout(r,150))}throw Error("Не появился элемент "+selector)}
 // The Windows CI exercises the actual packaged native executable, not an external browser.
 async function desktopSmoke(){
  if(!smokeFile)throw Error("Не указан путь отчёта");
- await waitFor(main,testMode?"iframe":"#start");
+ await waitFor(main,testMode?"iframe":"#menuPlay");let editorUrl=null;if(!testMode){await main.webContents.executeJavaScript("document.querySelector('#menuEditor').click()");for(let i=0;i<80&&!editor;i++)await new Promise(r=>setTimeout(r,100));if(!editor)throw Error("Редактор не открылся в собственном окне");await waitFor(editor,"#gameSave");editorUrl=editor.webContents.getURL();editor.close();for(let i=0;i<30&&editor;i++)await new Promise(r=>setTimeout(r,100));await main.webContents.executeJavaScript("document.querySelector('#menuPlay').click()");await waitFor(main,"#openLobby");await main.webContents.executeJavaScript("document.querySelector('#openLobby').click()");await waitFor(main,"#start")}
  const details={electron:process.versions.electron,windowCount:BrowserWindow.getAllWindows().length,url:main.webContents.getURL(),sizes:[]};
  if(testMode){
   details.frames=await main.webContents.executeJavaScript("document.querySelectorAll('iframe').length");if(details.frames!==6)throw Error("Нет шести экранов стенда");
@@ -76,11 +77,11 @@ async function desktopSmoke(){
    if(metrics.x<-.5||metrics.y<-.5||metrics.sw+metrics.x>metrics.w+.5||metrics.sh+metrics.y>metrics.h+.5||metrics.scroll||Math.abs(metrics.sw/metrics.sh-16/9)>.015)throw Error("Сцена обрезана: "+JSON.stringify(metrics));
    details.sizes.push(metrics);
   }
-  await main.webContents.executeJavaScript("document.querySelector('.header-editor').click()");for(let i=0;i<80&&!editor;i++)await new Promise(r=>setTimeout(r,100));if(!editor)throw Error("Редактор не открылся в собственном окне");await waitFor(editor,"#gameSave");details.editorWindow=editor.webContents.getURL();
+  details.editorWindow=editorUrl;
   const api=await fetch(base+"/api/health");if(!api.ok)throw Error("Нет встроенного сервера");
   details.fullscreenBefore=main.isFullScreen();await main.webContents.executeJavaScript("document.querySelector('#full').click()");for(let i=0;i<30&&!main.isFullScreen();i++)await new Promise(r=>setTimeout(r,100));details.fullscreenAfter=main.isFullScreen();if(!details.fullscreenAfter)throw Error("Полноэкранный режим не включился");main.setFullScreen(false);
  }
- await fs.writeFile(smokeFile,JSON.stringify(details));app.quit();
+ await fs.writeFile(smokeFile,JSON.stringify(details));if(testMode)app.quit();else{await main.webContents.executeJavaScript("document.querySelector('#menuBack').click()");await waitFor(main,"#menuBack");await main.webContents.executeJavaScript("document.querySelector('#menuBack').click()");await waitFor(main,"#menuExit");await main.webContents.executeJavaScript("document.querySelector('#menuExit').click()").catch(()=>{})}
 }
 async function start(){
  process.env.VIDEOLOGICA_PUBLIC_DIR=path.join(app.getAppPath(),"public");

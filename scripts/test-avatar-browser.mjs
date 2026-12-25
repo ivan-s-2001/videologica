@@ -15,7 +15,7 @@ try {
  await api('/api/logic-editor',{version:1,id:'avatar-demo',title:'Проверка персонажа',items:[q]},b.editorToken);
  browser=await chromium.launch(process.env.VIDEOLOGICA_CHROMIUM?{executablePath:process.env.VIDEOLOGICA_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-gpu']}:{headless:true});await mkdir(out,{recursive:true});
  const issues=[];const page=async(w,h)=>{const p=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});p.on('pageerror',e=>issues.push(e.message));return p};
- const phone=await page(320,640),tv=await page(1366,768);await tv.goto(base);await tv.locator('.lobby').waitFor();
+ const phone=await page(320,640),tv=await page(1366,768);await tv.goto(base+"/?lobby=1");await tv.locator('.lobby').waitFor();
  await phone.goto(base+'/join?room='+b.code);await phone.locator('#joinForm').waitFor();await phone.locator('[data-avatar="0"]').click();await phone.locator('#customizeAvatar').click();
  await phone.locator('#avatarDialog[open]').waitFor();await phone.locator('[data-feature=head]').selectOption('longCurly');await phone.locator('[data-feature=accessory]').selectOption('glasses4');await phone.locator('[data-feature=beard]').selectOption('full');
  await phone.locator('[data-color=skin][data-value=d08b5b]').click();await phone.locator('[data-color=hair][data-value=c93305]').click();await phone.locator('[data-color=shirt][data-value="315b54"]').click();

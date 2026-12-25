@@ -13,7 +13,7 @@ function screen(label,src,width,height){
 try{
  const res=await fetch("/api/lobby",{cache:"no-store"}),room=await res.json();
  if(!res.ok||!room.testMode)throw Error("Откройте приложение с параметром --test-mode.");
- const tv=screen("ТЕЛЕВИЗОР · 1920 × 1080","/",1920,1080);
+ const tv=screen("ТЕЛЕВИЗОР · 1920 × 1080","/?lobby=1",1920,1080);
  const phones=document.createElement("div");phones.className="phones";
  for(let i=1;i<=5;i++)phones.append(screen("ПУЛЬТ "+i+" · 390 × 844","http://127.0.0.1:"+room.testPorts[(i-1)%2]+"/join?room="+encodeURIComponent(room.code)+"&slot="+i,390,844));
  stand.append(tv,phones);status.textContent="Комната "+room.code+" · Подключите пять игроков по одному. Обычная игра работает независимо.";
