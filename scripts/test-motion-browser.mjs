@@ -37,18 +37,18 @@ try{
  assert.equal(await tv.locator(".contestant").first().evaluate(el=>el===window.firstPlayer),true);
  await tv.waitForTimeout(550);await tv.screenshot({path:path.join(out,"02-lobby.png")});
  const phone=await page(390,844);await phone.addInitScript(token=>sessionStorage.setItem("video-player",token),p1.token);await phone.goto(base+"/join?room="+b.code);await phone.locator(".wait").waitFor();
- await tv.locator("#start").click();await tv.locator(".intro").waitFor();await tv.locator("#next").click();await tv.locator(".question:not(.reveal)").waitFor();
- await tv.waitForFunction(()=>window.motionEvents.some(e=>e.name==="vl-option-in"));await phone.locator(".phone-question").waitFor();
+ await tv.locator("#start").click();await tv.locator(".intro").waitFor();await tv.waitForTimeout(1250);const introLayer=await tv.locator(".scene-paper i").first().evaluate(e=>getComputedStyle(e).transform);const introBackground=await tv.locator(".studio").evaluate(e=>getComputedStyle(e,"::before").transform);await tv.locator("#next").click();await tv.locator(".question:not(.reveal)").waitFor();
+ await tv.waitForFunction(()=>window.motionEvents.some(e=>e.name==="vl-option-in"));await tv.waitForFunction(()=>window.motionEvents.some(e=>e.name==="vl-paper-in"));assert.equal(await tv.locator(".studio").getAttribute("data-set"),"choice");await tv.waitForTimeout(1250);const questionLayer=await tv.locator(".scene-paper i").first().evaluate(e=>getComputedStyle(e).transform);assert.notEqual(questionLayer,introLayer,"Декорации перестраиваются при смене сцены");assert.notEqual(await tv.locator(".studio").evaluate(e=>getComputedStyle(e,"::before").transform),introBackground,"Большой фон меняет композицию");await phone.locator(".phone-question").waitFor();
  await tv.locator(".question").evaluate(el=>window.unchangedQuestion=el);
  await tv.waitForTimeout(700);const count=await tv.evaluate(()=>window.motionEvents.filter(e=>e.name==="vl-option-in").length);
  await phone.locator("[data-opt]").first().click();await phone.getByRole("heading",{name:"Ответ принят"}).waitFor();await tv.waitForFunction(()=>document.querySelector("#answerCount")?.textContent.includes("1 / 2"));
- assert.equal(await tv.locator(".question").evaluate(el=>el===window.unchangedQuestion),true);
+ assert.equal(await tv.locator(".question").evaluate(el=>el===window.unchangedQuestion),true);assert.equal(await tv.locator(".scene-paper i").first().evaluate(e=>getComputedStyle(e).transform),questionLayer,"Ответ игрока не сдвигает фон");
  assert.equal(await tv.evaluate(()=>window.motionEvents.filter(e=>e.name==="vl-option-in").length),count);
  await phone.waitForFunction(()=>window.motionEvents.some(e=>e.name==="vl-phone-in"));
  const view=await new Promise((resolve,reject)=>fetch(base+"/api/events?token="+b.hostToken).then(async r=>{const rd=r.body.getReader(),dec=new TextDecoder();let t="";while(!t.includes("\n\n"))t+=dec.decode((await rd.read()).value,{stream:true});await rd.cancel();resolve(JSON.parse(t.split("\n")[0].replace(/^data: /,"")))}).catch(reject));
  await request("/api/action",{type:"answer",roundId:view.roundId,value:0},p2.token);await tv.locator(".question.reveal").waitFor();await tv.waitForFunction(()=>window.motionEvents.some(e=>e.name==="vl-reveal"));
- await tv.waitForTimeout(650);assert.ok(await tv.locator(".question.reveal").isVisible(),"Разбор не должен переключаться автоматически");
+ await tv.waitForTimeout(1250);assert.notEqual(await tv.locator(".scene-paper i").first().evaluate(e=>getComputedStyle(e).transform),questionLayer,"Раскрытие перестраивает декорации");assert.ok(await tv.locator(".question.reveal").isVisible(),"Разбор не должен переключаться автоматически");
  await tv.screenshot({path:path.join(out,"03-reveal.png")});await tv.locator("#next").click();await tv.locator(".final").waitFor();await tv.waitForTimeout(600);await tv.screenshot({path:path.join(out,"04-final.png")});
- const reduced=await page(1366,768,"reduce");await reduced.goto(base);await reduced.locator(".final").waitFor();await reduced.waitForTimeout(400);assert.equal(await reduced.evaluate(()=>window.motionEvents.length),0);
+ const reduced=await page(1366,768,"reduce");await reduced.goto(base);await reduced.locator(".final").waitFor();await reduced.waitForTimeout(400);assert.equal(await reduced.locator(".scene-paper i").first().evaluate(e=>getComputedStyle(e).transitionDuration),"0s");assert.equal(await reduced.evaluate(()=>window.motionEvents.length),0);
  assert.deepEqual(errors,[]);console.log("Динамика: меню, выбор и настройки, FLIP игроков, вопрос, пульт, раскрытие и финал. Ручное продолжение, отсутствие повтора, reduced motion — проверено.");
 }finally{await browser?.close();server.kill();await rm(data,{recursive:true,force:true})}

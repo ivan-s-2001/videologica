@@ -1,7 +1,7 @@
 name: Сборка приложения для Windows
 on:
   push:
-    branches: [main, design/television-identity]
+    branches: [main, design/television-identity, design/scenography]
   pull_request:
   workflow_dispatch:
 permissions:

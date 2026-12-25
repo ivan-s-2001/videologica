@@ -86,3 +86,55 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
  @keyframes vl-result-slip{from{opacity:0;transform:translateY(.65cqw)}to{opacity:1;transform:translateY(0)}}
  html[data-motion=off] .studio .player-answer{animation:none!important}
 }
+
+/* Режиссура декораций: два постоянных слоя за сценой перемещаются между
+   фазами и типами заданий. Текст и размеры элементов не зависят от движения. */
+.tv .studio{--set-a:translate(0,0) rotate(-13deg);--set-b:translate(0,0) rotate(-28deg);--paper-a:translate(-5cqw,1cqw) rotate(-8deg);--paper-b:translate(5cqw,1cqw) rotate(10deg)}
+.tv .studio:not([data-phase=lobby])::before{transform:var(--set-a)}
+.tv .studio:not([data-phase=lobby])::after{transform:var(--set-b)}
+.tv .studio[data-set=intro]{--set-a:translate(-11cqw,-5cqw) rotate(-32deg) scale(1.13);--set-b:translate(13cqw,6cqw) rotate(-7deg);--paper-a:translate(8cqw,-9cqw) rotate(17deg);--paper-b:translate(-6cqw,-11cqw) rotate(-17deg)}
+.tv .studio[data-set=choice],.tv .studio[data-set=multiple],.tv .studio[data-set=boolean]{--set-a:translate(2cqw,1cqw) rotate(-13deg);--set-b:translate(-1cqw,-1cqw) rotate(-28deg);--paper-a:translate(-9cqw,3cqw) rotate(-12deg);--paper-b:translate(5cqw,1cqw) rotate(13deg)}
+.tv .studio:is([data-set=match],[data-set=order],[data-set=fill]){--set-a:translate(-8cqw,7cqw) rotate(-1deg);--set-b:translate(5cqw,-1cqw) rotate(-41deg);--paper-a:translate(-4cqw,8cqw) rotate(-21deg);--paper-b:translate(9cqw,-1cqw) rotate(25deg)}
+.tv .studio:is([data-set=number],[data-set=text],[data-set=creative],[data-set=creative-ready],[data-set=creative-vote]){--set-a:translate(6cqw,-8cqw) rotate(-24deg);--set-b:translate(15cqw,-4cqw) rotate(-12deg);--paper-a:translate(-6cqw,-8cqw) rotate(22deg);--paper-b:translate(3cqw,11cqw) rotate(-7deg)}
+.tv .studio:is([data-set=hotspot],[data-set=rating],[data-set=poll]){--set-a:translate(-7cqw,4cqw) rotate(5deg);--set-b:translate(7cqw,12cqw) rotate(-33deg);--paper-a:translate(-10cqw,7cqw) rotate(-25deg);--paper-b:translate(4cqw,-5cqw) rotate(20deg)}
+.tv .studio[data-phase=question][data-round-tone="1"]{--set-a:translate(3cqw,3cqw) rotate(-20deg);--set-b:translate(-6cqw,4cqw) rotate(-16deg)}
+.tv .studio[data-phase=question][data-round-tone="2"]{--set-a:translate(-3cqw,-3cqw) rotate(-7deg);--set-b:translate(4cqw,0) rotate(-38deg)}
+.tv .studio[data-set=reveal]{--set-a:translate(-8cqw,-10cqw) rotate(12deg) scale(1.09);--set-b:translate(11cqw,10cqw) rotate(-45deg);--paper-a:translate(4cqw,-7cqw) rotate(7deg);--paper-b:translate(-9cqw,8cqw) rotate(-13deg)}
+.tv .studio[data-set=details]{--set-a:translate(10cqw,-4cqw) rotate(-33deg);--set-b:translate(8cqw,-8cqw) rotate(3deg);--paper-a:translate(-9cqw,10cqw) rotate(25deg);--paper-b:translate(7cqw,-11cqw) rotate(-16deg)}
+.tv .studio[data-set=final]{--set-a:translate(-15cqw,-20cqw) rotate(-8deg) scale(1.3);--set-b:translate(12cqw,10cqw) rotate(14deg);--paper-a:translate(5cqw,-5cqw) rotate(21deg);--paper-b:translate(-8cqw,-7cqw) rotate(-21deg)}
+.tv .studio[data-set=games]{--paper-a:translate(8cqw,4cqw) rotate(12deg);--paper-b:translate(-5cqw,5cqw) rotate(-16deg)}
+.tv .studio[data-set=settings]{--paper-a:translate(-6cqw,8cqw) rotate(28deg);--paper-b:translate(-7cqw,-6cqw) rotate(-3deg)}
+.tv .studio[data-set=lobby]{--paper-a:translate(4cqw,-8cqw) rotate(-19deg);--paper-b:translate(4cqw,0) rotate(24deg)}
+.tv .scene-paper{inset:0;position:absolute;pointer-events:none;overflow:hidden;z-index:0}
+.tv .scene-paper i{position:absolute;display:block;width:27cqw;height:62cqw;left:-24cqw;top:-7cqw;background:var(--theme-shape-b);opacity:.37;transform:var(--paper-a);clip-path:polygon(0 0,95% 0,98% 17%,96% 31%,100% 51%,97% 68%,99% 86%,95% 100%,0 100%)}
+.tv .scene-paper i+i{left:auto;top:auto;right:-21cqw;bottom:-16cqw;width:31cqw;height:42cqw;background:var(--theme-shape-a);opacity:.4;transform:var(--paper-b);clip-path:polygon(0 5%,21% 0,39% 2%,56% 0,74% 3%,100% 0,100% 100%,0 100%)}
+.tv .studio[data-phase=lobby] .scene-paper i{opacity:.13}
+.tv .studio[data-phase=lobby] .scene-paper i+i{opacity:.17}
+@media(prefers-reduced-motion:no-preference){
+ .tv .studio::before,.tv .studio::after{transition:transform 1.05s cubic-bezier(.22,.82,.22,1),background-color .65s ease,border-radius .9s ease,width .9s ease,height .9s ease,inset .9s ease}
+ .tv .scene-paper i{transition:transform 1.1s cubic-bezier(.18,.8,.2,1),opacity .65s ease,background-color .7s ease}
+ .tv .theme-decor i{transition:transform .9s var(--vl-motion-ease),opacity .65s ease,inset .9s ease}
+ .tv .studio[data-set=intro] .theme-decor i{transform:rotate(12deg) translate(2cqw,-1cqw)}
+ .tv .studio[data-set=reveal] .theme-decor i{transform:rotate(-28deg) translate(-1cqw,3cqw)}
+ .tv .studio[data-set=final] .theme-decor i{transform:rotate(28deg) translate(3cqw,-2cqw)}
+ .tv .studio[data-motion=scene] .led>section{animation:vl-set-in .62s cubic-bezier(.2,.8,.2,1) both}
+ .tv .studio[data-motion=scene] .question:not(.reveal) .tv-option{animation-duration:.46s}
+ .tv .studio[data-motion=scene] .question:not(.reveal) .tv-option::before,.tv .studio[data-motion=scene] .question:not(.reveal) .picture-option::before{animation:vl-paper-in .48s cubic-bezier(.18,.8,.23,1) both;transform-origin:20% 50%}
+ .tv .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(even)::before{animation-name:vl-paper-in-reverse;transform-origin:80% 50%}
+ .tv .studio[data-motion=scene] .question.reveal :is(.answer-hero,.tv-option.correct)::before{animation:vl-paper-in .58s cubic-bezier(.18,.8,.23,1) both}
+ .tv .studio[data-motion=scene] .result-card{animation:vl-result-card .58s cubic-bezier(.18,.8,.23,1) both}
+ .tv .studio[data-motion=scene] .result-card:nth-child(even){animation-name:vl-result-card-right;animation-delay:.06s}
+ .tv .studio[data-motion=scene] .result-card:nth-child(n+3){animation-delay:.12s}
+ .tv .studio[data-motion=scene] .result-card:nth-child(n+5){animation-delay:.20s}
+ .tv .studio[data-motion=scene] .intro .intro-print{animation:vl-prop-turn .7s var(--vl-motion-ease) both}
+ .tv .studio[data-motion=scene] .intro .intro-print:nth-child(2){animation-delay:.1s}
+ .tv .studio[data-motion=scene] .intro .intro-print:nth-child(3){animation-delay:.19s}
+ .tv .studio[data-motion=scene] .question:not(.reveal) .creative-note,.tv .studio[data-motion=scene] .question:not(.reveal) .match-column,.tv .studio[data-motion=scene] .question:not(.reveal) .fill-stage,.tv .studio[data-motion=scene] .question:not(.reveal) .spot-stage,.tv .studio[data-motion=scene] .question:not(.reveal) .rating-stage,.tv .studio[data-motion=scene] .question:not(.reveal) .poll-stage{animation:vl-result-card .54s .07s var(--vl-motion-ease) both}
+ .tv .studio[data-motion=scene] .question:not(.reveal) .match-column:nth-child(even){animation-name:vl-result-card-right}
+ @keyframes vl-set-in{0%{opacity:0;translate:0 1.8cqw;scale:.99}100%{opacity:1;translate:0 0;scale:1}}
+ @keyframes vl-paper-in{0%{opacity:0;transform:translate(-4cqw,1.8cqw) rotate(-5deg) scaleX(.88)}65%{opacity:1;transform:translate(.35cqw,-.1cqw) rotate(.6deg) scaleX(1.015)}100%{opacity:1;transform:none}}
+ @keyframes vl-paper-in-reverse{0%{opacity:0;transform:translate(4cqw,-1.2cqw) rotate(5deg) scaleX(.88)}65%{opacity:1;transform:translate(-.35cqw,.1cqw) rotate(-.6deg) scaleX(1.015)}100%{opacity:1;transform:none}}
+ @keyframes vl-result-card{from{opacity:0;translate:-2.1cqw .65cqw;rotate:-1.6deg}to{opacity:1;translate:0 0;rotate:0deg}}
+ @keyframes vl-result-card-right{from{opacity:0;translate:2.1cqw .65cqw;rotate:1.6deg}to{opacity:1;translate:0 0;rotate:0deg}}
+ @keyframes vl-prop-turn{from{opacity:0;translate:0 4cqw;rotate:-13deg;scale:.78}70%{opacity:1;rotate:3deg;scale:1.03}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}
+}

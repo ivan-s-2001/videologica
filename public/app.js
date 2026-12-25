@@ -224,9 +224,9 @@ function hostContent(){
  return `<section class="question ${promptClass}" data-input="${q.input}"><div class="question-top"><div class="round-caption"><span class="eyebrow">${q.input==="creative"?"Творческий конкурс":esc(state.modeTitle)}</span><strong class="round-points">${q.input==="poll"?"Опрос":q.input==="rating"?"Оценка":q.input==="creative"&&state.players.length<3?"Конкурс":q.points}<small>${["poll","rating"].includes(q.input)||q.input==="creative"&&state.players.length<3?"без очков":q.input==="creative"?"за голос":"очков"}</small></strong></div><div class="broadcast-counter"><small>${state.number} / ${state.total}</small><span class="timer" id="timer">${timerText()}</span><div class="countdown-track" aria-hidden="true"><i id="countdownBar"></i></div></div></div><div class="challenge-scene"><h1>${esc(q.prompt)}</h1>${challengeBody(q)}</div><div class="question-footer" id="answerCount">${state.players.filter(p=>p.done).length} / ${state.players.length} ответили</div></section>`
 }
 // Only the changed contestant is replaced. A response never restarts everyone else's motion.
-function patchRoster(nextRoster=null){
+function patchRoster(nextRoster=null,priorPositions=null){
  const roster=$(".roster");if(!roster)return;warmCast();
- const oldPositions=new Map([...roster.querySelectorAll(".contestant")].map(el=>[el.dataset.player,el.getBoundingClientRect()]));
+ const oldPositions=priorPositions??new Map([...roster.querySelectorAll(".contestant")].map(el=>[el.dataset.player,el.getBoundingClientRect()]));
  if(!nextRoster){const parsed=document.createElement("template");parsed.innerHTML=scoreboard(state.phase==="reveal");nextRoster=parsed.content.firstElementChild}
  const byId=new Map([...roster.children].map(node=>[node.dataset.player,node]));
  roster.style.cssText=nextRoster.style.cssText;roster.className=nextRoster.className;
@@ -237,22 +237,24 @@ function patchRoster(nextRoster=null){
   if(roster.children[i]!==current)roster.insertBefore(current,roster.children[i]??null);
  });
  for(const orphan of byId.values())orphan.remove();
- if(!previewMode&&state.phase==="lobby"&&hostMenuView==="lobby"){
+ if(!previewMode&&(priorPositions||state.phase==="lobby"&&hostMenuView==="lobby")){
   for(const el of roster.querySelectorAll(".contestant")){const prior=oldPositions.get(el.dataset.player),next=el.getBoundingClientRect();if(prior)animateMove(el,prior,next);else animateArrival(el)}
  }
 }
 function renderHost(){
  const sceneKey=state.phase==="lobby"?"menu:"+hostMenuView:state.phase+":"+state.roundId+":"+(state.phase==="reveal"?revealPage:"");
  const motion=lastHostScene!==sceneKey?"scene":"update";lastHostScene=sceneKey;warmCast();
- app.className="tv";const markup=`<div class="studio" data-phase="${esc(state.phase)}" data-screen="${state.phase==="lobby"?hostMenuView:"game"}" data-motion="${motion}" data-theme="${state.phase==="lobby"?esc(currentTheme()):esc(state.theme)}"><div class="theme-decor" aria-hidden="true"><i></i><i></i></div><header class="show-header"><div class="brand"><img src="./assets/logo.svg" alt=""><b>ВИДЕОЛОГИКА</b></div><div class="show-title">${state.phase!=="lobby"?esc(state.title):""}</div><div class="header-end"><span>${state.phase!=="lobby"?state.code:""}</span>${state.phase!=="lobby"&&state.phase!=="final"?'<button aria-label="Остановить игру" id="abort">×</button>':""}${state.phase!=="lobby"?soundButton()+musicButton():""}<button aria-label="На весь экран" id="full"><svg class="vl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button></div></header><div class="led">${hostContent()}</div>${state.phase!=="final"?scoreboard(state.phase==="reveal"):""}${notice?`<div class="toast">${esc(notice)}</div>`:""}</div>`;
+ const roundTone=String((state.number??0)%3);const setDesign=state.phase==="lobby"?hostMenuView:state.phase==="reveal"&&revealPage==="details"?"details":state.phase==="question"?state.question?.input??"question":state.phase;
+ app.className="tv";const markup=`<div class="studio" data-phase="${esc(state.phase)}" data-screen="${state.phase==="lobby"?hostMenuView:"game"}" data-motion="${motion}" data-set="${esc(setDesign)}" data-round-tone="${roundTone}" data-theme="${state.phase==="lobby"?esc(currentTheme()):esc(state.theme)}"><div class="scene-paper" aria-hidden="true"><i></i><i></i></div><div class="theme-decor" aria-hidden="true"><i></i><i></i></div><header class="show-header"><div class="brand"><img src="./assets/logo.svg" alt=""><b>ВИДЕОЛОГИКА</b></div><div class="show-title">${state.phase!=="lobby"?esc(state.title):""}</div><div class="header-end"><span>${state.phase!=="lobby"?state.code:""}</span>${state.phase!=="lobby"&&state.phase!=="final"?'<button aria-label="Остановить игру" id="abort">×</button>':""}${state.phase!=="lobby"?soundButton()+musicButton():""}<button aria-label="На весь экран" id="full"><svg class="vl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button></div></header><div class="led">${hostContent()}</div>${state.phase!=="final"?scoreboard(state.phase==="reveal"):""}${notice?`<div class="toast">${esc(notice)}</div>`:""}</div>`;
  const incoming=document.createElement("template");incoming.innerHTML=markup;const fresh=incoming.content.firstElementChild,studio=$(".studio");
  // Keep the stage's background and cast layer alive between phases.
  if(!studio){app.replaceChildren(fresh)}else{
-  studio.dataset.phase=fresh.dataset.phase;studio.dataset.theme=fresh.dataset.theme;studio.dataset.screen=fresh.dataset.screen;studio.dataset.motion=fresh.dataset.motion;
+  const priorPositions=motion==="scene"?new Map([...studio.querySelectorAll(".roster .contestant")].map(el=>[el.dataset.player,el.getBoundingClientRect()])):null;
+  studio.dataset.phase=fresh.dataset.phase;studio.dataset.theme=fresh.dataset.theme;studio.dataset.screen=fresh.dataset.screen;studio.dataset.motion=fresh.dataset.motion;studio.dataset.set=fresh.dataset.set;studio.dataset.roundTone=fresh.dataset.roundTone;
   studio.querySelector(".show-header").replaceWith(fresh.querySelector(".show-header"));
   studio.querySelector(".led").replaceChildren(...fresh.querySelector(".led").childNodes);
   const nextRoster=fresh.querySelector(".roster"),oldRoster=studio.querySelector(".roster");
-  if(nextRoster&&oldRoster)patchRoster(nextRoster);else if(nextRoster)studio.append(nextRoster);else oldRoster?.remove();
+  if(nextRoster&&oldRoster)patchRoster(nextRoster,priorPositions);else if(nextRoster)studio.append(nextRoster);else oldRoster?.remove();
   studio.querySelector(".toast")?.remove();const toast=fresh.querySelector(".toast");if(toast)studio.append(toast);
  }
  wireCluePages();
