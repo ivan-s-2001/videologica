@@ -270,3 +270,6 @@
 .tv .question.reveal .answer-hero.numeric>strong,
 .tv .question.reveal.reveal-split .answer-hero.numeric>strong{line-height:1.45}
 .tv .question:not(.reveal) .rating-tick:nth-child(n+4) strong:before{background:#fffaf0}
+.tv .music-dialog .music-scene{display:grid;gap:7px;margin-top:16px;font-weight:650;font-size:15px}
+.tv .music-dialog .music-scene select{width:100%;padding:12px 10px;border-radius:8px;color:#17252f;background:#e8e4d7}
+.tv .music-dialog .music-now{font-size:13px;font-weight:650;color:#385d49;margin-top:14px;overflow-wrap:anywhere}

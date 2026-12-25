@@ -1,0 +1,22 @@
+Kenney — Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+https://kenney.nl/
+Source attribution, PartyGame by jaagupku:
+https://github.com/jaagupku/partygame/blob/ac2536c0b4503ef808efbb02e8be42323deb854a/ATTRIBUTIONS.md
+Source commit ac2536c0b4503ef808efbb02e8be42323deb854a.
+The attributed Kenney-derived effects used here were obtained from the explicitly listed files in frontend/src/lib/assets/sounds (WAV files converted to OGG, no music):
+step-open.ogg 106118c380a40b890f51fde97bd9467f392cf037
+step-closed.wav fd9313ebd514fd44487264cfbec515e6c25c9528
+submission-received.ogg 0f81a639ca63328d5c065b27d4000cbabc22065d
+answer-reveal.wav 26b8f831106d5dd751ad674402621c713cedd523
+buzzer.ogg 5db395bbc6c92f0f3af84c0778623c5333b27d55
+buzzer-armed.wav 1893593c37a1e179b1e848a0cfdd53240cf75b5d
+timer-warning.wav ce828e80a39b264fc15459b7cc15a23b1c8ea90b
+scoreboard-shown.ogg 1d45f5fa830ffc9be27b54cac57b70a68b5b0686
+
+Applause #1 (#1765), Joseph Sardin, BigSoundBank, CC0
+https://bigsoundbank.com/applause-1-s1765.html
+https://bigsoundbank.com/UPLOAD/ogg/1765.ogg?v=d
+Isolated indoor applause recording; trim to 4.5 seconds and fade out.
+SHA-256 original OGG: 264b651abcd72eb46443607b85e72c2a8919220a7bd75ab7bd2394bede72f333
+SHA-256 bundled excerpt: 7a3636821972df8d686f6da2ddf6c65a1f3278374a704ad784aca9d0c2de9fcc

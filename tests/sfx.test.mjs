@@ -5,12 +5,12 @@ test('эффекты: без автозапуска, без дублирован
  let now=0,made=[],played=[],paused=[];
  const audio=new StageAudio(src=>{made.push(src);return {play(){played.push(src);return Promise.resolve()},pause(){paused.push(src)},currentTime:0}},()=>now);
  audio.play('question');assert.equal(made.length,0);assert.equal(played.length,0);
- audio.setEnabled(true);assert.equal(made.length,9);assert.match(played.at(-1),/click1\.ogg$/);
+ audio.setEnabled(true);assert.equal(made.length,11);assert.match(played.at(-1),/click1\.ogg$/);
  audio.play('ready');audio.play('ready');assert.equal(played.length,2);
  now=170;audio.play('ready');assert.equal(played.length,3);
- audio.play('reveal');assert.match(played.at(-1),/switch5\.ogg$/);
+ audio.play('reveal');assert.match(played.at(-1),/party-answer-reveal\.ogg$/);
  audio.setEnabled(false);assert(paused.length>=5);audio.play('final');assert.equal(played.length,4);
- audio.setEnabled(true);assert.equal(made.length,9);assert.equal(played.length,5);
+ audio.setEnabled(true);assert.equal(made.length,11);assert.equal(played.length,5);
 });
 test('события: звук только при реальной смене фазы, подключении или принятом ответе',()=>{
  const state=(phase,roundId='a',players=[])=>({phase,roundId,players});
@@ -25,4 +25,12 @@ test('события: звук только при реальной смене �
  assert.equal(cueFor(state('reveal'),state('final')),'final');
 });
 
-test('предупреждение таймера звучит только по разу на последние пять секунд и отдельную фазу',()=>{let played=[];const a=new StageAudio(src=>({play(){played.push(src);return Promise.resolve()},pause(){},currentTime:0}));a.setEnabled(true);for(let n=6;n>=0;n--){for(let i=0;i<5;i++)a.countdown('round','question',n)}assert.equal(played.filter(x=>x.endsWith('tick_001.ogg')).length,5);a.countdown('round','creative-vote',5);a.countdown('round','creative-vote',5);assert.equal(played.filter(x=>x.endsWith('tick_001.ogg')).length,6);a.countdown('new','question',5,false);assert.equal(played.filter(x=>x.endsWith('tick_001.ogg')).length,6);});
+test('предупреждение таймера звучит только по разу на последние пять секунд и отдельную фазу',()=>{let played=[];const a=new StageAudio(src=>({play(){played.push(src);return Promise.resolve()},pause(){},currentTime:0}));a.setEnabled(true);for(let n=6;n>=0;n--){for(let i=0;i<5;i++)a.countdown('round','question',n)}assert.equal(played.filter(x=>x.endsWith('party-timer-warning.ogg')).length,5);a.countdown('round','creative-vote',5);a.countdown('round','creative-vote',5);assert.equal(played.filter(x=>x.endsWith('party-timer-warning.ogg')).length,6);a.countdown('new','question',5,false);assert.equal(played.filter(x=>x.endsWith('party-timer-warning.ogg')).length,6);});
+
+test("раскрытие и финал звучат по ситуации",()=>{
+ const prior={phase:"question",roundId:"r",players:[]};
+ const next={phase:"reveal",roundId:"r",question:{input:"choice"},players:[{result:{answer:0,correct:false}}]};
+ assert.equal(cueFor(prior,next),"miss");
+ assert.equal(cueFor(prior,{...next,players:[{result:{answer:1,correct:true}}]}),"reveal");
+ assert.equal(cueFor(prior,{...next,question:{input:"poll"}}),"neutral");
+});
