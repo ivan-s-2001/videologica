@@ -1,0 +1,79 @@
+/* One dramatic rhythm for the whole application. Only opacity/transform move; reflows stay immediate. */
+:root{--vl-motion-tap:150ms;--vl-motion-scene:420ms;--vl-motion-hero:520ms;--vl-motion-reveal:490ms;--vl-motion-ease:cubic-bezier(.18,.76,.22,1)}
+@media(prefers-reduced-motion:no-preference){
+ .studio{transition:background-color var(--vl-motion-scene) var(--vl-motion-ease)}
+ .studio::before,.studio::after{transition:background-color var(--vl-motion-scene) var(--vl-motion-ease),border-radius var(--vl-motion-scene) var(--vl-motion-ease),transform var(--vl-motion-scene) var(--vl-motion-ease)}
+ .studio .roster::before{transition:background-color var(--vl-motion-scene) var(--vl-motion-ease)}
+ .studio[data-motion=scene] .led>section{animation:vl-scene-in var(--vl-motion-scene) var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .home-copy .eyebrow{animation:vl-rise .36s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .home-copy h1{animation:vl-hero-title var(--vl-motion-hero) var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .home-actions>*{animation:vl-rise .4s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .home-actions>*:nth-child(1){animation-delay:.06s}
+ .studio[data-motion=scene] .home-actions>*:nth-child(2){animation-delay:.11s}
+ .studio[data-motion=scene] .home-actions>*:nth-child(3){animation-delay:.16s}
+ .studio[data-motion=scene] .home-actions>*:nth-child(4){animation-delay:.21s}
+ .studio[data-motion=scene] .home-connected{animation:vl-rise .36s .22s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .home-hero{animation:vl-hero-in .58s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .hero-two{animation-delay:.07s}
+ .studio[data-motion=scene] .hero-three{animation-delay:.13s}
+ .studio[data-motion=scene] .home-caption{animation:vl-rise .42s .17s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .game-choice:nth-child(-n+6){animation:vl-rise .35s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .game-choice:nth-child(2){animation-delay:.05s}
+ .studio[data-motion=scene] .game-choice:nth-child(3){animation-delay:.10s}
+ .studio[data-motion=scene] .game-choice:nth-child(4){animation-delay:.15s}
+ .studio[data-motion=scene] .game-choice:nth-child(5){animation-delay:.18s}
+ .studio[data-motion=scene] .game-choice:nth-child(6){animation-delay:.21s}
+ .studio[data-motion=scene] .launch-settings h1,.studio[data-motion=scene] .game-select-head h1{animation:vl-hero-title .42s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .setting-group{animation:vl-rise .38s .06s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .setting-group:nth-child(2){animation-delay:.13s}
+ .studio[data-motion=scene] .lobby-center .join-board .qr,.studio[data-motion=scene] .lobby-center .qr-placeholder{animation:vl-prop-in var(--vl-motion-hero) var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .lobby-center .roomcode{animation:vl-rise .36s .1s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .lobby-center .lobby-copy h1{animation:vl-hero-title .46s .04s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .lobby-center .lobby-copy .primary{animation:vl-rise .38s .13s var(--vl-motion-ease) both}
+ .studio[data-screen=lobby] .live-dot{animation:vl-live 2.8s ease-in-out infinite}
+ .studio[data-motion=scene] .intro .intro-print{animation:vl-prop-in var(--vl-motion-hero) var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .intro .intro-print:nth-child(2){animation-delay:.11s}
+ .studio[data-motion=scene] .intro .intro-print:nth-child(3){animation-delay:.17s}
+ .studio[data-motion=scene] .question:not(.reveal) .challenge-scene>h1{animation:vl-title-in .4s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .question:not(.reveal) .challenge-art,.studio[data-motion=scene] .question:not(.reveal) .picture-art{animation:vl-prop-in .46s .05s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .question:not(.reveal) .answer-field:has(.tv-option){animation:none}
+ .studio[data-motion=scene] .question:not(.reveal) .tv-option,.studio[data-motion=scene] .question:not(.reveal) .picture-option{animation:vl-option-in .34s var(--vl-motion-ease) both;animation-delay:.065s}
+ .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(2){animation-delay:.105s}
+ .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(3){animation-delay:.145s}
+ .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(4){animation-delay:.185s}
+ .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(5){animation-delay:.215s}
+ .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(6){animation-delay:.245s}
+ .studio[data-motion=scene] .question.reveal :is(.correct,.answer-hero,.rating-average,.creative-winner){animation:vl-reveal var(--vl-motion-reveal) var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .reveal-answer-row>div{animation:vl-rise .32s .09s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .final-heading,.studio[data-motion=scene] .final h1{animation:vl-hero-title .48s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .final .rank{animation:vl-rise .38s .08s var(--vl-motion-ease) both}
+ .studio[data-motion=scene] .final .rank.winner{animation:vl-reveal .6s .12s var(--vl-motion-ease) both}
+ .studio .countdown-track i{transition:transform 105ms linear,background-color .2s ease}
+ .studio .timer{transition:background-color .2s ease,color .2s ease;font-variant-numeric:tabular-nums}
+ .studio .game-choice,.studio .theme-option,.studio .setting-action,.studio .menu-action,.studio button.primary,.studio .launch-back,.phone .phone-option,.phone button.primary,.avatar-option,.avatar-swatch,.avatar-rail-nav button,.avatar-choice{
+  transition:background-color var(--vl-motion-tap) ease,border-color var(--vl-motion-tap) ease,outline-color var(--vl-motion-tap) ease,opacity var(--vl-motion-tap) ease,scale var(--vl-motion-tap) var(--vl-motion-ease)
+ }
+ :is(.studio button,.phone button,.avatar-option,.avatar-swatch):active:not(:disabled){scale:.98}
+ #app.phone[data-motion=scene] .phone-body{animation:vl-phone-in .36s var(--vl-motion-ease) both}
+ #app.join-phone[data-motion=scene] #joinForm{animation:vl-phone-in .4s var(--vl-motion-ease) both}
+ #app.phone[data-motion=scene] .wait .puppet{animation:vl-hero-in .42s var(--vl-motion-ease) both}
+ #app.phone[data-motion=scene] .phone-options .phone-option:nth-child(-n+6){animation:vl-phone-in .3s .04s var(--vl-motion-ease) both}
+ :is(.avatar-dialog,.scenario-dialog,.music-dialog,.modal)[open]{animation:vl-dialog-in .29s var(--vl-motion-ease) both}
+ :is(.avatar-dialog,.scenario-dialog,.music-dialog,.modal)[open]::backdrop{animation:vl-backdrop .22s ease-out both}
+ @keyframes vl-scene-in{from{opacity:.52;translate:0 .28cqw}to{opacity:1;translate:0 0}}
+ @keyframes vl-rise{from{opacity:0;translate:0 .72cqw}to{opacity:1;translate:0 0}}
+ @keyframes vl-title-in{from{opacity:.12;translate:0 -.48cqw}to{opacity:1;translate:0 0}}
+ @keyframes vl-hero-title{from{opacity:0;translate:0 .9cqw;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+ @keyframes vl-hero-in{from{opacity:0;translate:0 .9cqw;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+ @keyframes vl-prop-in{from{opacity:.14;scale:.94}to{opacity:1;scale:1}}
+ @keyframes vl-option-in{from{opacity:.1;translate:.65cqw 0}to{opacity:1;translate:0 0}}
+ @keyframes vl-reveal{0%{opacity:.72;scale:.98}55%{opacity:1;scale:1.027}100%{opacity:1;scale:1}}
+ @keyframes vl-phone-in{from{opacity:.2;translate:0 8px}to{opacity:1;translate:0 0}}
+ @keyframes vl-dialog-in{from{opacity:0;translate:0 7px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+ @keyframes vl-backdrop{from{opacity:0}to{opacity:1}}
+ @keyframes vl-live{0%,100%{opacity:1}50%{opacity:.62}}
+}
+/* Updating a form, option, timer or theme is not a new scene. Never replay its entrance. */
+.studio[data-motion=update] .led>section,.studio[data-motion=update] .led>section *,.studio[data-motion=update] .led>section *::before,.studio[data-motion=update] .led>section *::after,#app.phone[data-motion=update] .phone-body,#app.phone[data-motion=update] .phone-body *{animation:none!important}
+html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

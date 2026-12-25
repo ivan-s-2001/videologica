@@ -1,6 +1,6 @@
 {
   "name": "videologica",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "private": true,
   "type": "module",
   "scripts": {
@@ -22,7 +22,8 @@
     "build:server-exe": "node scripts/build-sea.mjs",
     "test:server-exe": "node scripts/smoke-exe.mjs",
     "test:scenarios": "node scripts/test-scenarios-browser.mjs",
-    "test:themes": "node scripts/test-themes-browser.mjs"
+    "test:themes": "node scripts/test-themes-browser.mjs",
+    "test:motion": "node scripts/test-motion-browser.mjs"
   },
   "dependencies": {
     "@dicebear/core": "9.4.3",

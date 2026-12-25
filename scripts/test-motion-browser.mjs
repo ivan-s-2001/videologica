@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+import {spawn} from "node:child_process";
+import {mkdtemp,mkdir,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import path from "node:path";
+const data=await mkdtemp(path.join(tmpdir(),"vl-motion-")),out=path.resolve("dist/motion");await mkdir(out,{recursive:true});
+const server=spawn(process.execPath,["src/server.mjs","--port=0","--no-open"],{env:{...process.env,VIDEOLOGICA_DATA:data},stdio:["ignore","pipe","pipe"]});
+let browser;
+try{
+ const base=await new Promise((resolve,reject)=>{let buf="";const timer=setTimeout(()=>reject(Error("Сервер не запустился")),10000);server.stdout.on("data",c=>{buf+=c;const m=buf.match(/ТВ: (http:\/\/127\.0\.0\.1:\d+)/);if(m){clearTimeout(timer);resolve(m[1])}});server.once("exit",()=>reject(Error("Сервер завершился")))});
+ const request=async(url,body,credential)=>{const r=await fetch(base+url,{method:body?"POST":"GET",headers:{...(body?{"Content-Type":"application/json"}:{}),...(credential?{Authorization:"Bearer "+credential}:{})},body:body?JSON.stringify(body):undefined});assert.ok(r.ok,url);return r.json()};
+ const b=await request("/api/bootstrap"),pack={version:1,id:"motion-demo",title:"Проверка анимаций",theme:"studio",items:[{id:"one",mode:"logic",input:"choice",prompt:"Что объединяет эти картинки?",rows:[["@gift","@clock"]],options:["Праздник","Время","Сюрприз"],correct:0,seconds:90,points:100,explanation:"Подарки и часы — символы Нового года."}]};
+ await request("/api/logic-editor",pack,b.editorToken);
+ browser=await chromium.launch(process.env.VIDEOLOGICA_CHROMIUM?{executablePath:process.env.VIDEOLOGICA_CHROMIUM,args:["--no-sandbox"]}:{headless:true});
+ const errors=[];
+ async function page(w,h,reducedMotion="no-preference"){
+  const p=await browser.newPage({viewport:{width:w,height:h},reducedMotion});p.on("pageerror",e=>errors.push(e.message));
+  await p.addInitScript(()=>{window.motionEvents=[];document.addEventListener("animationstart",e=>window.motionEvents.push({name:e.animationName,cls:e.target.className}),true);const animate=Element.prototype.animate;Element.prototype.animate=function(k,o){window.motionEvents.push({name:"WAAPI",cls:this.className});return animate.call(this,k,o)}});return p;
+ }
+ const tv=await page(1920,1080);await tv.goto(base);await tv.locator("#menuPlay").waitFor();
+ await tv.waitForFunction(()=>window.motionEvents.some(e=>e.name==="vl-hero-title"));assert.equal(await tv.locator(".studio").getAttribute("data-motion"),"scene");
+ await tv.waitForTimeout(600);await tv.screenshot({path:path.join(out,"01-menu.png")});
+ await tv.locator("#menuSettings").click();await tv.locator(".launch-settings").waitFor();await tv.waitForTimeout(600);
+ const before=await tv.evaluate(()=>window.motionEvents.filter(e=>e.name==="vl-hero-title").length);
+ await tv.locator('[data-theme-option="birthday"]').click();assert.equal(await tv.locator(".studio").getAttribute("data-motion"),"update");
+ await tv.waitForTimeout(500);assert.equal(await tv.evaluate(()=>window.motionEvents.filter(e=>e.name==="vl-hero-title").length),before);
+ await tv.locator("#motionToggle").click();assert.equal(await tv.locator("html").getAttribute("data-motion"),"off");await tv.locator("#menuBack").click();await tv.waitForTimeout(350);
+ assert.equal(await tv.evaluate(()=>window.motionEvents.filter(e=>e.name==="vl-hero-title").length),before);
+ await tv.reload();await tv.locator("#menuPlay").waitFor();assert.equal(await tv.locator("html").getAttribute("data-motion"),"off");
+ await tv.locator("#menuSettings").click();await tv.locator("#motionToggle").click();assert.equal(await tv.locator("html").getAttribute("data-motion"),"on");
+ await tv.locator("#menuBack").click();await tv.locator("#menuPlay").click();await tv.locator('[data-game-id="motion-demo"]').click();await tv.locator("#openLobby").click();await tv.locator(".join-board").waitFor();assert.equal(await tv.locator(".studio").getAttribute("data-motion"),"scene");
+ const p1=await request("/api/join",{code:b.code,name:"Игрок 1",avatar:0});await tv.locator(".contestant").first().waitFor();
+ await tv.locator(".contestant").first().evaluate(el=>window.firstPlayer=el);await tv.waitForTimeout(550);
+ const p2=await request("/api/join",{code:b.code,name:"Игрок 2",avatar:1});await tv.locator(".contestant").nth(1).waitFor();
+ await tv.waitForFunction(()=>window.motionEvents.some(e=>e.name==="WAAPI"&&String(e.cls).includes("contestant")));
+ assert.equal(await tv.locator(".contestant").first().evaluate(el=>el===window.firstPlayer),true);
+ await tv.waitForTimeout(550);await tv.screenshot({path:path.join(out,"02-lobby.png")});
+ const phone=await page(390,844);await phone.addInitScript(token=>sessionStorage.setItem("video-player",token),p1.token);await phone.goto(base+"/join?room="+b.code);await phone.locator(".wait").waitFor();
+ await tv.locator("#start").click();await tv.locator(".intro").waitFor();await tv.locator("#next").click();await tv.locator(".question:not(.reveal)").waitFor();
+ await tv.waitForFunction(()=>window.motionEvents.some(e=>e.name==="vl-option-in"));await phone.locator(".phone-question").waitFor();
+ await tv.locator(".question").evaluate(el=>window.unchangedQuestion=el);
+ await tv.waitForTimeout(700);const count=await tv.evaluate(()=>window.motionEvents.filter(e=>e.name==="vl-option-in").length);
+ await phone.locator("[data-opt]").first().click();await phone.getByRole("heading",{name:"Ответ принят"}).waitFor();await tv.waitForFunction(()=>document.querySelector("#answerCount")?.textContent.includes("1 / 2"));
+ assert.equal(await tv.locator(".question").evaluate(el=>el===window.unchangedQuestion),true);
+ assert.equal(await tv.evaluate(()=>window.motionEvents.filter(e=>e.name==="vl-option-in").length),count);
+ await phone.waitForFunction(()=>window.motionEvents.some(e=>e.name==="vl-phone-in"));
+ const view=await new Promise((resolve,reject)=>fetch(base+"/api/events?token="+b.hostToken).then(async r=>{const rd=r.body.getReader(),dec=new TextDecoder();let t="";while(!t.includes("\n\n"))t+=dec.decode((await rd.read()).value,{stream:true});await rd.cancel();resolve(JSON.parse(t.split("\n")[0].replace(/^data: /,"")))}).catch(reject));
+ await request("/api/action",{type:"answer",roundId:view.roundId,value:0},p2.token);await tv.locator(".question.reveal").waitFor();await tv.waitForFunction(()=>window.motionEvents.some(e=>e.name==="vl-reveal"));
+ await tv.waitForTimeout(650);assert.ok(await tv.locator(".question.reveal").isVisible(),"Разбор не должен переключаться автоматически");
+ await tv.screenshot({path:path.join(out,"03-reveal.png")});await tv.locator("#next").click();await tv.locator(".final").waitFor();await tv.waitForTimeout(600);await tv.screenshot({path:path.join(out,"04-final.png")});
+ const reduced=await page(1366,768,"reduce");await reduced.goto(base);await reduced.locator(".final").waitFor();await reduced.waitForTimeout(400);assert.equal(await reduced.evaluate(()=>window.motionEvents.length),0);
+ assert.deepEqual(errors,[]);console.log("Динамика: меню, выбор и настройки, FLIP игроков, вопрос, пульт, раскрытие и финал. Ручное продолжение, отсутствие повтора, reduced motion — проверено.");
+}finally{await browser?.close();server.kill();await rm(data,{recursive:true,force:true})}

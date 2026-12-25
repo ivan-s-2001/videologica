@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s), app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 import "./assets/themes.js";
+import {motionPreference,motionAllowed,setMotionEnabled,animateMove,animateArrival,animatePortrait} from "./assets/motion.js";
 import { AVATARS, answerLetter } from "./assets/avatar-roster.js";
 import {StageAudio,cueFor} from "./assets/sfx.js";
 import {StageMusic,MUSIC_SCENES} from "./assets/music.js";
@@ -11,6 +12,17 @@ let token=null,state=null,boot=null,qr=null,packId="",limit=99,interfaceIp="",or
 const params=new URLSearchParams(location.search), joinPage=location.pathname==="/join";
 const previewMode=location.pathname.endsWith("/stage-preview.html");
 const directLobby=params.get("lobby")==="1";let hostMenuView=directLobby?"lobby":"home",settingsBack="home",networkSettingsOpen=false;
+let lastHostScene=null,lastPhoneScene=null;
+const warmedPortraits=new Map();
+function warmCast(){
+ if(previewMode||!state?.players)return;
+ for(const p of state.players)for(const pose of ["idle","think","ready","cheer","miss"]){
+  const url=customAvatarUrl(p.avatar,pose,p.look??null);if(warmedPortraits.has(url))continue;
+  const image=new Image();image.decoding="async";image.src=url;warmedPortraits.set(url,image);
+  if(warmedPortraits.size>80)warmedPortraits.delete(warmedPortraits.keys().next().value);
+ }
+}
+
 const themes=globalThis.VideologicaThemes;let roomTheme=null;const currentTheme=()=>roomTheme??games.find(g=>g.id===packId)?.theme??"studio";
 const ROOM_THEME_KEY="videologica-room-theme-v2";
 function readRoomTheme(){try{const v=localStorage.getItem(ROOM_THEME_KEY);return Object.hasOwn(themes,v)?v:null}catch{return null}}
@@ -135,7 +147,7 @@ function hostMenu(){
   return `<section class="launch-screen game-select"><div class="launch-top"><button class="launch-back" id="menuBack">← В меню</button><span>Выбор игры</span></div><div class="game-select-head"><h1>Во что сыграем?</h1><p>Выберите готовую игру или свой набор из редактора.</p></div><div class="game-list">${games.map(g=>`<button class="game-choice ${g.id===packId?"chosen":""}" data-game-id="${esc(g.id)}"><span><strong>${esc(g.title)}</strong><small>${esc(g.description||"Своя игра")}</small></span><b>${g.count} <small>заданий</small></b></button>`).join("")}</div><div class="launch-bottom"><button id="refreshGames" class="launch-back">Обновить список</button><button id="openLobby" class="primary" ${games.length?"":"disabled"}>Продолжить →</button></div></section>`;
  }
  if(hostMenuView==="settings"){
-  return `<section class="launch-screen launch-settings"><div class="launch-top"><button class="launch-back" id="menuBack">← Назад</button><span>Настройки</span></div><h1>Настройте шоу</h1><div class="settings-grid"><div class="setting-group"><h2>Оформление</h2><p>${esc(themes[currentTheme()]?.caption||"")}</p><div class="theme-options">${Object.entries(themes).map(([id,t])=>`<button class="theme-option" data-theme-option="${id}" aria-pressed="${id===currentTheme()}"><span class="theme-mini" style="--mini-dark:${t.colors[0]};--mini-paper:${t.colors[1]};--mini-accent:${t.colors[2]}"><i></i><i></i><i></i></span><span>${esc(t.title)}</span></button>`).join("")}</div><button id="resetTheme" class="launch-back">По оформлению набора</button></div><div class="setting-group"><h2>Звук и экран</h2><button class="setting-action" id="sound" aria-pressed="${stageAudio.enabled}">Звуковые эффекты <b>${stageAudio.enabled?"Включены":"Выключены"}</b></button><button class="setting-action" id="music" aria-pressed="${stageMusic.enabled}">Музыка по сценам <b>Настроить →</b></button><button class="setting-action" id="settingsFull">Режим экрана <b>F11</b></button>${window.videologicaDesktop?'<p>В оконном режиме Alt → «Экран» позволяет выбрать монитор.</p>':""}<h2>Параметры игры</h2>${games.find(x=>x.id===packId)?.id==="newyear-2027"?'<label for="length">Заданий на категорию</label><select id="length"><option value="2">2 · коротко</option><option value="3">3 · стандарт</option><option value="4">4 · подольше</option><option value="99">Все</option></select>':'<p>Игра использует все задания выбранного набора.</p>'}<details><summary>Пароль для редактора</summary><code>${esc(boot.editorToken)}</code></details></div></div></section>`;
+  return `<section class="launch-screen launch-settings"><div class="launch-top"><button class="launch-back" id="menuBack">← Назад</button><span>Настройки</span></div><h1>Настройте шоу</h1><div class="settings-grid"><div class="setting-group"><h2>Оформление</h2><p>${esc(themes[currentTheme()]?.caption||"")}</p><div class="theme-options">${Object.entries(themes).map(([id,t])=>`<button class="theme-option" data-theme-option="${id}" aria-pressed="${id===currentTheme()}"><span class="theme-mini" style="--mini-dark:${t.colors[0]};--mini-paper:${t.colors[1]};--mini-accent:${t.colors[2]}"><i></i><i></i><i></i></span><span>${esc(t.title)}</span></button>`).join("")}</div><button id="resetTheme" class="launch-back">По оформлению набора</button></div><div class="setting-group"><h2>Звук и экран</h2><button class="setting-action" id="sound" aria-pressed="${stageAudio.enabled}">Звуковые эффекты <b>${stageAudio.enabled?"Включены":"Выключены"}</b></button><button class="setting-action" id="music" aria-pressed="${stageMusic.enabled}">Музыка по сценам <b>Настроить →</b></button><button class="setting-action" id="settingsFull">Режим экрана <b>F11</b></button><button class="setting-action" id="motionToggle" aria-pressed="${motionPreference()}">Анимации экрана <b>${motionAllowed()?"Включены":motionPreference()?"По настройкам системы":"Выключены"}</b></button>${window.videologicaDesktop?'<p>В оконном режиме Alt → «Экран» позволяет выбрать монитор.</p>':""}<h2>Параметры игры</h2>${games.find(x=>x.id===packId)?.id==="newyear-2027"?'<label for="length">Заданий на категорию</label><select id="length"><option value="2">2 · коротко</option><option value="3">3 · стандарт</option><option value="4">4 · подольше</option><option value="99">Все</option></select>':'<p>Игра использует все задания выбранного набора.</p>'}<details><summary>Пароль для редактора</summary><code>${esc(boot.editorToken)}</code></details></div></div></section>`;
  }
  if(hostMenuView==="home")return `<section class="launch-screen launch-home"><div class="home-copy"><p class="eyebrow">Интерактивная телеигра</p><h1>Видеологика</h1><div class="home-actions"><button class="primary menu-play" id="menuPlay">Играть <span>→</span></button><a class="menu-action" id="menuEditor" href="/editor" target="_blank" rel="noopener">Редактор игр <span>→</span></a><button class="menu-action" id="menuSettings">Настройки <span>→</span></button><button class="menu-action menu-exit" id="menuExit">Выход <span>→</span></button></div><p class="home-connected" id="menuConnected">${count?count+" из 8 игроков уже в комнате":"Игроки подключаются с телефонов"}</p></div><div class="home-stage" aria-hidden="true"><div class="home-disc"></div><div class="home-stars"></div><div class="home-hero hero-one">${puppet(0,"cheer")}</div><div class="home-hero hero-two">${puppet(1,"idle")}</div><div class="home-hero hero-three">${puppet(2,"cheer")}</div><div class="home-caption"><span>Вопросы · логика · компания</span></div></div></section>`;
  return hostLobby();
@@ -189,7 +201,8 @@ function hostContent(){
 }
 // Only the changed contestant is replaced. A response never restarts everyone else's motion.
 function patchRoster(nextRoster=null){
- const roster=$(".roster");if(!roster)return;
+ const roster=$(".roster");if(!roster)return;warmCast();
+ const oldPositions=new Map([...roster.querySelectorAll(".contestant")].map(el=>[el.dataset.player,el.getBoundingClientRect()]));
  if(!nextRoster){const parsed=document.createElement("template");parsed.innerHTML=scoreboard(state.phase==="reveal");nextRoster=parsed.content.firstElementChild}
  const byId=new Map([...roster.children].map(node=>[node.dataset.player,node]));
  roster.style.cssText=nextRoster.style.cssText;
@@ -200,13 +213,18 @@ function patchRoster(nextRoster=null){
   if(roster.children[i]!==current)roster.insertBefore(current,roster.children[i]??null);
  });
  for(const orphan of byId.values())orphan.remove();
+ if(!previewMode&&state.phase==="lobby"&&hostMenuView==="lobby"){
+  for(const el of roster.querySelectorAll(".contestant")){const prior=oldPositions.get(el.dataset.player),next=el.getBoundingClientRect();if(prior)animateMove(el,prior,next);else animateArrival(el)}
+ }
 }
 function renderHost(){
- app.className="tv";const markup=`<div class="studio" data-phase="${esc(state.phase)}" data-screen="${state.phase==="lobby"?hostMenuView:"game"}" data-theme="${state.phase==="lobby"?esc(currentTheme()):esc(state.theme)}"><div class="theme-decor" aria-hidden="true"><i></i><i></i></div><header class="show-header"><div class="brand"><img src="./assets/logo.svg" alt=""><b>ВИДЕОЛОГИКА</b></div><div class="show-title">${state.phase!=="lobby"?esc(state.title):""}</div><div class="header-end"><span>${state.phase!=="lobby"?state.code:""}</span>${state.phase!=="lobby"&&state.phase!=="final"?'<button aria-label="Остановить игру" id="abort">×</button>':""}${state.phase!=="lobby"?soundButton()+musicButton():""}<button aria-label="На весь экран" id="full"><svg class="vl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button></div></header><div class="led">${hostContent()}</div>${state.phase!=="final"?scoreboard(state.phase==="reveal"):""}${notice?`<div class="toast">${esc(notice)}</div>`:""}</div>`;
+ const sceneKey=state.phase==="lobby"?"menu:"+hostMenuView:state.phase+":"+state.roundId+":"+(state.phase==="reveal"?revealPage:"");
+ const motion=lastHostScene!==sceneKey?"scene":"update";lastHostScene=sceneKey;warmCast();
+ app.className="tv";const markup=`<div class="studio" data-phase="${esc(state.phase)}" data-screen="${state.phase==="lobby"?hostMenuView:"game"}" data-motion="${motion}" data-theme="${state.phase==="lobby"?esc(currentTheme()):esc(state.theme)}"><div class="theme-decor" aria-hidden="true"><i></i><i></i></div><header class="show-header"><div class="brand"><img src="./assets/logo.svg" alt=""><b>ВИДЕОЛОГИКА</b></div><div class="show-title">${state.phase!=="lobby"?esc(state.title):""}</div><div class="header-end"><span>${state.phase!=="lobby"?state.code:""}</span>${state.phase!=="lobby"&&state.phase!=="final"?'<button aria-label="Остановить игру" id="abort">×</button>':""}${state.phase!=="lobby"?soundButton()+musicButton():""}<button aria-label="На весь экран" id="full"><svg class="vl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button></div></header><div class="led">${hostContent()}</div>${state.phase!=="final"?scoreboard(state.phase==="reveal"):""}${notice?`<div class="toast">${esc(notice)}</div>`:""}</div>`;
  const incoming=document.createElement("template");incoming.innerHTML=markup;const fresh=incoming.content.firstElementChild,studio=$(".studio");
  // Keep the stage's background and cast layer alive between phases.
  if(!studio){app.replaceChildren(fresh)}else{
-  studio.dataset.phase=fresh.dataset.phase;studio.dataset.theme=fresh.dataset.theme;studio.dataset.screen=fresh.dataset.screen;
+  studio.dataset.phase=fresh.dataset.phase;studio.dataset.theme=fresh.dataset.theme;studio.dataset.screen=fresh.dataset.screen;studio.dataset.motion=fresh.dataset.motion;
   studio.querySelector(".show-header").replaceWith(fresh.querySelector(".show-header"));
   studio.querySelector(".led").replaceChildren(...fresh.querySelector(".led").childNodes);
   const nextRoster=fresh.querySelector(".roster"),oldRoster=studio.querySelector(".roster");
@@ -224,6 +242,7 @@ function renderHost(){
  if($("#menuSettings"))$("#menuSettings").onclick=()=>{settingsBack=hostMenuView;showMenu("settings")};
  if($("#menuExit"))$("#menuExit").onclick=()=>{if(window.videologicaDesktop)window.videologicaDesktop.quit();else showMenu("closed")};
  if($("#settingsFull"))$("#settingsFull").onclick=()=>$("#full").click();
+ if($("#motionToggle"))$("#motionToggle").onclick=()=>{setMotionEnabled(!motionPreference());renderHost();$("#motionToggle")?.focus({preventScroll:true})};
  if($("#openLobby"))$("#openLobby").onclick=()=>showMenu("lobby");
  for(const b of app.querySelectorAll("[data-game-id]"))b.onclick=()=>{packId=b.dataset.gameId;roomTheme=readRoomTheme(packId);limit=packId==="newyear-2027"?3:99;renderHost();app.querySelector("[data-game-id].chosen")?.focus({preventScroll:true})};
  for(const b of app.querySelectorAll("[data-theme-option]"))b.onclick=()=>{roomTheme=b.dataset.themeOption;rememberRoomTheme(packId,roomTheme);renderHost();app.querySelector("[data-theme-option][aria-pressed=true]")?.focus({preventScroll:true})};
@@ -250,7 +269,7 @@ function swapPortrait(img,url){
  if(!img)return;
  if(img.getAttribute("src")===url&&!portraitJobs.has(img)){img.dataset.portraitStatus="ready";return}
  const mark={url};portraitJobs.set(img,mark);img.dataset.portraitStatus="loading";
- const fresh=new Image();fresh.onload=async()=>{try{await fresh.decode()}catch{}if(portraitJobs.get(img)!==mark||!img.isConnected)return;img.src=url;img.dataset.portraitStatus="ready";portraitJobs.delete(img)};
+ const fresh=new Image();fresh.onload=async()=>{try{await fresh.decode()}catch{}if(portraitJobs.get(img)!==mark||!img.isConnected)return;img.src=url;img.dataset.portraitStatus="ready";portraitJobs.delete(img);animatePortrait(img)};
  fresh.onerror=()=>{if(portraitJobs.get(img)===mark){img.dataset.portraitStatus="failed";portraitJobs.delete(img)}};fresh.src=url;
 }
 function openAvatarDialog(){
@@ -302,6 +321,7 @@ function updateJoinAvatar(){
  save("video-avatar-draft",JSON.stringify({avatar:joinAvatar,look:joinLook}));updateJoinAvailability();
 }
 function renderJoin(info={avatars:[],code:""}){
+ app.dataset.motion=lastPhoneScene!=="join"?"scene":"update";lastPhoneScene="join";
  app.className="phone";joining=false;const code=params.get("room")??"",taken=info.avatars??[];
  try{const saved=JSON.parse(stored("video-avatar-draft")??"null");if(saved&&Number.isInteger(saved.avatar)&&PRESET_LOOKS[saved.avatar]){joinAvatar=saved.avatar;joinLook=normalizeLook(joinAvatar,saved.look)}}catch{}
  if(taken.includes(joinAvatar)){joinAvatar=Array.from({length:names.length},(_,i)=>i).find(i=>!taken.includes(i))??0;joinLook=null}
@@ -335,6 +355,8 @@ function phoneContent(){
  return `<div class="phone-question" data-input="${q.input}"><div class="eyebrow">${q.input==="creative"?"Творческий конкурс":esc(state.modeTitle)} · ${["poll","rating"].includes(q.input)||q.input==="creative"&&state.players.length<3?"Без очков":q.input==="creative"?q.points+" за голос":q.points+" очков"}</div><h1>${esc(q.prompt)}</h1>${q.rows.length&&q.input!=="hotspot"?`<button class="clue-toggle" id="toggleClues">${cluesShown?"Скрыть":"Показать"} подсказки</button>${cluesShown?clueRows(q):""}`:""}${q.input==="order"?"<p>Нажми варианты в правильном порядке.</p>":q.input==="multiple"?"<p>Отметь все подходящие варианты.</p>":""}${input}</div>`
 }
 function renderPhone(){
+ const key=state.phase+":"+state.roundId+":"+(state.mine!==null?"accepted":"answer")+":"+(state.creative?.mineVote?"voted":"");
+ app.dataset.motion=lastPhoneScene!==key?"scene":"update";lastPhoneScene=key;
  const prior=document.activeElement, focusKey=prior?.matches?.("[data-vote]")?["data-vote",prior.dataset.vote]:prior?.matches?.("[data-opt]")?["data-opt",prior.dataset.opt]:prior?.matches?.("[data-rating]")?["data-rating",prior.dataset.rating]:prior?.matches?.("[data-match]")?["data-match",prior.dataset.match]:prior?.matches?.("[data-gap]")?["data-gap",prior.dataset.gap]:prior?.matches?.("#answer")?["id","answer"]:null;
  const caret=prior?.matches?.("input,textarea")&&typeof prior.selectionStart==="number"?[prior.selectionStart,prior.selectionEnd]:null;
  app.className="phone";app.dataset.theme=state.theme??"studio";app.innerHTML=`<header class="phone-strip"><img src="./assets/logo.svg" alt=""><b>Видеологика</b><span>${["question","creative-vote"].includes(state.phase)?`<span id="timer">${timerText()}</span>`:state.number?state.number+" / "+state.total:state.code}</span></header><section class="phone-body">${phoneContent()}${notice?`<div role="status" class="notice">${esc(notice)}</div>`:""}</section>`;
