@@ -162,3 +162,17 @@
 .tv .question.reveal .result-cards{padding:.8cqw .65cqw 1.1cqw}
 
 .tv .question:not(.long-prompt) .picture-option::before{inset:.45cqw}
+/* Живая отметка выходит за край самого листа: очки слева, знак справа.
+   Бумага короче содержимого в углу, а невидимая сетка оставляет запас. */
+.tv .result-seal b{order:-1;paint-order:stroke fill;-webkit-text-stroke:.07cqw #fffaf0}
+.tv .result-seal svg{order:1}
+.tv .player-answer:has(.result-seal)::before{right:.63cqw}
+.tv .player-answer .result-seal{justify-self:end;transform:translate(.12cqw,.15cqw) rotate(-7deg);padding:0 .06cqw}
+.tv .answer-roster .contestant:nth-child(even) .result-seal{transform:translate(.12cqw,.05cqw) rotate(6deg)}
+.tv .player-answer:has(.result-seal)>span{padding-right:.4cqw}
+.tv .result-cards .result-card:has(.result-seal)::before{right:1.55cqw}
+.tv .result-cards .result-card:nth-child(even):has(.result-seal)::before{right:1.55cqw}
+.tv .result-cards .result-seal{transform:translateX(.32cqw) rotate(-7deg);justify-content:flex-end}
+.tv .result-cards .result-card:nth-child(even) .result-seal{transform:translateX(.32cqw) rotate(6deg)}
+.tv .result-cards .result-seal b{font-size:2.9cqw}
+.tv .result-cards .result-seal svg{rotate:0deg}
