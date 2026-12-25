@@ -1,0 +1,33 @@
+name: Проверка бумажной сценографии
+on:
+  push:
+    branches: [design/paper-scenery-assets]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    name: ТВ, пульт и предпросмотр редактора
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test && npm run pages
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:themes && npm run test:responsive && npm run test:geometry
+      - name: Контрольные изображения
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Videologica-scenery-audit
+          path: |
+            dist/themes/
+            dist/responsive/
+            dist/geometry/
+          if-no-files-found: warn
