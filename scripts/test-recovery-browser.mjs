@@ -1,3 +1,4 @@
+import {finishTestTie} from "./test-tie-helper.mjs";
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
@@ -32,7 +33,7 @@ try {
  for(const p of peers)await api('/api/action',{type:'answer',roundId:s.roundId,value:'Москва'},p.token);await reopened.locator('.phone-score').waitFor();s=await state();assert.equal(s.players.find(p=>p.id===me.id).score,100);
  // Чужой QR-код не предлагает восстановить локального участника.
  const staleQr=await page();await staleQr.goto(base+'/join?room=ABCDEF');await staleQr.locator('#joinForm').waitFor();assert.equal(await staleQr.locator('#resumeCard').count(),0);
- s=await state();await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);await api('/api/action',{type:'finish'},host);
+ s=await state();await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);await finishTestTie(base,host,[{id:me.id,token},...peers]);await api('/api/action',{type:'finish'},host);
  await api('/api/action',{type:'remove',playerId:me.id},host);await reopened.locator('#joinForm').waitFor();assert.equal(await reopened.evaluate(()=>localStorage.getItem('video-player-resume-v1')),null);
  // Даже если браузер сохранил старую запись при закрытом экране, сервер не подтверждает её.
  await staleQr.evaluate(record=>localStorage.setItem('video-player-resume-v1',record),record);await staleQr.goto(base+'/join?room='+b.code);await staleQr.locator('#joinForm').waitFor();assert.equal(await staleQr.locator('#resumeCard').count(),0);assert.equal(await staleQr.evaluate(()=>localStorage.getItem('video-player-resume-v1')),null);

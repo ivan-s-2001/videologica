@@ -1,3 +1,4 @@
+import {finishTestTie} from "./test-tie-helper.mjs";
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
@@ -48,7 +49,7 @@ try {
  await api('/api/action',{type:'next',phase:s.phase,roundId:s.roundId},host);
  }
  // Повторяем реальную домашнюю конфигурацию из пяти участников.
- await api('/api/action',{type:'finish'},host);await tv.locator('.lobby').waitFor();
+ await finishTestTie(base,host,players);await api('/api/action',{type:'finish'},host);await tv.locator('.lobby').waitFor();
  for(const p of (await state()).players.slice(5))await api('/api/action',{type:'remove',playerId:p.id},host);
  await api('/api/logic-editor',{...pack,id:'hotspot-five',items:[pack.items[1]]},b.editorToken);
  await api('/api/action',{type:'start',packId:'hotspot-five'},host);let five=await state();await api('/api/action',{type:'next',phase:five.phase,roundId:five.roundId},host);five=await state();
