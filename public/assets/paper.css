@@ -176,3 +176,56 @@
 .tv .result-cards .result-card:nth-child(even) .result-seal{transform:translateX(.32cqw) rotate(6deg)}
 .tv .result-cards .result-seal b{font-size:2.9cqw}
 .tv .result-cards .result-seal svg{rotate:0deg}
+/* Каждый герой и его реплика образуют один бумажный вырезанный персонаж.
+   Никаких огромных одинаковых эллипсов и мелких голов под длинной полосой. */
+.tv .studio[data-phase=reveal] .answer-roster{gap:.65cqw;padding-bottom:.42cqw}
+.tv .studio[data-phase=reveal] .answer-roster .contestant{
+ grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-rows:8.25cqw 2.65cqw;
+ max-width:18cqw;align-items:end;align-content:end;justify-items:stretch;column-gap:0;
+}
+.tv .studio[data-phase=reveal] .answer-roster .contestant::before{
+ grid-column:1;grid-row:1;left:.3cqw;right:auto;top:1.25cqw;height:6.5cqw;width:6.7cqw;
+ border-radius:46% 41% 50% 43%;opacity:.78;box-shadow:none;
+ transform:rotate(-8deg);
+}
+.tv .studio[data-phase=reveal] .answer-roster .contestant:nth-child(even)::before{transform:rotate(12deg)}
+.tv .studio[data-phase=reveal] .answer-roster .contestant .puppet{
+ grid-column:1;grid-row:1;width:7.75cqw;height:8.0cqw;justify-self:start;align-self:end;z-index:1;
+ object-position:50% 100%;
+}
+.tv .studio[data-phase=reveal] .answer-roster .player-answer{
+ grid-column:2;grid-row:1;width:calc(100% + .8cqw);height:4.15cqw;justify-self:end;
+ align-self:end;margin-bottom:1.35cqw;z-index:2;
+}
+.tv .studio[data-phase=reveal] .answer-roster .player-answer::after{left:.05cqw;bottom:1.2cqw;transform:rotate(90deg)}
+.tv .studio[data-phase=reveal] .answer-roster .desk{grid-column:1/-1;grid-row:2;justify-self:center;align-self:center}
+.tv .studio[data-phase=reveal] .answer-roster .player-answer span{font-size:1.15cqw}
+.tv .studio[data-phase=reveal] .answer-roster:not(:has(.contestant:nth-child(7))) .player-answer:has(.result-seal)>span{font-size:1.22cqw}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant{
+ grid-template-columns:1fr;grid-template-rows:8.25cqw 2.65cqw;justify-items:center;
+}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant::before{
+ left:calc(50% - 2.65cqw);width:5.3cqw;height:5.3cqw;top:.3cqw;
+}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant .puppet{
+ width:6.4cqw;height:6.4cqw;justify-self:center;align-self:start;
+}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant .player-answer{
+ grid-column:1;grid-row:1;height:3.75cqw;width:100%;margin-bottom:0;align-self:end;justify-self:center;
+}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant .player-answer::after{display:none}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .player-answer:has(.result-seal){grid-template-rows:minmax(0,1fr) 1.55cqw}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .player-answer .result-seal{height:1.55cqw}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .player-answer .result-seal svg{width:1.65cqw;height:1.65cqw}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .player-answer .result-seal b{font-size:1.5cqw}
+/* Даже восемь длинных имён не расширяют свои места и не налезают друг на друга. */
+.tv .studio[data-phase=reveal] .answer-roster .desk{width:100%;min-width:0;max-width:100%;grid-template-columns:minmax(0,max-content) max-content;justify-content:center;gap:.32cqw}
+.tv .studio[data-phase=reveal] .answer-roster .desk span{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-align:center;line-height:1.04}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant .player-answer{width:calc(100% - .5cqw);min-width:0;max-width:100%}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .desk span{font-size:.92cqw}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .desk b{font-size:1.15cqw}
+.tv .studio[data-phase=reveal] .answer-roster .contestant{flex:1 1 0;min-width:0;overflow:visible}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant{grid-template-columns:minmax(0,1fr)}
+.tv .player-answer:has(.result-seal){grid-template-columns:minmax(0,1fr)!important}
+.tv .player-answer:has(.result-seal)>span{width:100%;min-width:0;max-width:100%;text-align:center}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .player-answer:has(.result-seal)>span{font-size:1.04cqw}
