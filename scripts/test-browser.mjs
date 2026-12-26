@@ -37,7 +37,7 @@ try {
  await tv.locator('#musicScene').selectOption('question');await tv.locator('#musicFile').setInputFiles('public/assets/sfx/party-step-open.ogg');
  await tv.locator('#musicPlay').click();await tv.waitForFunction(()=>window.musicCalls.at(-1)==='click1.ogg');await tv.locator('#musicClose').click();await tv.locator('#menuBack').click();await tv.locator('.lobby').waitFor();
 
- const phone=await page(360,800);await phone.goto(base+'/join?room='+boot.code);await phone.locator('#joinForm').waitFor();assert.equal(await phone.locator('[data-avatar]').count(),16);await phone.locator('[data-avatar="1"]').click();assert.equal(await phone.locator('[data-avatar="1"]').getAttribute('aria-pressed'),'true');await shot(phone,'02-phone-join');assert.equal(await phone.locator('#sound').count(),0);
+ const phone=await page(360,800);await phone.goto(base+'/join?room='+boot.code);await phone.locator('#joinForm').waitFor();assert.equal(await phone.locator('[data-avatar]').count(),28);await phone.locator('[data-avatar="1"]').click();assert.equal(await phone.locator('[data-avatar="1"]').getAttribute('aria-pressed'),'true');await shot(phone,'02-phone-join');assert.equal(await phone.locator('#sound').count(),0);
  // Восемь участников и длинные русские имена; 5 — типичная домашняя компания.
  const players=[];for(const [i,name] of ['Ваня','Наташа','Саша','Полина','Серёжа','Александр Александрович','Екатерина Константиновна','Гость'].entries()){players.push(await request('/api/join',{code:boot.code,name,avatar:i}));if(i===4) {await tv.locator('.contestant').nth(4).waitFor();await shot(tv,'03-tv-lobby-five');}}
  await tv.locator('.contestant').nth(7).waitFor();await shot(tv,'04-tv-lobby-eight');await tv.waitForFunction(()=>window.sfxCalls.includes('click2.ogg'));
