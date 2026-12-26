@@ -1,0 +1,35 @@
+name: Проверка экранных композиций и ритма эфира
+on:
+  push:
+    branches: [design/stage-layout-rhythm]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test && npm run pages
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-stage-rhythm-browser.mjs
+      - run: npm run test:responsive && npm run test:geometry && npm run test:results && npm run test:themes
+      - name: Контрольные изображения и геометрия
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Videologica-stage-rhythm
+          path: |
+            dist/stage-rhythm/
+            dist/responsive/
+            dist/geometry/
+            dist/results/
+            dist/themes/
+          if-no-files-found: warn
