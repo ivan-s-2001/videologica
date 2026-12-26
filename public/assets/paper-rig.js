@@ -8,7 +8,7 @@ const attrs=part=>`x="${part.x-part.size[0]*part.pivot[0]}" y="${part.y-part.siz
 export function paperRigHTML(id,pose,label,fallback){
  const r=PAPER_RIGS[id];if(!r)return fallback;
  const mood=stateMap[pose]??"calm",safe=String(label).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
- return `<span class="puppet paper-rig ${pose}" data-rig-avatar="${id}" data-rig-pose="${pose}" aria-label="${safe}">${fallback}<svg class="rig-canvas" viewBox="0 0 ${r.canvas.join(" ")}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><image class="rig-body" ${attrs(r.body)} href="${root+r.poses.rest}"/><image class="rig-head" ${attrs(r.head)} href="${root+r.states[mood]}"/></svg></span>`;
+ return `<span class="puppet paper-rig ${pose}" data-rig-avatar="${id}" data-rig-pose="${pose}" style="--rig-idle-delay:-${id%5}s" aria-label="${safe}">${fallback}<svg class="rig-canvas" viewBox="0 0 ${r.canvas.join(" ")}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><image class="rig-body" ${attrs(r.body)} href="${root+r.poses.rest}"/><image class="rig-head" ${attrs(r.head)} href="${root+r.states[mood]}"/></svg></span>`;
 }
 const mark=key=>{if(ran.has(key))return false;ran.add(key);if(ran.size>240)ran.delete(ran.keys().next().value);return true};
 function animate(el,frames,duration,delay=0){
@@ -51,7 +51,7 @@ export function hydratePaperRigs(container,{phase="",round="",animateScene=true,
    }else if(can&&fresh&&mood==="answered"){animate(head,[{rotate:"0deg"},{rotate:"5deg"},{rotate:"-2deg"},{rotate:"0deg"}],270)}
    if(can&&["calm","thinking"].includes(mood)){
     const delay=2200+(Number(el.dataset.rigAvatar)*173)%1600;
-    const blink=()=>{if(!el.isConnected||!motionAllowed()||document.hidden)return;
+    const blink=()=>{if(!el.isConnected||!motionAllowed())return;if(document.hidden){setTimeout(blink,1600);return}
      image(r.states.blink).then(ok=>{if(!ok||!el.isConnected)return;setHead("blink");setTimeout(()=>{if(el.isConnected){setHead(mood);setTimeout(blink,2900+Math.random()*1800)}},120)})
     };setTimeout(blink,delay);
    }

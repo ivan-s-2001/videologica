@@ -414,3 +414,285 @@
   font-size:clamp(1.38cqw,calc(1.38cqw + var(--tall-row-growth)*.15),1.85cqw);
  }
 }
+
+
+/* Ритм эфира. Единая безопасная ось, объёмные бумажные ответы и отдельная
+   сцена героев. Геометрия меняется только на телевизоре: пульт и редактор
+   остаются со своими управляющими компонентами. */
+.tv .studio {
+ --stage-rhythm: clamp(6px, .75cqw, 18px);
+ --stage-caption-font: var(--vl-font);
+ --stage-title-font: var(--vl-art-display);
+ --stage-numeral-font: var(--vl-display);
+}
+.tv .studio .show-title,
+.tv .question:not(.reveal) .round-caption .eyebrow,
+.tv .question .answer-kicker {
+ font-family: var(--stage-caption-font);
+ font-variation-settings: normal;
+ font-weight: 720;
+}
+.tv .question:not(.reveal).medium-prompt .challenge-scene>h1,
+.tv .question:not(.reveal).long-prompt .challenge-scene>h1,
+.tv .question.reveal.medium-prompt .reveal-header h1,
+.tv .question.reveal.long-prompt .reveal-header h1 {
+ font-family:var(--stage-caption-font);
+ font-weight:780;
+ font-variation-settings:normal;
+ font-synthesis:none;
+ letter-spacing:-.018em;
+ line-height:1.16;
+}
+.tv .question:not(.reveal):not(.medium-prompt):not(.long-prompt) .challenge-scene>h1 {
+ font-family:var(--stage-title-font);
+ font-weight:800;
+ font-size:clamp(23px,3.8cqw,75px);
+ padding:.13em .48em;
+ line-height:1.07;
+}
+.tv .question:not(.reveal) .question-top {padding-inline:1.5cqw;}
+.tv .question:not(.reveal) .round-points,
+.tv .question:not(.reveal) .timer,
+.tv .roster .contestant .desk b {font-family:var(--stage-numeral-font);font-weight:650;font-variant-numeric:tabular-nums;}
+
+/* В текстовом выборе (без дополнительных предметов) вопрос и 2–6
+   вариантов используют свободную высоту. Сетка сохраняет размер текста:
+   extra space становится воздухом внутри настоящих бумажных листов. */
+.tv .question:not(.reveal)>.challenge-scene:has(>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple])) {
+ gap:var(--stage-rhythm);
+ padding-top:.35cqw;
+}
+.tv .question:not(.reveal).long-prompt:has(.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple])) .challenge-scene>h1 {
+ font-size:clamp(16px,1.86cqw,36px);
+ line-height:1.16;
+ max-width:90cqw;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art:has(>.answer-field:is([data-input=choice],[data-input=multiple])) {
+ align-self:stretch;
+ align-content:stretch;
+ align-items:center;
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows:minmax(0,1fr);
+ min-height:0;
+ gap:0;
+ padding-block:.2cqw;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) {
+ --answer-gap:var(--stage-rhythm);
+ --answer-max:7.6cqw;
+ display:grid;
+ align-self:center;
+ align-content:stretch;
+ grid-template-rows:auto minmax(0,1fr);
+ gap:.45cqw;
+ box-sizing:border-box;
+ width:min(83cqw,100%);
+ height:100%;
+ max-height:calc(var(--answer-count)*var(--answer-max) + (var(--answer-count) - 1)*var(--answer-gap) + 2.2cqw);
+ min-height:0;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field.dense:is([data-input=choice],[data-input=multiple]) {
+ --answer-max:5.2cqw;
+ width:min(91cqw,100%);
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art.wide-answers>.answer-field:is([data-input=choice],[data-input=multiple]) {
+ width:min(94cqw,100%);
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple])>.tv-options {
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ grid-auto-rows:minmax(min-content,1fr);
+ gap:var(--answer-gap);
+ align-content:stretch;
+ min-height:0;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .tv-option {
+ min-height:0;
+ height:auto;
+ grid-template-columns:3.75cqw minmax(0,1fr) auto;
+ gap:.9cqw;
+ padding:.6cqw 1.65cqw;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .tv-option strong {
+ font:720 clamp(19px,2.48cqw,48px)/1.16 var(--stage-caption-font);
+ letter-spacing:-.015em;
+ padding:.07em 0;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .tv-option>span.answer-index {
+ font-family:var(--stage-title-font);
+ font-size:3.05cqw;
+ font-weight:800;
+ width:3.2cqw;
+ height:auto;
+ min-height:0;
+ margin:0;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option {
+ grid-template-columns:3cqw minmax(0,1fr) auto;
+ padding:.34cqw 1.3cqw;
+ gap:.7cqw;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option strong {
+ font-size:clamp(13px,1.64cqw,32px);
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option>span.answer-index {
+ font-size:2.32cqw;width:2.75cqw;height:auto;min-height:0;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field[data-input=multiple] .tv-option>span.answer-index {
+ font-family:var(--stage-caption-font);font-size:clamp(13px,1.64cqw,31px);font-weight:800;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .answer-kicker {
+ font-size:clamp(10px,1.04cqw,21px);line-height:1.15;padding-left:1.1cqw;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .tv-option::before {
+ inset:0;clip-path:none;rotate:none;filter:none;background-size:100% 100%!important;
+}
+/* Результат раскрывается в том же вертикальном ритме, но место под
+   подсказку «Ответы и пояснение» остается зарезервировано. */
+.tv .question.reveal.reveal-split:has(>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple])) {
+ gap:.64cqw;
+}
+.tv .question.reveal.reveal-split>.challenge-body.no-art:has(>.answer-field:is([data-input=choice],[data-input=multiple])) {
+ align-content:stretch;align-items:center;grid-template-rows:minmax(0,1fr);min-height:0;
+}
+.tv .question.reveal.reveal-split>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) {
+ --reveal-row-max:6.25cqw;
+ display:grid;
+ grid-template-rows:auto minmax(0,1fr);
+ align-self:center;
+ gap:.4cqw;
+ width:min(83cqw,100%);height:100%;
+ max-height:calc(var(--answer-count)*var(--reveal-row-max) + (var(--answer-count) - 1)*.55cqw + 2.1cqw);
+ min-height:0;
+}
+.tv .question.reveal.reveal-split>.challenge-body.no-art>.answer-field.dense:is([data-input=choice],[data-input=multiple]) {
+ --reveal-row-max:4.65cqw;width:min(93cqw,100%);
+}
+.tv .question.reveal.reveal-split>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple])>.tv-options {
+ grid-auto-rows:minmax(min-content,1fr);gap:.55cqw;min-height:0;
+}
+.tv .question.reveal.reveal-split>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .tv-option {
+ min-height:0;padding:.4cqw 1.3cqw;grid-template-columns:2.95cqw minmax(0,1fr) auto;gap:.7cqw;
+}
+.tv .question.reveal.reveal-split>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .tv-option strong {font:720 clamp(17px,2.12cqw,42px)/1.16 var(--stage-caption-font);}
+.tv .question.reveal.reveal-split>.challenge-body.no-art>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option strong {font-size:clamp(12px,1.49cqw,30px);}
+.tv .question.reveal.reveal-split>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .tv-option::before {inset:0;clip-path:none;rotate:none;filter:none;background-size:100% 100%!important;}
+/* 7–8 участников: имя и счёт имеют разные строки и собственные поля.
+   У героя никогда не отнимаем подпись ради заполнения декоративной подложки. */
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) {
+ padding-inline:3.8%;padding-bottom:.8cqw;gap:.72cqw;
+}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant {
+ grid-template-rows:5.95cqw 4.65cqw;gap:.08cqw;
+}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant .puppet {
+ height:5.95cqw;align-self:end;
+}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant::before {height:5.9cqw;}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant .desk {
+ height:4.65cqw;min-height:0;
+ grid-template-rows:minmax(0,1fr) 1.65cqw;
+ align-content:stretch;align-items:center;gap:.08cqw;
+ padding:.46cqw .65cqw .44cqw;
+}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant .desk span {
+ font-family:var(--stage-caption-font);
+ font-size:1.08cqw;
+ min-height:0;line-height:1.08;
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+ overflow:hidden;
+}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant.long-name .desk span {font-size:.98cqw;}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant .desk b{
+ font-size:1.66cqw;line-height:1;align-self:center;white-space:nowrap;
+}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .status-light {bottom:1.45cqw;right:10%;}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) {
+ padding-bottom:.72cqw;gap:.72cqw;
+}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant {
+ grid-template-rows:7.35cqw 3.25cqw;
+}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant .puppet {
+ height:6cqw;width:6cqw;
+}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant .desk {
+ grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);
+ height:3.25cqw;padding:.42cqw .62cqw .39cqw;gap:.42cqw;
+}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant .desk span {font-size:.91cqw;line-height:1.08;}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .contestant .desk b {font-size:1.16cqw;line-height:1;}
+.tv .studio[data-screen=lobby] .roster {padding-bottom:.75cqw;}
+.tv .studio[data-screen=lobby] .roster .contestant .desk {
+ min-height:3.35cqw;padding:.4cqw .65cqw;
+}
+.tv .studio[data-screen=lobby] .roster .contestant .desk span {
+ min-height:0;font-size:1.1cqw;line-height:1.1;
+}
+/* Сцена должна сохранять ритм блока без обязательной анимации. */
+@media(prefers-reduced-motion:reduce) {
+ .tv .question .answer-field .tv-option::before {animation:none!important;transition:none!important;}
+}
+
+/* Плотная законная граница — 6 ответов по 140 знаков.
+   Чуть меньше шрифт и внутренние отступы, а не сжатие всего листа. */
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art.wide-answers>.answer-field.dense:is([data-input=choice],[data-input=multiple]) {
+ --answer-gap:clamp(6px,.6cqw,15px);
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art.wide-answers>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option {
+ padding:.22cqw 1.3cqw;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art.wide-answers>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option strong {
+ font-size:clamp(12.8px,1.43cqw,28px);
+ line-height:1.12;padding:0;
+}
+.tv .question.reveal.reveal-split>.challenge-body.no-art.wide-answers>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option {
+ padding:.22cqw 1.25cqw;
+}
+.tv .question.reveal.reveal-split>.challenge-body.no-art.wide-answers>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option strong {
+ font-size:clamp(12px,1.4cqw,28px);line-height:1.12;padding:0;
+}
+/* Связки, истинность и голосование читаются по-разному, но все листы
+   сделаны из настоящих отрисованных фактур; ни сплошных белых прямоугольников,
+   ни лишних карточек вокруг предметов. */
+.tv .question .match-column>div {
+ background:transparent url("paper-cast/answer-ivory.webp") center/100% 100% no-repeat;
+ clip-path:none;
+}
+.tv .question .match-column:last-child>div {
+ background-image:url("paper-cast/answer-sage.webp");
+}
+.tv .question:not(.reveal) .truth-choice {
+ background:transparent url("paper-cast/answer-sage.webp") center/100% 100% no-repeat;
+ clip-path:none;
+}
+.tv .question:not(.reveal) .truth-choice:nth-child(2) {
+ background:transparent url("paper-cast/answer-coral.webp") center/100% 100% no-repeat;
+}
+.tv .question:not(.reveal) .poll-line {
+ background:transparent url("paper-cast/answer-ivory.webp") center/100% 100% no-repeat;
+ clip-path:none;
+}
+/* У текстурных PNG есть прозрачная кайма. Растягиваем только внутреннюю
+   фактуру, чтобы видимый зазор совпадал с измеренной сеткой, без пустых полос. */
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .tv-option::before,
+.tv .question.reveal.reveal-split>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .tv-option::before {
+ background-size:104% 130%!important;
+}
+.tv .question .match-column>div,
+.tv .question:not(.reveal) .truth-choice,
+.tv .question:not(.reveal) .poll-line {background-size:104% 128%;}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant {
+ grid-template-rows:6.3cqw 4.65cqw;
+}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant .puppet {height:6.3cqw;}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant::before,
+.tv .studio[data-screen=lobby] .roster .contestant::before {
+ width:6.75cqw;left:50%;right:auto;height:6.35cqw;
+ transform:translateX(-50%) rotate(-4deg);
+}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant:nth-child(even)::before,
+.tv .studio[data-screen=lobby] .roster .contestant:nth-child(even)::before {
+ transform:translateX(-50%) rotate(5deg);
+}
+.tv .studio[data-screen=lobby] .roster .contestant::before {width:9cqw;height:8.6cqw;}

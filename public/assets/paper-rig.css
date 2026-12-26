@@ -27,3 +27,5 @@
 .tv .open-answer>span{background-image:url("paper-surfaces/writing-pad.webp");background-size:contain;background-position:center;background-repeat:no-repeat;background-color:transparent;color:#263c35}
 .tv .video-heading .video-copy .eyebrow::before{content:"";display:inline-block;width:2.1em;height:1.55em;vertical-align:middle;margin-right:.45em;background:url("paper-surfaces/film-frame.webp") center/contain no-repeat}
 .tv .memory-scene .video-heading .video-copy .eyebrow::before{background-image:url("paper-surfaces/photo-frame.webp")}
+
+@media (prefers-reduced-motion:no-preference){html:not([data-motion=off]):not([data-preview-motion=still]) .paper-rig.rig-active[data-rig-pose=idle]>.rig-canvas{animation:rig-idle-breath 5.2s ease-in-out infinite;animation-delay:var(--rig-idle-delay,0s)}@keyframes rig-idle-breath{0%,100%{translate:0 0}50%{translate:0 -1%}}}
