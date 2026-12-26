@@ -1,7 +1,7 @@
 name: Проверка бумажной сценографии
 on:
   push:
-    branches: [design/paper-scenery-assets]
+    branches: [design/paper-scenery-assets, design/generated-paper-objects]
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,3 +31,4 @@ jobs:
             dist/responsive/
             dist/geometry/
           if-no-files-found: warn
+

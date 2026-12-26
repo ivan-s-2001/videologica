@@ -28,8 +28,8 @@ try{
    return {urls,dims,events:getComputedStyle(decor).pointerEvents,hidden:decor.getAttribute("aria-hidden")};
   });
   assert.equal(scenery.events,"none");assert.equal(scenery.hidden,"true");
-  for(const [i,suffix] of ["stage","left","right"].entries())assert(scenery.urls[i]?.endsWith("/assets/scenery/"+id+"-"+suffix+".svg"),"Не та декорация: "+id+" "+suffix);
-  assert.deepEqual(scenery.dims,[[1920,1080],[260,260],[260,260]]);
+  assert(scenery.urls[0]?.endsWith("/assets/scenery/"+id+"-stage.svg"));for(const i of [1,2])assert(scenery.urls[i]?.includes("/assets/paper-objects/themes/")&&scenery.urls[i]?.endsWith(".webp"),"Не та декорация: "+id);
+  assert.deepEqual(scenery.dims[0],[1920,1080]);assert(scenery.dims.slice(1).every(d=>d[0]>100&&d[1]>100));
 
   await tf.locator(".studio").evaluate(async el=>{await document.fonts.ready;await Promise.all([...el.querySelectorAll("img")].map(x=>x.decode().catch(()=>{})))});
   const metrics=await tf.locator(".studio").evaluate(el=>{const r=el.getBoundingClientRect();return {w:r.width,h:r.height,players:el.querySelectorAll(".contestant").length,broken:[...el.querySelectorAll("img")].filter(x=>!x.complete||!x.naturalWidth).length}});

@@ -1,0 +1,486 @@
+{
+  "count": 48,
+  "verified": "RGBA decoded, transparent outer margin, distinct atlas cells and sha256",
+  "assets": [
+    {
+      "id": "correct-check",
+      "atlas_cell": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "webp_sha256": "704cd905d95cd78110714b4ac2f297b1daf0d665c1cf2e2ce00ba4103b6461ef"
+    },
+    {
+      "id": "wrong-cross",
+      "atlas_cell": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "webp_sha256": "1850a919ad8ef74716c63aac0bd830c6c6bdac340c254793820496eabe82e2ae"
+    },
+    {
+      "id": "trophy",
+      "atlas_cell": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "webp_sha256": "fc334c47c84d1253f64b4ec08b5422a7d39839be64bf5bf171b1a4b5d70851f1"
+    },
+    {
+      "id": "stopwatch",
+      "atlas_cell": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "webp_sha256": "26bc79e1f9a58b7119f6d547329ddd566f9c9ac88b6b32e8af03a91bd246abd8"
+    },
+    {
+      "id": "lightning",
+      "atlas_cell": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "webp_sha256": "5695ba78fbbae3433ef1d8b97878120dc303b57147ebe4833e53effacc55ad82"
+    },
+    {
+      "id": "magnifier",
+      "atlas_cell": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "webp_sha256": "bac21137f1e09c840c413e58bde674e628471baff0088a73d587637fe9135e5f"
+    },
+    {
+      "id": "sealed-envelope",
+      "atlas_cell": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "webp_sha256": "63d25ce06e35358113eccae96623563df08f6fad1b4eb2e81741c9ce2e3f5e9a"
+    },
+    {
+      "id": "question-mark",
+      "atlas_cell": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "webp_sha256": "fdec290bb25d063728780a8e46d5c40dd0c393ec5da51a03d873a9bab546ac9a"
+    },
+    {
+      "id": "blank-card",
+      "atlas_cell": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "webp_sha256": "f69a87d299590ade1ee86203af3d9eeb455a70fd30cf9ad9138237e1734ab260"
+    },
+    {
+      "id": "party-popper",
+      "atlas_cell": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "webp_sha256": "37adebab44ceb997cec69a803a91f8bb61fd23368da93d27df13c6e121ddc464"
+    },
+    {
+      "id": "laurel-star",
+      "atlas_cell": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "webp_sha256": "c80d7d2426308e83cc031012d1747e71ff132303bbbdfb727fa6867ad9c0ebff"
+    },
+    {
+      "id": "alarm-clock",
+      "atlas_cell": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "webp_sha256": "f21d2e74ba1f1ff106017b3c4d8eb8a3bc83e63102925d01bec2de21df91e093"
+    },
+    {
+      "id": "photo-clues",
+      "atlas_cell": [
+        0,
+        0,
+        362,
+        366
+      ],
+      "webp_sha256": "cb09541ed0107d6fdaf5b780a2a07209346d2765d3d019301cf6947194c289d4"
+    },
+    {
+      "id": "video-clapper",
+      "atlas_cell": [
+        362,
+        0,
+        724,
+        366
+      ],
+      "webp_sha256": "645f445b990072caa47329de9095fdc3a6c573d1a40e5a2715cefd48aa4de671"
+    },
+    {
+      "id": "audio-headphones",
+      "atlas_cell": [
+        724,
+        0,
+        1085,
+        366
+      ],
+      "webp_sha256": "b83f203e26f1d1cd7f8eb42459b6985069cbb1dafe5ceb2dd867fbf779f1bb36"
+    },
+    {
+      "id": "microphone",
+      "atlas_cell": [
+        1085,
+        0,
+        1448,
+        366
+      ],
+      "webp_sha256": "273ed0fbe1b4cbc7837d4396adfe72571f63aeceefc4c0e4fbca809e5fafd5b3"
+    },
+    {
+      "id": "puzzle",
+      "atlas_cell": [
+        0,
+        366,
+        362,
+        722
+      ],
+      "webp_sha256": "f9b5187410ed0be30a24f4ba9dd516ea3dd53c4dab22156918798362bb151e3d"
+    },
+    {
+      "id": "matching-cards",
+      "atlas_cell": [
+        362,
+        366,
+        724,
+        722
+      ],
+      "webp_sha256": "1c6852fe1660512ec90ad4e804898d89559e547f277466a4b2a9ba02aac8ac6e"
+    },
+    {
+      "id": "ordering-strips",
+      "atlas_cell": [
+        724,
+        366,
+        1085,
+        722
+      ],
+      "webp_sha256": "d7cab1957015b40f674d409d2f41f7641abbb125e12f7e3d77e183f3984af808"
+    },
+    {
+      "id": "drawing-pencil",
+      "atlas_cell": [
+        1085,
+        366,
+        1448,
+        722
+      ],
+      "webp_sha256": "f3a6cce0e2557a831c7fece7676136f35cc5d4cdecac9386a16e99266adad73c"
+    },
+    {
+      "id": "speech-bubbles",
+      "atlas_cell": [
+        0,
+        722,
+        362,
+        1086
+      ],
+      "webp_sha256": "5378fd29e20ca3ec861fa2fff6f57ba676b5172991047b95b2108b6f892a5a89"
+    },
+    {
+      "id": "hotspot-target",
+      "atlas_cell": [
+        362,
+        722,
+        724,
+        1086
+      ],
+      "webp_sha256": "51c57603207271ee8fb3182eec71a57526cca06c2bdbe51bc79a1e6f964ed8ba"
+    },
+    {
+      "id": "random-die",
+      "atlas_cell": [
+        724,
+        722,
+        1085,
+        1086
+      ],
+      "webp_sha256": "6442cadbd6d118c561b0f77425a002f1b00c6f7f95d6b7cdeaf5ed9b4449c27b"
+    },
+    {
+      "id": "rating-stars",
+      "atlas_cell": [
+        1085,
+        722,
+        1448,
+        1086
+      ],
+      "webp_sha256": "e2a28ab768fd23cadaa124da39e21999b16a228788479eead67977e84c31a6ea"
+    },
+    {
+      "id": "studio-star",
+      "atlas_cell": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "webp_sha256": "d08eaca1a6c28fde4c9279bb1a4a2c351e56ac1154fd963b11c926cb266ceac8"
+    },
+    {
+      "id": "studio-ribbon",
+      "atlas_cell": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "webp_sha256": "1c5431b661aa90186ef740c8584eaa877be6c074d2165985102bdce00a56151c"
+    },
+    {
+      "id": "newyear-fir",
+      "atlas_cell": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "webp_sha256": "c5d298ae6aef6a42cb52219c4f85fe51f046385d4f485bc66625e709d9dad8f3"
+    },
+    {
+      "id": "newyear-snowflake",
+      "atlas_cell": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "webp_sha256": "5931cdab561a7851657a5188bbe1507f3f151a249a7953515d05fb50c0178f0e"
+    },
+    {
+      "id": "birthday-cake",
+      "atlas_cell": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "webp_sha256": "292f779da6ddbbced7f736cd1614b18e96ce40efadf95c44dac285642a7d75aa"
+    },
+    {
+      "id": "birthday-balloons",
+      "atlas_cell": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "webp_sha256": "953e3b087d4f54a8ff3b635a751b8f8907ea57c7cbb5a2b44e72dd202dce884e"
+    },
+    {
+      "id": "wedding-rings",
+      "atlas_cell": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "webp_sha256": "4ffe319101c35bf4d3d05e53b463a95ad5ec50d7ab33deab023d24aedcac494b"
+    },
+    {
+      "id": "wedding-bouquet",
+      "atlas_cell": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "webp_sha256": "71bf93bcfb6b79c5399647a88ebdede0e037ec6227098ad06ab558b4a59c3a71"
+    },
+    {
+      "id": "party-disco-ball",
+      "atlas_cell": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "webp_sha256": "b1acdacb07aff6d2ff15f0b8cf9cafd56594162e2f4c5217cf7452eeb9900068"
+    },
+    {
+      "id": "party-confetti",
+      "atlas_cell": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "webp_sha256": "3eae5d0f4de79492642cb9f63f2dec5743baadaa9429698495d5c56d49ce4ef7"
+    },
+    {
+      "id": "family-house",
+      "atlas_cell": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "webp_sha256": "f5a56c7d7010f255e7413aff2831b9e6e048d2fe590f5eed73f71f019b79eed7"
+    },
+    {
+      "id": "family-hearts",
+      "atlas_cell": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "webp_sha256": "02c2a6964595d890f07043ed2dc73d6d74f4c95120b356a2ee4b50d2092e1db4"
+    },
+    {
+      "id": "spring-tulips",
+      "atlas_cell": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "webp_sha256": "e67365c771943a65161b4236f9ae45ff476715f88c317312415ee97e258c5bce"
+    },
+    {
+      "id": "spring-butterfly",
+      "atlas_cell": [
+        362,
+        0,
+        718,
+        362
+      ],
+      "webp_sha256": "47e0863d51db655996a0a4c8b853fc3e3251d400b80de8e22615405fcd3ce4fb"
+    },
+    {
+      "id": "cinema-film-reel",
+      "atlas_cell": [
+        718,
+        0,
+        1086,
+        362
+      ],
+      "webp_sha256": "9c1557b19150bf6549aa8386f900fc74a63b6284e8474564b91bfbe0be934d66"
+    },
+    {
+      "id": "cinema-popcorn",
+      "atlas_cell": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "webp_sha256": "1d11521baf0f9e7cad0b4efb884cf1e9103ad4de86a5c320af12f57815260ff0"
+    },
+    {
+      "id": "halloween-pumpkin",
+      "atlas_cell": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "webp_sha256": "7daf904f4864d47ec6504806c71bf8198c25242859147d630cddd6a8bd9015cd"
+    },
+    {
+      "id": "halloween-ghost",
+      "atlas_cell": [
+        362,
+        362,
+        718,
+        724
+      ],
+      "webp_sha256": "5e71ebe43f3a2589e4b478b19c8bb466a81a18d349f27a0e7dd496f218fa845d"
+    },
+    {
+      "id": "corporate-briefcase",
+      "atlas_cell": [
+        718,
+        362,
+        1086,
+        724
+      ],
+      "webp_sha256": "deaf8ee8961b6aa6d824d4fb3f881f3fc0de1118f2f6e124952415297f57c6a7"
+    },
+    {
+      "id": "corporate-chart",
+      "atlas_cell": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "webp_sha256": "4bfce1dc5bb69544d51e316bcdb636a2e967c8d2fc6a3247ca08b5ece59ac0d6"
+    },
+    {
+      "id": "medal",
+      "atlas_cell": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "webp_sha256": "ccdc4b9ae3927b27fef4e805917e3b5481eb7982cbcae51fbd32c69d96c4b84d"
+    },
+    {
+      "id": "arrow-right",
+      "atlas_cell": [
+        362,
+        724,
+        718,
+        1086
+      ],
+      "webp_sha256": "03c604b531977801f00853c17c65e94fa3a5c43fcb63f3aadecfac7e3263b4dd"
+    },
+    {
+      "id": "blank-ribbon",
+      "atlas_cell": [
+        718,
+        724,
+        1086,
+        1086
+      ],
+      "webp_sha256": "cba95f1cbcc2663a6672152b0e3a68d4f8cf17c4c44f29fa8d22b1830ff0dfcb"
+    },
+    {
+      "id": "pennant",
+      "atlas_cell": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "webp_sha256": "ffff4d9a7e21130dce41c5d1ca168b73966fc25f2d178c6caaf77ec7633526fc"
+    }
+  ]
+}

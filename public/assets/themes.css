@@ -154,26 +154,26 @@
 
 
 /* Бумажная сценография: оригинальные раздельные векторные слои. Не меняют сетку, пульт и логику. */
-.tv .studio[data-theme="studio"]{--theme-scene-art:url("scenery/studio-stage.svg");--theme-motif-a:url("scenery/studio-left.svg");--theme-motif-b:url("scenery/studio-right.svg")}
-.tv [data-theme-option="studio"] .theme-mini{--mini-scene:url("scenery/studio-stage.svg");--mini-left:url("scenery/studio-left.svg");--mini-right:url("scenery/studio-right.svg")}
-.tv .studio[data-theme="newyear"]{--theme-scene-art:url("scenery/newyear-stage.svg");--theme-motif-a:url("scenery/newyear-left.svg");--theme-motif-b:url("scenery/newyear-right.svg")}
-.tv [data-theme-option="newyear"] .theme-mini{--mini-scene:url("scenery/newyear-stage.svg");--mini-left:url("scenery/newyear-left.svg");--mini-right:url("scenery/newyear-right.svg")}
-.tv .studio[data-theme="birthday"]{--theme-scene-art:url("scenery/birthday-stage.svg");--theme-motif-a:url("scenery/birthday-left.svg");--theme-motif-b:url("scenery/birthday-right.svg")}
-.tv [data-theme-option="birthday"] .theme-mini{--mini-scene:url("scenery/birthday-stage.svg");--mini-left:url("scenery/birthday-left.svg");--mini-right:url("scenery/birthday-right.svg")}
-.tv .studio[data-theme="wedding"]{--theme-scene-art:url("scenery/wedding-stage.svg");--theme-motif-a:url("scenery/wedding-left.svg");--theme-motif-b:url("scenery/wedding-right.svg")}
-.tv [data-theme-option="wedding"] .theme-mini{--mini-scene:url("scenery/wedding-stage.svg");--mini-left:url("scenery/wedding-left.svg");--mini-right:url("scenery/wedding-right.svg")}
-.tv .studio[data-theme="party"]{--theme-scene-art:url("scenery/party-stage.svg");--theme-motif-a:url("scenery/party-left.svg");--theme-motif-b:url("scenery/party-right.svg")}
-.tv [data-theme-option="party"] .theme-mini{--mini-scene:url("scenery/party-stage.svg");--mini-left:url("scenery/party-left.svg");--mini-right:url("scenery/party-right.svg")}
-.tv .studio[data-theme="family"]{--theme-scene-art:url("scenery/family-stage.svg");--theme-motif-a:url("scenery/family-left.svg");--theme-motif-b:url("scenery/family-right.svg")}
-.tv [data-theme-option="family"] .theme-mini{--mini-scene:url("scenery/family-stage.svg");--mini-left:url("scenery/family-left.svg");--mini-right:url("scenery/family-right.svg")}
-.tv .studio[data-theme="spring"]{--theme-scene-art:url("scenery/spring-stage.svg");--theme-motif-a:url("scenery/spring-left.svg");--theme-motif-b:url("scenery/spring-right.svg")}
-.tv [data-theme-option="spring"] .theme-mini{--mini-scene:url("scenery/spring-stage.svg");--mini-left:url("scenery/spring-left.svg");--mini-right:url("scenery/spring-right.svg")}
-.tv .studio[data-theme="cinema"]{--theme-scene-art:url("scenery/cinema-stage.svg");--theme-motif-a:url("scenery/cinema-left.svg");--theme-motif-b:url("scenery/cinema-right.svg")}
-.tv [data-theme-option="cinema"] .theme-mini{--mini-scene:url("scenery/cinema-stage.svg");--mini-left:url("scenery/cinema-left.svg");--mini-right:url("scenery/cinema-right.svg")}
-.tv .studio[data-theme="halloween"]{--theme-scene-art:url("scenery/halloween-stage.svg");--theme-motif-a:url("scenery/halloween-left.svg");--theme-motif-b:url("scenery/halloween-right.svg")}
-.tv [data-theme-option="halloween"] .theme-mini{--mini-scene:url("scenery/halloween-stage.svg");--mini-left:url("scenery/halloween-left.svg");--mini-right:url("scenery/halloween-right.svg")}
-.tv .studio[data-theme="corporate"]{--theme-scene-art:url("scenery/corporate-stage.svg");--theme-motif-a:url("scenery/corporate-left.svg");--theme-motif-b:url("scenery/corporate-right.svg")}
-.tv [data-theme-option="corporate"] .theme-mini{--mini-scene:url("scenery/corporate-stage.svg");--mini-left:url("scenery/corporate-left.svg");--mini-right:url("scenery/corporate-right.svg")}
+.tv .studio[data-theme="studio"]{--theme-scene-art:url("scenery/studio-stage.svg");--theme-motif-a:url("paper-objects/themes/studio-star.webp");--theme-motif-b:url("paper-objects/themes/studio-ribbon.webp")}
+.tv [data-theme-option="studio"] .theme-mini{--mini-scene:url("scenery/studio-stage.svg");--mini-left:url("paper-objects/themes/studio-star.webp");--mini-right:url("paper-objects/themes/studio-ribbon.webp")}
+.tv .studio[data-theme="newyear"]{--theme-scene-art:url("scenery/newyear-stage.svg");--theme-motif-a:url("paper-objects/themes/newyear-fir.webp");--theme-motif-b:url("paper-objects/themes/newyear-snowflake.webp")}
+.tv [data-theme-option="newyear"] .theme-mini{--mini-scene:url("scenery/newyear-stage.svg");--mini-left:url("paper-objects/themes/newyear-fir.webp");--mini-right:url("paper-objects/themes/newyear-snowflake.webp")}
+.tv .studio[data-theme="birthday"]{--theme-scene-art:url("scenery/birthday-stage.svg");--theme-motif-a:url("paper-objects/themes/birthday-cake.webp");--theme-motif-b:url("paper-objects/themes/birthday-balloons.webp")}
+.tv [data-theme-option="birthday"] .theme-mini{--mini-scene:url("scenery/birthday-stage.svg");--mini-left:url("paper-objects/themes/birthday-cake.webp");--mini-right:url("paper-objects/themes/birthday-balloons.webp")}
+.tv .studio[data-theme="wedding"]{--theme-scene-art:url("scenery/wedding-stage.svg");--theme-motif-a:url("paper-objects/themes/wedding-rings.webp");--theme-motif-b:url("paper-objects/themes/wedding-bouquet.webp")}
+.tv [data-theme-option="wedding"] .theme-mini{--mini-scene:url("scenery/wedding-stage.svg");--mini-left:url("paper-objects/themes/wedding-rings.webp");--mini-right:url("paper-objects/themes/wedding-bouquet.webp")}
+.tv .studio[data-theme="party"]{--theme-scene-art:url("scenery/party-stage.svg");--theme-motif-a:url("paper-objects/themes/party-disco-ball.webp");--theme-motif-b:url("paper-objects/themes/party-confetti.webp")}
+.tv [data-theme-option="party"] .theme-mini{--mini-scene:url("scenery/party-stage.svg");--mini-left:url("paper-objects/themes/party-disco-ball.webp");--mini-right:url("paper-objects/themes/party-confetti.webp")}
+.tv .studio[data-theme="family"]{--theme-scene-art:url("scenery/family-stage.svg");--theme-motif-a:url("paper-objects/themes/family-house.webp");--theme-motif-b:url("paper-objects/themes/family-hearts.webp")}
+.tv [data-theme-option="family"] .theme-mini{--mini-scene:url("scenery/family-stage.svg");--mini-left:url("paper-objects/themes/family-house.webp");--mini-right:url("paper-objects/themes/family-hearts.webp")}
+.tv .studio[data-theme="spring"]{--theme-scene-art:url("scenery/spring-stage.svg");--theme-motif-a:url("paper-objects/themes/spring-tulips.webp");--theme-motif-b:url("paper-objects/themes/spring-butterfly.webp")}
+.tv [data-theme-option="spring"] .theme-mini{--mini-scene:url("scenery/spring-stage.svg");--mini-left:url("paper-objects/themes/spring-tulips.webp");--mini-right:url("paper-objects/themes/spring-butterfly.webp")}
+.tv .studio[data-theme="cinema"]{--theme-scene-art:url("scenery/cinema-stage.svg");--theme-motif-a:url("paper-objects/themes/cinema-film-reel.webp");--theme-motif-b:url("paper-objects/themes/cinema-popcorn.webp")}
+.tv [data-theme-option="cinema"] .theme-mini{--mini-scene:url("scenery/cinema-stage.svg");--mini-left:url("paper-objects/themes/cinema-film-reel.webp");--mini-right:url("paper-objects/themes/cinema-popcorn.webp")}
+.tv .studio[data-theme="halloween"]{--theme-scene-art:url("scenery/halloween-stage.svg");--theme-motif-a:url("paper-objects/themes/halloween-pumpkin.webp");--theme-motif-b:url("paper-objects/themes/halloween-ghost.webp")}
+.tv [data-theme-option="halloween"] .theme-mini{--mini-scene:url("scenery/halloween-stage.svg");--mini-left:url("paper-objects/themes/halloween-pumpkin.webp");--mini-right:url("paper-objects/themes/halloween-ghost.webp")}
+.tv .studio[data-theme="corporate"]{--theme-scene-art:url("scenery/corporate-stage.svg");--theme-motif-a:url("paper-objects/themes/corporate-briefcase.webp");--theme-motif-b:url("paper-objects/themes/corporate-chart.webp")}
+.tv [data-theme-option="corporate"] .theme-mini{--mini-scene:url("scenery/corporate-stage.svg");--mini-left:url("paper-objects/themes/corporate-briefcase.webp");--mini-right:url("paper-objects/themes/corporate-chart.webp")}
 
 .tv .studio:is([data-phase=lobby],:not([data-phase=lobby])){background-image:var(--theme-scene-art,none);background-size:100% 100%;background-position:center;background-repeat:no-repeat}
 .tv .studio .theme-decor{display:block;pointer-events:none}
@@ -187,3 +187,19 @@
 .tv .theme-mini{background-image:var(--mini-left,none),var(--mini-right,none),var(--mini-scene,none);background-size:43% auto,43% auto,100% 100%;background-position:left center,right center,center;background-repeat:no-repeat}
 .tv .theme-mini i{display:none}
 @media (prefers-reduced-motion:no-preference){.tv .studio[data-phase=intro] .theme-decor i{animation:scenery-paper-arrive .6s cubic-bezier(.15,.6,.25,1) both}.tv .studio[data-phase=intro] .theme-decor i+i{animation-delay:.09s}@keyframes scenery-paper-arrive{from{opacity:0;scale:.94}to{opacity:.34;scale:1}}}
+
+/* Рисованный реквизит: CSS отвечает только за расположение и масштаб. */
+.paper-object{object-fit:contain;display:inline-block;pointer-events:none;user-select:none;vertical-align:middle}
+.tv .intro .intro-print:has(.paper-object){background:none!important;box-shadow:none!important;clip-path:none!important;border:0!important;padding:0}
+.tv .intro .intro-print .paper-object{width:100%;height:100%}
+.tv .broadcast-counter .timer{position:relative;overflow:visible}
+.tv .broadcast-counter .timer::before{content:"";position:absolute;inset:auto 100% auto auto;top:50%;width:2.7cqw;height:2.7cqw;transform:translate(.1cqw,-50%) rotate(-7deg);background:center/contain no-repeat url("paper-objects/game/stopwatch.webp");pointer-events:none}
+.tv .result-seal .seal-art{flex:none;order:1;width:2cqw;height:2cqw;rotate:-7deg}
+.tv .result-cards .result-seal .seal-art{width:3.4cqw;height:3.4cqw;rotate:7deg}
+.tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .result-seal .seal-art{width:1.65cqw;height:1.65cqw}
+.truth-choice .truth-art{width:100%;max-width:5cqw;height:auto;aspect-ratio:1}
+.tv .tv-option i:has(.answer-art),.picture-option i:has(.answer-art){background:none!important;box-shadow:none!important;border:none!important;padding:0!important}
+.tv .answer-art{width:2.6cqw;height:2.6cqw}
+.phone .answer-art{width:28px;height:28px}
+.tv .winner-stage{position:relative}
+.tv .winner-trophy{position:absolute;z-index:3;top:0;right:1.2cqw;width:8cqw;height:8cqw;rotate:10deg;filter:drop-shadow(0 .2cqw .25cqw #18211c44)}

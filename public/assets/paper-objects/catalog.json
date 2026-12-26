@@ -1,0 +1,439 @@
+{
+  "version": 1,
+  "description": "Видеологика — 48 оригинальных вырезок в бумажной стилистике",
+  "assets": [
+    {
+      "id": "correct-check",
+      "label": "Верно",
+      "group": "game",
+      "width": 343,
+      "height": 343,
+      "alpha": true,
+      "path": "game/correct-check.webp"
+    },
+    {
+      "id": "wrong-cross",
+      "label": "Неверно",
+      "group": "game",
+      "width": 322,
+      "height": 322,
+      "alpha": true,
+      "path": "game/wrong-cross.webp"
+    },
+    {
+      "id": "trophy",
+      "label": "Кубок",
+      "group": "game",
+      "width": 336,
+      "height": 336,
+      "alpha": true,
+      "path": "game/trophy.webp"
+    },
+    {
+      "id": "stopwatch",
+      "label": "Таймер",
+      "group": "game",
+      "width": 345,
+      "height": 345,
+      "alpha": true,
+      "path": "game/stopwatch.webp"
+    },
+    {
+      "id": "lightning",
+      "label": "Молния",
+      "group": "game",
+      "width": 344,
+      "height": 344,
+      "alpha": true,
+      "path": "game/lightning.webp"
+    },
+    {
+      "id": "magnifier",
+      "label": "Лупа",
+      "group": "game",
+      "width": 337,
+      "height": 337,
+      "alpha": true,
+      "path": "game/magnifier.webp"
+    },
+    {
+      "id": "sealed-envelope",
+      "label": "Конверт",
+      "group": "game",
+      "width": 338,
+      "height": 338,
+      "alpha": true,
+      "path": "game/sealed-envelope.webp"
+    },
+    {
+      "id": "question-mark",
+      "label": "Вопрос",
+      "group": "game",
+      "width": 348,
+      "height": 348,
+      "alpha": true,
+      "path": "game/question-mark.webp"
+    },
+    {
+      "id": "blank-card",
+      "label": "Карточка",
+      "group": "game",
+      "width": 342,
+      "height": 342,
+      "alpha": true,
+      "path": "game/blank-card.webp"
+    },
+    {
+      "id": "party-popper",
+      "label": "Хлопушка",
+      "group": "game",
+      "width": 330,
+      "height": 330,
+      "alpha": true,
+      "path": "game/party-popper.webp"
+    },
+    {
+      "id": "laurel-star",
+      "label": "Лавры",
+      "group": "game",
+      "width": 354,
+      "height": 354,
+      "alpha": true,
+      "path": "game/laurel-star.webp"
+    },
+    {
+      "id": "alarm-clock",
+      "label": "Будильник",
+      "group": "game",
+      "width": 329,
+      "height": 329,
+      "alpha": true,
+      "path": "game/alarm-clock.webp"
+    },
+    {
+      "id": "photo-clues",
+      "label": "Фото",
+      "group": "mechanics",
+      "width": 336,
+      "height": 336,
+      "alpha": true,
+      "path": "mechanics/photo-clues.webp"
+    },
+    {
+      "id": "video-clapper",
+      "label": "Видео",
+      "group": "mechanics",
+      "width": 329,
+      "height": 329,
+      "alpha": true,
+      "path": "mechanics/video-clapper.webp"
+    },
+    {
+      "id": "audio-headphones",
+      "label": "Аудио",
+      "group": "mechanics",
+      "width": 336,
+      "height": 336,
+      "alpha": true,
+      "path": "mechanics/audio-headphones.webp"
+    },
+    {
+      "id": "microphone",
+      "label": "Микрофон",
+      "group": "mechanics",
+      "width": 334,
+      "height": 334,
+      "alpha": true,
+      "path": "mechanics/microphone.webp"
+    },
+    {
+      "id": "puzzle",
+      "label": "Пазл",
+      "group": "mechanics",
+      "width": 340,
+      "height": 340,
+      "alpha": true,
+      "path": "mechanics/puzzle.webp"
+    },
+    {
+      "id": "matching-cards",
+      "label": "Пары",
+      "group": "mechanics",
+      "width": 364,
+      "height": 364,
+      "alpha": true,
+      "path": "mechanics/matching-cards.webp"
+    },
+    {
+      "id": "ordering-strips",
+      "label": "Порядок",
+      "group": "mechanics",
+      "width": 354,
+      "height": 354,
+      "alpha": true,
+      "path": "mechanics/ordering-strips.webp"
+    },
+    {
+      "id": "drawing-pencil",
+      "label": "Рисование",
+      "group": "mechanics",
+      "width": 358,
+      "height": 358,
+      "alpha": true,
+      "path": "mechanics/drawing-pencil.webp"
+    },
+    {
+      "id": "speech-bubbles",
+      "label": "Ответы",
+      "group": "mechanics",
+      "width": 359,
+      "height": 359,
+      "alpha": true,
+      "path": "mechanics/speech-bubbles.webp"
+    },
+    {
+      "id": "hotspot-target",
+      "label": "Точка",
+      "group": "mechanics",
+      "width": 333,
+      "height": 333,
+      "alpha": true,
+      "path": "mechanics/hotspot-target.webp"
+    },
+    {
+      "id": "random-die",
+      "label": "Кубик",
+      "group": "mechanics",
+      "width": 319,
+      "height": 319,
+      "alpha": true,
+      "path": "mechanics/random-die.webp"
+    },
+    {
+      "id": "rating-stars",
+      "label": "Рейтинг",
+      "group": "mechanics",
+      "width": 365,
+      "height": 365,
+      "alpha": true,
+      "path": "mechanics/rating-stars.webp"
+    },
+    {
+      "id": "studio-star",
+      "label": "Звезда",
+      "group": "themes",
+      "width": 333,
+      "height": 333,
+      "alpha": true,
+      "path": "themes/studio-star.webp"
+    },
+    {
+      "id": "studio-ribbon",
+      "label": "Лента",
+      "group": "themes",
+      "width": 352,
+      "height": 352,
+      "alpha": true,
+      "path": "themes/studio-ribbon.webp"
+    },
+    {
+      "id": "newyear-fir",
+      "label": "Ёлочная ветвь",
+      "group": "themes",
+      "width": 346,
+      "height": 346,
+      "alpha": true,
+      "path": "themes/newyear-fir.webp"
+    },
+    {
+      "id": "newyear-snowflake",
+      "label": "Снежинка",
+      "group": "themes",
+      "width": 346,
+      "height": 346,
+      "alpha": true,
+      "path": "themes/newyear-snowflake.webp"
+    },
+    {
+      "id": "birthday-cake",
+      "label": "Торт",
+      "group": "themes",
+      "width": 372,
+      "height": 372,
+      "alpha": true,
+      "path": "themes/birthday-cake.webp"
+    },
+    {
+      "id": "birthday-balloons",
+      "label": "Шары",
+      "group": "themes",
+      "width": 372,
+      "height": 372,
+      "alpha": true,
+      "path": "themes/birthday-balloons.webp"
+    },
+    {
+      "id": "wedding-rings",
+      "label": "Кольца",
+      "group": "themes",
+      "width": 341,
+      "height": 341,
+      "alpha": true,
+      "path": "themes/wedding-rings.webp"
+    },
+    {
+      "id": "wedding-bouquet",
+      "label": "Букет",
+      "group": "themes",
+      "width": 378,
+      "height": 378,
+      "alpha": true,
+      "path": "themes/wedding-bouquet.webp"
+    },
+    {
+      "id": "party-disco-ball",
+      "label": "Диско",
+      "group": "themes",
+      "width": 347,
+      "height": 347,
+      "alpha": true,
+      "path": "themes/party-disco-ball.webp"
+    },
+    {
+      "id": "party-confetti",
+      "label": "Конфетти",
+      "group": "themes",
+      "width": 345,
+      "height": 345,
+      "alpha": true,
+      "path": "themes/party-confetti.webp"
+    },
+    {
+      "id": "family-house",
+      "label": "Дом",
+      "group": "themes",
+      "width": 356,
+      "height": 356,
+      "alpha": true,
+      "path": "themes/family-house.webp"
+    },
+    {
+      "id": "family-hearts",
+      "label": "Сердца",
+      "group": "themes",
+      "width": 361,
+      "height": 361,
+      "alpha": true,
+      "path": "themes/family-hearts.webp"
+    },
+    {
+      "id": "spring-tulips",
+      "label": "Тюльпаны",
+      "group": "themes",
+      "width": 359,
+      "height": 359,
+      "alpha": true,
+      "path": "themes/spring-tulips.webp"
+    },
+    {
+      "id": "spring-butterfly",
+      "label": "Бабочка",
+      "group": "themes",
+      "width": 354,
+      "height": 354,
+      "alpha": true,
+      "path": "themes/spring-butterfly.webp"
+    },
+    {
+      "id": "cinema-film-reel",
+      "label": "Киноплёнка",
+      "group": "themes",
+      "width": 348,
+      "height": 348,
+      "alpha": true,
+      "path": "themes/cinema-film-reel.webp"
+    },
+    {
+      "id": "cinema-popcorn",
+      "label": "Попкорн",
+      "group": "themes",
+      "width": 350,
+      "height": 350,
+      "alpha": true,
+      "path": "themes/cinema-popcorn.webp"
+    },
+    {
+      "id": "halloween-pumpkin",
+      "label": "Тыква",
+      "group": "themes",
+      "width": 355,
+      "height": 355,
+      "alpha": true,
+      "path": "themes/halloween-pumpkin.webp"
+    },
+    {
+      "id": "halloween-ghost",
+      "label": "Привидение",
+      "group": "themes",
+      "width": 340,
+      "height": 340,
+      "alpha": true,
+      "path": "themes/halloween-ghost.webp"
+    },
+    {
+      "id": "corporate-briefcase",
+      "label": "Портфель",
+      "group": "themes",
+      "width": 344,
+      "height": 344,
+      "alpha": true,
+      "path": "themes/corporate-briefcase.webp"
+    },
+    {
+      "id": "corporate-chart",
+      "label": "График",
+      "group": "themes",
+      "width": 356,
+      "height": 356,
+      "alpha": true,
+      "path": "themes/corporate-chart.webp"
+    },
+    {
+      "id": "medal",
+      "label": "Медаль",
+      "group": "themes",
+      "width": 354,
+      "height": 354,
+      "alpha": true,
+      "path": "themes/medal.webp"
+    },
+    {
+      "id": "arrow-right",
+      "label": "Стрелка",
+      "group": "themes",
+      "width": 342,
+      "height": 342,
+      "alpha": true,
+      "path": "themes/arrow-right.webp"
+    },
+    {
+      "id": "blank-ribbon",
+      "label": "Подложка",
+      "group": "themes",
+      "width": 379,
+      "height": 379,
+      "alpha": true,
+      "path": "themes/blank-ribbon.webp"
+    },
+    {
+      "id": "pennant",
+      "label": "Флажок",
+      "group": "themes",
+      "width": 344,
+      "height": 344,
+      "alpha": true,
+      "path": "themes/pennant.webp"
+    }
+  ],
+  "source": "Оригинальные игровые вырезки, созданные генерацией изображений для проекта Видеологика; не извлечены из сторонних игр."
+}
