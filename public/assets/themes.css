@@ -217,3 +217,9 @@
 .phone .join-phone .avatar-choice{scroll-snap-align:start}
 .phone .join-phone .avatar-choice:has(.paper-puppet) .puppet{background:none;border-radius:0}
 .phone .wait .paper-puppet{background:none;border-radius:0}
+
+/* Только отрисованная полоска; прежний CSS-контур остаётся резервом геометрии, но не рисуется поверх. */
+.tv .answer-field .tv-option::before,.tv .result-cards .result-card::before,.tv .player-answer::before,.phone-question .phone-option::before{background-color:transparent!important;background-size:104% 113%!important}
+.tv .answer-field.is-reveal .tv-option.incorrect{opacity:1!important}
+.tv .answer-field.is-reveal .tv-option.incorrect strong{color:#5d352d}
+.tv .studio:not([data-phase=lobby]) .roster::before,.tv .studio[data-screen=lobby] .roster::before{background-image:url("paper-cast/player-shelf.webp")!important;background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;border-radius:0!important}
