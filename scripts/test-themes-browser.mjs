@@ -43,7 +43,7 @@ try{
  assert.equal(await editor.locator("[data-paper-asset]").count(),48);
  await editor.locator("#assetSearch").fill("correct-check");
  const paper=editor.locator('[data-paper-asset="game/correct-check.webp"]');
- await paper.waitFor();assert(await paper.locator("img").evaluate(i=>i.complete&&i.naturalWidth>0));
+ await paper.waitFor();assert(await paper.locator("img").evaluate(async i=>{await i.decode();return i.naturalWidth>0}));
  await paper.click();await editor.locator("#pickerDialog").waitFor({state:"hidden"});
  assert(await editor.locator("#hintRows img[src^='data:image/webp']").count()>0);
  // Restore the original deck so coverage of existing modes is unchanged.

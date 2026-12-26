@@ -114,7 +114,7 @@ function wireCluePages(){
 
 const displayAnswer=stageAnswer;
 const paperObject=(path,cls="")=>`<img class="paper-object ${cls}" src="./assets/paper-objects/${path}.webp" alt="" aria-hidden="true" draggable="false">`;
-const paperInputArt={choice:"game/question-mark",multiple:"mechanics/matching-cards",order:"mechanics/ordering-strips",boolean:"game/correct-check",match:"mechanics/puzzle",poll:"mechanics/speech-bubbles",text:"mechanics/drawing-pencil",number:"game/magnifier",fill:"game/blank-card",rating:"mechanics/rating-stars",hotspot:"mechanics/hotspot-target",creative:"mechanics/microphone",bluff:"game/sealed-envelope","player-poll":"mechanics/speech-bubbles",consensus:"mechanics/matching-cards"};
+const paperRoundArt={rebus:["mechanics/puzzle","mechanics/photo-clues","game/magnifier"],common:["mechanics/matching-cards","game/question-mark","game/lightning"],odd:["mechanics/hotspot-target","game/magnifier","game/question-mark"],phrase:["mechanics/drawing-pencil","mechanics/speech-bubbles","game/blank-card"],logic:["mechanics/puzzle","mechanics/ordering-strips","mechanics/random-die"]};
 const correct=q=>q.input==="hotspot"?"Правильная область":q.input==="fill"?q.segments.map((x,i)=>x+(q.gaps[i]?.[0]??"")).join(""):q.input==="rating"?"Оценки приняты":q.input==="match"?q.correctMatch.map((x,i)=>answerLetter(i)+" — "+(x+1)).join(" · "):q.input==="poll"?"Голоса приняты":q.input==="text"?q.acceptedTexts.join(" / "):q.input==="number"?String(q.targetNumber):q.input==="order"?q.correctOrder.map(x=>displayAnswer(q,x)).join(" → "):q.input==="multiple"?q.correctChoices.map(x=>displayAnswer(q,x)).join(" · "):displayAnswer(q,q.correct);
 const personal=(q,v)=>playerAnswer(q,v,state.players);
 const personalTV=(q,v)=>{const label=personal(q,v);if(label.length<=50||v===null||v===undefined)return label;if(q.input==="choice"||q.input==="poll")return answerLetter(v);if(q.input==="multiple"||q.input==="order")return v.map(i=>answerLetter(i)).join(q.input==="order"?" → ":" · ");return label};
@@ -344,7 +344,7 @@ function tieFrame(){
 }
 function hostContent(){
  if(state.phase==="lobby")return hostMenu();
- if(state.phase==="intro")return `<section class="intro"><div class="eyebrow">Раунд · ${state.number} / ${state.total}</div><h1>${esc(state.modeTitle)}</h1><div class="intro-art" data-mode="${esc(state.mode)}" aria-hidden="true">${([paperInputArt[state.question?.input]??"game/question-mark",...(state.question?.clip?["mechanics/video-clapper"]:state.question?.rows?.some(r=>r.length)?["mechanics/photo-clues"]:["game/laurel-star"]), "game/lightning"]).map((asset,i)=>`<span class="intro-print print-${i}">${paperObject(asset)}</span>`).join("")}</div><p>Смотрите на большой экран. Ответы отправляйте с телефона.</p>${nextButton("Начать раунд")}</section>`;
+ if(state.phase==="intro")return `<section class="intro"><div class="eyebrow">Раунд · ${state.number} / ${state.total}</div><h1>${esc(state.modeTitle)}</h1><div class="intro-art" data-mode="${esc(state.mode)}" aria-hidden="true">${(paperRoundArt[state.mode]??["game/question-mark","game/laurel-star","game/lightning"]).map((asset,i)=>`<span class="intro-print print-${i}">${paperObject(asset)}</span>`).join("")}</div><p>Смотрите на большой экран. Ответы отправляйте с телефона.</p>${nextButton("Начать раунд")}</section>`;
  if(isTiePhase(state.phase))return tieFrame();
  if(state.phase==="final"){
   const winner=state.players.find(p=>p.id===state.winnerId);
