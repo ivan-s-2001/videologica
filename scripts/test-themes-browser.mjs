@@ -37,6 +37,19 @@ try{
   await tf.locator(".studio").screenshot({path:path.join(out,id+"-tv.png"),animations:"disabled"});
  }
  assert.equal(colors.size,10);
+ // Generated illustration picker uses actual local WebP and embeds a portable image.
+ await editor.locator("[data-picker]").first().click();
+ await editor.locator("[data-paper-asset]").first().waitFor();
+ assert.equal(await editor.locator("[data-paper-asset]").count(),48);
+ await editor.locator("#assetSearch").fill("correct-check");
+ const paper=editor.locator('[data-paper-asset="game/correct-check.webp"]');
+ await paper.waitFor();assert(await paper.locator("img").evaluate(i=>i.complete&&i.naturalWidth>0));
+ await paper.click();await editor.locator("#pickerDialog").waitFor({state:"hidden"});
+ assert(await editor.locator("#hintRows img[src^='data:image/webp']").count()>0);
+ // Restore the original deck so coverage of existing modes is unchanged.
+ await editor.locator("#fileImport").setInputFiles({name:"demo.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(deck))});
+ await editor.locator("#prompt").waitFor();
+
  await editor.locator('#packTheme').selectOption("birthday");
  await tf.locator('.studio[data-theme=birthday]').waitFor();await editor.screenshot({path:path.join(out,"editor-birthday.png"),animations:"disabled"});
  // Every supported answer mechanism uses the live TV and phone renderer, including reveal.

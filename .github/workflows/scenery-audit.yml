@@ -20,7 +20,7 @@ jobs:
       - run: npm ci
       - run: npm test && npm run pages
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:themes && npm run test:responsive && npm run test:geometry
+      - run: npm run test:themes && npm run test:responsive && npm run test:geometry && npm run test:results
       - name: Контрольные изображения
         if: always()
         uses: actions/upload-artifact@v4
@@ -30,5 +30,6 @@ jobs:
             dist/themes/
             dist/responsive/
             dist/geometry/
+            dist/results/
           if-no-files-found: warn
 

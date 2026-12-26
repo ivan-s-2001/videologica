@@ -193,7 +193,7 @@
 .tv .intro .intro-print:has(.paper-object){background:none!important;box-shadow:none!important;clip-path:none!important;border:0!important;padding:0}
 .tv .intro .intro-print .paper-object{width:100%;height:100%}
 .tv .broadcast-counter .timer{position:relative;overflow:visible}
-.tv .broadcast-counter .timer::before{content:"";position:absolute;inset:auto 100% auto auto;top:50%;width:2.7cqw;height:2.7cqw;transform:translate(.1cqw,-50%) rotate(-7deg);background:center/contain no-repeat url("paper-objects/game/stopwatch.webp");pointer-events:none}
+.tv .broadcast-counter .timer::before{content:"";position:absolute;inset:-.75cqw -.55cqw auto auto;width:2.05cqw;height:2.05cqw;transform:rotate(9deg);background:center/contain no-repeat url("paper-objects/game/stopwatch.webp");pointer-events:none}
 .tv .result-seal .seal-art{flex:none;order:1;width:2cqw;height:2cqw;rotate:-7deg}
 .tv .result-cards .result-seal .seal-art{width:3.4cqw;height:3.4cqw;rotate:7deg}
 .tv .studio[data-phase=reveal] .answer-roster:has(.contestant:nth-child(7)) .result-seal .seal-art{width:1.65cqw;height:1.65cqw}
