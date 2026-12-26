@@ -1,0 +1,29 @@
+/* Скелет из реальных изображений. CSS/WAAPI меняет только положение частей. */
+.paper-rig{position:relative;display:block;isolation:isolate}
+.paper-rig>.rig-fallback{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain;object-position:center bottom;pointer-events:none}
+.paper-rig>.rig-canvas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;pointer-events:none}
+.paper-rig.rig-active>.rig-canvas{opacity:1}
+.paper-rig.rig-active>.rig-fallback{opacity:0}
+.paper-rig .rig-head{transform-box:fill-box;transform-origin:50% 90%}
+.paper-rig .rig-body{transform-box:fill-box;transform-origin:50% 100%}
+.phone .wait .paper-rig,.phone .wait .paper-rig>.rig-fallback{background:none;border-radius:0}
+.tv .studio[data-motion=scene] .question:not(.reveal) .tv-option{animation-duration:.34s}
+.tv .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(1){animation-delay:.06s}
+.tv .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(2){animation-delay:.115s}
+.tv .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(3){animation-delay:.17s}
+.tv .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(4){animation-delay:.225s}
+.tv .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(5){animation-delay:.28s}
+.tv .studio[data-motion=scene] .question:not(.reveal) :is(.tv-option,.picture-option):nth-child(6){animation-delay:.335s}
+/* Игровой reveal идёт после появления правильного ответа; очки остаются текстом. */
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=off]):not([data-preview-motion=still]) .tv .studio[data-phase=reveal][data-motion=scene] .player-answer .result-seal b{animation:rig-score-in .3s .46s both}
+ @keyframes rig-score-in{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
+}
+/* Объекты сцены, не изменяющие ввод и размер медиа. */
+.tv .question:not(.reveal) .broadcast-counter .timer{background-color:transparent!important;background-image:url("paper-surfaces/status-tab.webp");background-position:center;background-repeat:no-repeat;background-size:100% 100%;color:#243b35}
+.tv .question:not(.reveal) .broadcast-counter .timer.urgent{background-color:transparent!important;background-image:url("paper-surfaces/status-tab.webp");color:#a73529}
+.tv .broadcast-counter .timer::before{background-image:url("paper-surfaces/timer-face.webp");background-size:contain}
+.tv .intro .eyebrow{max-width:max-content;background-image:url("paper-surfaces/stage-plaque.webp");background-size:100% 100%;background-position:center;background-repeat:no-repeat;padding:.45em 1.15em;color:#fff8e9}
+.tv .open-answer>span{background-image:url("paper-surfaces/writing-pad.webp");background-size:contain;background-position:center;background-repeat:no-repeat;background-color:transparent;color:#263c35}
+.tv .video-heading .video-copy .eyebrow::before{content:"";display:inline-block;width:2.1em;height:1.55em;vertical-align:middle;margin-right:.45em;background:url("paper-surfaces/film-frame.webp") center/contain no-repeat}
+.tv .memory-scene .video-heading .video-copy .eyebrow::before{background-image:url("paper-surfaces/photo-frame.webp")}

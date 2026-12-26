@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "path": "timer-face.webp",
+      "width": 513,
+      "height": 624,
+      "sha256": "7ee4ce88f72824e3ff292cb53bfb39d33fa6bc5c7ed42400e6d7a8ac7c24c5ca"
+    },
+    {
+      "path": "score-medal.webp",
+      "width": 495,
+      "height": 645,
+      "sha256": "046903147e9cc4c7191d2341e635e8575d1238ec7d81fb0984d18aedd46cfe5b"
+    },
+    {
+      "path": "status-tab.webp",
+      "width": 682,
+      "height": 250,
+      "sha256": "a647eb650f33232f10ffad1929b346d35baa8d231b43bcc5932220c722f83232"
+    },
+    {
+      "path": "stage-plaque.webp",
+      "width": 749,
+      "height": 377,
+      "sha256": "8a959e7f4a84b2c98c3aee11138db04c02bcf98350ea92b1bb6b7ed2ad826e22"
+    },
+    {
+      "path": "film-frame.webp",
+      "width": 632,
+      "height": 439,
+      "sha256": "511015cf10bf4144e0171b5b9b82836d2917a2b3bcdb5186984f73c00016006e"
+    },
+    {
+      "path": "photo-frame.webp",
+      "width": 706,
+      "height": 461,
+      "sha256": "d28fd4a271fb7ce643ae458b83fd2bbeb21d48d3cceed84e3f05732b9712eb07"
+    },
+    {
+      "path": "writing-pad.webp",
+      "width": 501,
+      "height": 481,
+      "sha256": "962a8d3360594df87bda40311c1cd833b4c9b52ee0e7185fc2922365cc2d46d9"
+    },
+    {
+      "path": "measure-rail.webp",
+      "width": 864,
+      "height": 272,
+      "sha256": "d867f673e57bf713b6e7dc4f6048c5c63c2a620014b821f21aa87932a8c345c3"
+    }
+  ]
+}

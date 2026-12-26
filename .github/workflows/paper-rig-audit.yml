@@ -1,0 +1,34 @@
+name: Проверка бумажных ригов
+on:
+  push:
+    branches: [design/paper-rig-motion]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    name: Риги, состояния, геометрия ТВ и мобильный пульт
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test && npm run pages
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-paper-rig-browser.mjs && npm run test:avatar && npm run test:themes && npm run test:geometry
+      - name: Контрольные изображения
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Videologica-rig-audit
+          path: |
+            dist/paper-rig/
+            dist/avatar/
+            dist/themes/
+            dist/geometry/
+          if-no-files-found: warn

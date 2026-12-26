@@ -4,6 +4,7 @@ import "./assets/themes.js";
 import "./assets/scoring.js";
 import {motionPreference,motionAllowed,setMotionEnabled,animateMove,animateArrival,animatePortrait} from "./assets/motion.js";
 import { AVATARS, AVATAR_ORDER, PAPER_AVATAR_FIRST, isPaperAvatar, answerLetter } from "./assets/avatar-roster.js";
+import {paperRigHTML,warmRigAvatar,hydratePaperRigs,normalizeRigMarkup,preserveSameRig} from "./assets/paper-rig.js";
 import {StageAudio,cueFor} from "./assets/sfx.js";
 import {StageMusic,MUSIC_SCENES} from "./assets/music.js";
 import {visualCluePages} from "./assets/clue-pages.js";
@@ -18,6 +19,7 @@ let lastHostScene=null,lastPhoneScene=null;
 const warmedPortraits=new Map();
 function warmCast(){
  if(previewMode||!state?.players)return;
+ for(const p of state.players)warmRigAvatar(p.avatar);
  for(const p of state.players)for(const pose of ["idle","think","ready","cheer","miss"]){
   const url=customAvatarUrl(p.avatar,pose,p.look??null);if(warmedPortraits.has(url))continue;
   const image=new Image();image.decoding="async";image.src=url;warmedPortraits.set(url,image);
@@ -94,7 +96,9 @@ async function api(url,body=null,credential=null){
   const r=await fetch(url,options),data=await r.json();if(!r.ok){const e=Error(data.error||"Ошибка сервера");e.status=r.status;throw e}return data;
  }catch(e){if(e.name==="AbortError"||e instanceof TypeError)throw Error("Нет связи с компьютером. Проверьте Wi-Fi.");throw e}finally{clearTimeout(timeout)}
 }
-function puppet(n,action="idle",label="",look=null){const avatar=AVATARS[n]??AVATARS[0],pose=["think","ready","cheer","miss"].includes(action)?action:"idle";return `<img class="puppet ${pose} ${isPaperAvatar(n)?"paper-puppet":""}" alt="${esc(label||avatar.name)}" src="${esc(customAvatarUrl(Number(avatar.asset),pose,look))}" draggable="false">`}
+function puppet(n,action="idle",label="",look=null){const avatar=AVATARS[n]??AVATARS[0],pose=["think","ready","cheer","miss"].includes(action)?action:"idle",paper=isPaperAvatar(n);const fallback=`<img class="puppet ${pose} ${paper?"paper-puppet rig-fallback":""}" alt="${esc(label||avatar.name)}" src="${esc(customAvatarUrl(Number(avatar.asset),pose,look))}" draggable="false">`;return paper&&(!joinPage||state)?paperRigHTML(n,pose,label||avatar.name,fallback):fallback;}
+function refreshRigs(animateScene=true){hydratePaperRigs(app,{phase:state?.phase??"",round:state?.roundId??"",animateScene,preview:previewMode&&document.documentElement.dataset.previewMotion==="still"})}
+
 function windowToken(){return token??""}
 function img(token){if(token.startsWith("@"))return `<img alt="${esc(token.slice(1).replaceAll("-"," "))}" src="./festival/logic/${esc(token.slice(1))}.svg" draggable="false">`;if(/^!photo:[0-6]:(?:[0-9]|1[01])$/.test(token)){const [,r,c]=token.split(":");return `<img class="user-photo" alt="Фото задания" src="./api/media/photo?round=${encodeURIComponent(state.roundId)}&amp;row=${r}&amp;col=${c}&amp;token=${encodeURIComponent(windowToken())}" draggable="false">`}if(token.startsWith("data:image/webp;base64,"))return `<img class="user-photo" alt="Фото задания" src="${esc(token)}" draggable="false">`;return `<span class="clue-symbol">${esc(token)}</span>`}
 function clueRows(q,rows=q.rows.map((tokens,row)=>({tokens,row,start:0}))){
@@ -351,7 +355,7 @@ function hostContent(){
   if(!winner)return '<section class="final"><h1>Определяем победителя…</h1></section>';
   const ranks=[winner,...state.players.filter(p=>p.id!==winner.id).sort((a,b)=>b.score-a.score)];
   const rank=(p,i)=>{const winning=p.id===winner.id,place=winning?1:ranks.findIndex((r,j)=>j>0&&r.score===p.score)+1;return `<div class="rank ${winning?"winner":""}" data-seat="${state.players.findIndex(x=>x.id===p.id)}"><strong class="place">${place}<small>место</small></strong><div class="rank-portrait">${puppet(p.avatar,winning?"cheer":"idle",p.name,p.look)}</div><div class="rank-info"><b>${esc(p.name)}</b><span>${p.score} очков</span>${winning&&state.winnerDecidedByTie?'<small class="tie-final-tag">Победа в тай-брейке</small>':""}</div></div>`};
-  return `<section class="final single-winner"><div class="final-heading"><div class="eyebrow">Финал игры</div><h1>У нас победитель!</h1></div><div class="podium single"><div class="winner-stage">${paperObject("game/trophy","winner-trophy")}${rank(winner,0)}</div><div class="ranking-list">${ranks.slice(1).map((p,i)=>rank(p,i+1)).join("")}</div></div><button class="primary" id="finish">В меню</button></section>`;
+  return `<section class="final single-winner"><div class="final-heading"><div class="eyebrow">Финал игры</div><h1>У нас победитель!</h1></div><div class="podium single"><div class="winner-stage">${state.winnerDecidedByTie?`<img class="paper-object winner-trophy" src="./assets/paper-surfaces/score-medal.webp" alt="" aria-hidden="true">`:paperObject("game/trophy","winner-trophy")}${rank(winner,0)}</div><div class="ranking-list">${ranks.slice(1).map((p,i)=>rank(p,i+1)).join("")}</div></div><button class="primary" id="finish">В меню</button></section>`;
  }
  const q=state.question;if(!q)return "<p>Загрузка…</p>";
  if(state.phase==="media")return mediaFrame(q);
@@ -372,10 +376,10 @@ function patchRoster(nextRoster=null,priorPositions=null){
  [...nextRoster.children].forEach((next,i)=>{
   const prior=byId.get(next.dataset.player);byId.delete(next.dataset.player);
   let current=prior;
-  if(!prior||prior.outerHTML!==next.outerHTML){if(prior)prior.replaceWith(next);current=next}
+  if(!prior||normalizeRigMarkup(prior)!==normalizeRigMarkup(next)){if(prior){preserveSameRig(prior,next);prior.replaceWith(next)}current=next}
   if(roster.children[i]!==current)roster.insertBefore(current,roster.children[i]??null);
  });
- for(const orphan of byId.values())orphan.remove();
+ for(const orphan of byId.values())orphan.remove();refreshRigs();
  if(!previewMode&&(priorPositions||state.phase==="lobby"&&hostMenuView==="lobby")){
   for(const el of roster.querySelectorAll(".contestant")){const prior=oldPositions.get(el.dataset.player),next=el.getBoundingClientRect();if(prior)animateMove(el,prior,next);else animateArrival(el)}
  }
@@ -425,7 +429,7 @@ function renderHost(){
   if(nextRoster&&oldRoster)patchRoster(nextRoster,priorPositions);else if(nextRoster)studio.append(nextRoster);else oldRoster?.remove();
   studio.querySelector(".toast")?.remove();const toast=fresh.querySelector(".toast");if(toast)studio.append(toast);
  }
- wireCluePages();wireClip();
+ refreshRigs(motion==="scene");wireCluePages();wireClip();
  function toggleSound(){stageAudio.setEnabled(!stageAudio.enabled);const button=$("#sound"),template=document.createElement("template");template.innerHTML=soundButton();button.replaceWith(template.content.firstElementChild);$("#sound").onclick=toggleSound;$("#sound").focus()}
  if($("#sound"))$("#sound").onclick=()=>{if(hostMenuView==="settings"&&state.phase==="lobby"){stageAudio.setEnabled(!stageAudio.enabled);renderHost();$("#sound")?.focus()}else toggleSound()};
  if($("#music"))$("#music").onclick=openMusic;
@@ -616,7 +620,7 @@ function renderPhone(){
  app.dataset.motion=lastPhoneScene!==key?"scene":"update";lastPhoneScene=key;
  const prior=document.activeElement, focusKey=prior?.matches?.("[data-player-choice]")?["data-player-choice",prior.dataset.playerChoice]:prior?.matches?.("[data-vote]")?["data-vote",prior.dataset.vote]:prior?.matches?.("[data-opt]")?["data-opt",prior.dataset.opt]:prior?.matches?.("[data-rating]")?["data-rating",prior.dataset.rating]:prior?.matches?.("[data-match]")?["data-match",prior.dataset.match]:prior?.matches?.("[data-gap]")?["data-gap",prior.dataset.gap]:prior?.matches?.("#answer")?["id","answer"]:null;
  const caret=prior?.matches?.("input,textarea")&&typeof prior.selectionStart==="number"?[prior.selectionStart,prior.selectionEnd]:null;
- app.className="phone"+(state.vip&&!previewMode?" vip-phone":"");app.dataset.theme=state.theme??"studio";app.innerHTML=`<header class="phone-strip"><img src="./assets/logo.svg" alt=""><b>Видеологика</b><span>${["question","creative-vote","tie-question"].includes(state.phase)?`<span id="timer">${timerText()}</span>`:state.number?state.number+" / "+state.total:state.code}</span></header><section class="phone-body">${phoneContent()}${notice?`<div role="status" class="notice">${esc(notice)}</div>`:""}</section>${vipDock()}`;wireVipDock();loadVipGames();
+ app.className="phone"+(state.vip&&!previewMode?" vip-phone":"");app.dataset.theme=state.theme??"studio";app.innerHTML=`<header class="phone-strip"><img src="./assets/logo.svg" alt=""><b>Видеологика</b><span>${["question","creative-vote","tie-question"].includes(state.phase)?`<span id="timer">${timerText()}</span>`:state.number?state.number+" / "+state.total:state.code}</span></header><section class="phone-body">${phoneContent()}${notice?`<div role="status" class="notice">${esc(notice)}</div>`:""}</section>${vipDock()}`;refreshRigs(app.dataset.motion==="scene");wireVipDock();loadVipGames();
  if($("#leaveRoom"))$("#leaveRoom").onclick=async()=>{if(reconnecting||leaving||!confirm("Выйти из комнаты? Можно подключиться заново."))return;leaving=true;$("#leaveRoom").disabled=true;try{await api("/api/action",{type:"leave"},token);if(state&&leaving)await returnToJoin("Вы вышли из комнаты.")}catch(e){if(state){leaving=false;notice=e.message;renderPhone()}}};
  if(previewMode&&$("#next"))$("#next").onclick=()=>{if(state.phase==="media")window.parent.postMessage({type:"vl:preview-clip-next"},location.origin)};
  if($("#toggleClues"))$("#toggleClues").onclick=()=>{cluesShown=!cluesShown;renderPhone()};

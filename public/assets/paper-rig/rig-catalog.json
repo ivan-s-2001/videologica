@@ -1,0 +1,1319 @@
+{
+  "format": 1,
+  "canvas": [
+    400,
+    440
+  ],
+  "characters": [
+    {
+      "id": "paper-01",
+      "avatarId": 16,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 200,
+        "y": 256,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-01/head-calm.webp",
+        "blink": "paper-01/head-blink.webp",
+        "thinking": "paper-01/head-thinking.webp",
+        "answered": "paper-01/head-answered.webp",
+        "happy": "paper-01/head-happy.webp",
+        "sad": "paper-01/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-01/body-rest.webp",
+        "lift": "paper-01/body-lift.webp",
+        "cheer": "paper-01/body-cheer.webp"
+      }
+    },
+    {
+      "id": "paper-02",
+      "avatarId": 17,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 186,
+        "y": 234,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-02/head-calm.webp",
+        "blink": "paper-02/head-blink.webp",
+        "thinking": "paper-02/head-thinking.webp",
+        "answered": "paper-02/head-answered.webp",
+        "happy": "paper-02/head-happy.webp",
+        "sad": "paper-02/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-02/body-rest.webp",
+        "lift": "paper-02/body-lift.webp",
+        "cheer": "paper-02/body-cheer.webp"
+      }
+    },
+    {
+      "id": "paper-03",
+      "avatarId": 18,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 200,
+        "y": 234,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-03/head-calm.webp",
+        "blink": "paper-03/head-blink.webp",
+        "thinking": "paper-03/head-thinking.webp",
+        "answered": "paper-03/head-answered.webp",
+        "happy": "paper-03/head-happy.webp",
+        "sad": "paper-03/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-03/body-rest.webp",
+        "lift": "paper-03/body-lift.webp",
+        "cheer": "paper-03/body-cheer.webp"
+      }
+    },
+    {
+      "id": "paper-04",
+      "avatarId": 19,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 200,
+        "y": 234,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-04/head-calm.webp",
+        "blink": "paper-04/head-blink.webp",
+        "thinking": "paper-04/head-thinking.webp",
+        "answered": "paper-04/head-answered.webp",
+        "happy": "paper-04/head-happy.webp",
+        "sad": "paper-04/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-04/body-rest.webp",
+        "lift": "paper-04/body-lift.webp",
+        "cheer": "paper-04/body-cheer.webp"
+      }
+    },
+    {
+      "id": "paper-05",
+      "avatarId": 20,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 200,
+        "y": 234,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-05/head-calm.webp",
+        "blink": "paper-05/head-blink.webp",
+        "thinking": "paper-05/head-thinking.webp",
+        "answered": "paper-05/head-answered.webp",
+        "happy": "paper-05/head-happy.webp",
+        "sad": "paper-05/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-05/body-rest.webp",
+        "lift": "paper-05/body-lift.webp",
+        "cheer": "paper-05/body-cheer.webp"
+      }
+    },
+    {
+      "id": "paper-06",
+      "avatarId": 21,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 185,
+        "y": 234,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-06/head-calm.webp",
+        "blink": "paper-06/head-blink.webp",
+        "thinking": "paper-06/head-thinking.webp",
+        "answered": "paper-06/head-answered.webp",
+        "happy": "paper-06/head-happy.webp",
+        "sad": "paper-06/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-06/body-rest.webp",
+        "lift": "paper-06/body-lift.webp",
+        "cheer": "paper-06/body-cheer.webp"
+      }
+    },
+    {
+      "id": "paper-07",
+      "avatarId": 22,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 194,
+        "y": 234,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-07/head-calm.webp",
+        "blink": "paper-07/head-blink.webp",
+        "thinking": "paper-07/head-thinking.webp",
+        "answered": "paper-07/head-answered.webp",
+        "happy": "paper-07/head-happy.webp",
+        "sad": "paper-07/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-07/body-rest.webp",
+        "lift": "paper-07/body-lift.webp",
+        "cheer": "paper-07/body-cheer.webp"
+      }
+    },
+    {
+      "id": "paper-08",
+      "avatarId": 23,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 200,
+        "y": 234,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-08/head-calm.webp",
+        "blink": "paper-08/head-blink.webp",
+        "thinking": "paper-08/head-thinking.webp",
+        "answered": "paper-08/head-answered.webp",
+        "happy": "paper-08/head-happy.webp",
+        "sad": "paper-08/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-08/body-rest.webp",
+        "lift": "paper-08/body-lift.webp",
+        "cheer": "paper-08/body-cheer.webp"
+      }
+    },
+    {
+      "id": "paper-09",
+      "avatarId": 24,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 200,
+        "y": 234,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-09/head-calm.webp",
+        "blink": "paper-09/head-blink.webp",
+        "thinking": "paper-09/head-thinking.webp",
+        "answered": "paper-09/head-answered.webp",
+        "happy": "paper-09/head-happy.webp",
+        "sad": "paper-09/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-09/body-rest.webp",
+        "lift": "paper-09/body-lift.webp",
+        "cheer": "paper-09/body-cheer.webp"
+      }
+    },
+    {
+      "id": "paper-10",
+      "avatarId": 25,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 186,
+        "y": 234,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-10/head-calm.webp",
+        "blink": "paper-10/head-blink.webp",
+        "thinking": "paper-10/head-thinking.webp",
+        "answered": "paper-10/head-answered.webp",
+        "happy": "paper-10/head-happy.webp",
+        "sad": "paper-10/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-10/body-rest.webp",
+        "lift": "paper-10/body-lift.webp",
+        "cheer": "paper-10/body-cheer.webp"
+      }
+    },
+    {
+      "id": "paper-11",
+      "avatarId": 26,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 200,
+        "y": 234,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-11/head-calm.webp",
+        "blink": "paper-11/head-blink.webp",
+        "thinking": "paper-11/head-thinking.webp",
+        "answered": "paper-11/head-answered.webp",
+        "happy": "paper-11/head-happy.webp",
+        "sad": "paper-11/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-11/body-rest.webp",
+        "lift": "paper-11/body-lift.webp",
+        "cheer": "paper-11/body-cheer.webp"
+      }
+    },
+    {
+      "id": "paper-12",
+      "avatarId": 27,
+      "canvas": [
+        400,
+        440
+      ],
+      "head": {
+        "x": 191,
+        "y": 234,
+        "pivot": [
+          0.5,
+          0.9
+        ]
+      },
+      "body": {
+        "x": 200,
+        "y": 425,
+        "pivot": [
+          0.5,
+          1
+        ]
+      },
+      "states": {
+        "calm": "paper-12/head-calm.webp",
+        "blink": "paper-12/head-blink.webp",
+        "thinking": "paper-12/head-thinking.webp",
+        "answered": "paper-12/head-answered.webp",
+        "happy": "paper-12/head-happy.webp",
+        "sad": "paper-12/head-sad.webp"
+      },
+      "poses": {
+        "rest": "paper-12/body-rest.webp",
+        "lift": "paper-12/body-lift.webp",
+        "cheer": "paper-12/body-cheer.webp"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "paper-01/head-calm.webp",
+      "sha256": "a98e11ea817aace3de28c957be39f4ec4936aed98836900c159fa1714b8af152",
+      "size": [
+        272,
+        266
+      ]
+    },
+    {
+      "path": "paper-01/head-blink.webp",
+      "sha256": "45501a22c879a8dc4fc5d4cfaba21e8cf60f9fa0e3c966c4f614fa18c772ffd7",
+      "size": [
+        272,
+        266
+      ]
+    },
+    {
+      "path": "paper-01/head-thinking.webp",
+      "sha256": "f489069dc6a73194858f621386271ce3037f4e5ed8257835c4a8481dc24f38c2",
+      "size": [
+        272,
+        266
+      ]
+    },
+    {
+      "path": "paper-01/head-answered.webp",
+      "sha256": "a8075f400433bb3a43bda211e5bf02f119a5e7d8e8c6db1bb128accc0f0177b8",
+      "size": [
+        272,
+        266
+      ]
+    },
+    {
+      "path": "paper-01/head-happy.webp",
+      "sha256": "681305da74615239fb2952f93ed6899d3d9e962db6c000ffc50f14f378265aeb",
+      "size": [
+        272,
+        266
+      ]
+    },
+    {
+      "path": "paper-01/head-sad.webp",
+      "sha256": "69c0e4f3b6a4282f4ee3d82fffc9a6fc2ec2eebad3669073a2ec619cb8926b2a",
+      "size": [
+        272,
+        266
+      ]
+    },
+    {
+      "path": "paper-01/body-rest.webp",
+      "sha256": "a1452452c55e1d395f45561ce7c9f50c6798f1dfb54ff20211125d1de5f2180e",
+      "size": [
+        335,
+        197
+      ]
+    },
+    {
+      "path": "paper-01/body-lift.webp",
+      "sha256": "2b990ab3cd06b14f57457a4b4bd84df239b4aac0d6fdab33e410f34acc63fa3b",
+      "size": [
+        335,
+        197
+      ]
+    },
+    {
+      "path": "paper-01/body-cheer.webp",
+      "sha256": "d502b4d8dd0dcc2f22994c31688559ce62c2c597643ca4574ff8fec232330a43",
+      "size": [
+        335,
+        197
+      ]
+    },
+    {
+      "path": "paper-02/head-calm.webp",
+      "sha256": "57870fb848c9e8720abeb1cf913fd8fc2d98fc6de55b390f001c55a33dfc3653",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-02/head-blink.webp",
+      "sha256": "902ba925d20cbc8c16c901d3f3f118f525c7150964b802502da92acd70954582",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-02/head-thinking.webp",
+      "sha256": "6204569a8912a810a27f26a96fe5b8d7cf747f22755bc14ef0e9f290c6d071b4",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-02/head-answered.webp",
+      "sha256": "048485e180f3e1cd7ff45e1422d1098764ed78b481396b7cf48c8eff68156ed6",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-02/head-happy.webp",
+      "sha256": "73c835d1bfbc74d57c403fde017a29debf72d6884849cdd73e66c79858f7aae3",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-02/head-sad.webp",
+      "sha256": "cfd525e914c29f6c4095bc4324fed787fe91055f3b1b5441841f7e568c7a40c5",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-02/body-rest.webp",
+      "sha256": "450836923e1ae5289d85a98eaa2f76074b46b777198a0b7360d969642d2f6cd0",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-02/body-lift.webp",
+      "sha256": "f4c6cb138c2d5b13239e16fc1ec21d798e58bbb3cdc713b149c8c25dbf91302f",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-02/body-cheer.webp",
+      "sha256": "ac85e50eceed295fc799475f6ed27de4e29e5f775d0819b784ee21059ba11b4d",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-03/head-calm.webp",
+      "sha256": "65424269b0085feb5c10abfdab3cc5b0f2717ae2fd5e115fafdd57677778e537",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-03/head-blink.webp",
+      "sha256": "d7b1fee2533eddab4c69adfcb571efedbaf01eb06fc2d504831a53b216d0d951",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-03/head-thinking.webp",
+      "sha256": "32c8169823967847c134fe53802189cf2692b04bddbdd9576e0eac28eee70f99",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-03/head-answered.webp",
+      "sha256": "d77361ea89d20ff791da41da903aeb6851b09a3aa4c504d596df910f17feac22",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-03/head-happy.webp",
+      "sha256": "3cbfb21c8189c05d46536d6b7ffa9c3b8bdb2331708a5c873910dd588204a145",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-03/head-sad.webp",
+      "sha256": "f629ce495fd6ea9599d3485753eacaf21618073ac545cd11c2c05cd121853435",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-03/body-rest.webp",
+      "sha256": "64ca8d958a7d32216ba5a8f6d31b4c4840a1f9dd34cc90cf19ec9b1ce9b687cd",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-03/body-lift.webp",
+      "sha256": "cca2822ccbb7b0abbc05b23b1d62e8ff36c4ea8728fc0966bc80d43f811a1db6",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-03/body-cheer.webp",
+      "sha256": "884d8498fbe5369a826892a4f466b55b199ad2206dadbca68edde683be6952a4",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-04/head-calm.webp",
+      "sha256": "e23fb1699c65ec9ea51f92e27c4078543db07a973359f94bf2f77d82fc365574",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-04/head-blink.webp",
+      "sha256": "ca1d06e01c2d71e4d6fefca26cf847165e0031403af802285d9eca760f48dd4f",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-04/head-thinking.webp",
+      "sha256": "7317701370d2ad45bcaa06a4677a4ee2374131832f7e48e5c794792d9e64af1b",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-04/head-answered.webp",
+      "sha256": "4975f3a04780b5ffe68fd153e057845e0bb1d848c9627a11243b1e55f50f503a",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-04/head-happy.webp",
+      "sha256": "5ced5fb7af598c0c4f5dbb9d2644375ef5940899fd30b44036a2cbf590788ebc",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-04/head-sad.webp",
+      "sha256": "637e712bafd5c98c1a1ca40cc3c425947c512aeca8d0fb2bb255996e73fa2b70",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-04/body-rest.webp",
+      "sha256": "fdea0e6164d8a49081257d0ece50a8542f7e53d7d565239262b1ad377b87f446",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-04/body-lift.webp",
+      "sha256": "704bdf4e85800f3087423dc437f98c41c796d561db8964e097fb11de158d8643",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-04/body-cheer.webp",
+      "sha256": "5cb5e4ad425dad847b21e849e14720b6ee98e1054aa2a774043237683c85cd70",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-05/head-calm.webp",
+      "sha256": "db1e5bd6e34af3b75ba4f3851d99cd1e7ffbc698fd8298466edd517801edc3f4",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-05/head-blink.webp",
+      "sha256": "3ad2252f33563782483cfc1237435590c3c46469b5cf36ed840156ccc02af2d0",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-05/head-thinking.webp",
+      "sha256": "117e060357e97c4a42dfb46a9b25eab57c53565de2ebe2110a3e63f7829b3843",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-05/head-answered.webp",
+      "sha256": "63728db104ee1031af54aad1b64f6da34ce617398761cf5ba1b9742b01d7d135",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-05/head-happy.webp",
+      "sha256": "f647dc23ecb74d0bad0a1ef9464f9693ef7a8f5124fd68e058354f1b38b72a1c",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-05/head-sad.webp",
+      "sha256": "f5caef790226e127642bae038fe6087472f96ab2e0e08b44f374691da8165db4",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-05/body-rest.webp",
+      "sha256": "6f01f23ca94396969b4e5c78e828c4ad16c25842d9f530843ef6f2a3483b6668",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-05/body-lift.webp",
+      "sha256": "a4e31894868bfb3a880dd3fd48b93c644b2fe201401b4d60b9807ac2ead0b3c0",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-05/body-cheer.webp",
+      "sha256": "18d252d92ad4134384cf2e8dcc9b70b5cadf087f7183f1dc304e67c4733ff48f",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-06/head-calm.webp",
+      "sha256": "bc4dcf08311cc5aaf5ef8edba70668da74f84fd37bdae7c4c4c97bafe026b153",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-06/head-blink.webp",
+      "sha256": "824d49ae34490f15170841e62677917893732b788e37b6965f2b465ab59abb3b",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-06/head-thinking.webp",
+      "sha256": "2859d14c034cab6fba6e48b0a67b3a04402debdb300584436370d89c750a620b",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-06/head-answered.webp",
+      "sha256": "7c2293edfb0e021f9b12d8d3620f215e4aacee130d11a8ed0488c1a52b6f6911",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-06/head-happy.webp",
+      "sha256": "bab5c1602accddf5d9a3ffb35a28c8d1c15e7822798c471efc52319ee13d6515",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-06/head-sad.webp",
+      "sha256": "0045ed62575beee34c1c27a419fc742cc28a39ca1f5d38d12b296f29b8471bbd",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-06/body-rest.webp",
+      "sha256": "9fabfda54472a13911de3165375a40cce8aaedde6a38bf4cab70323b2604a543",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-06/body-lift.webp",
+      "sha256": "273eb19217a98f421694d8f6fcd28485939a7e588fcc96d2953f3f5142de0e4a",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-06/body-cheer.webp",
+      "sha256": "577b93ea3f2d16ab3e52c7bac1a3204d99ba43648ca82c6200ce85dfe31cab23",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-07/head-calm.webp",
+      "sha256": "a63e831063a123fcb24d6fb4e0579b2932e47099d0a78199185c250aec1c5d8a",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-07/head-blink.webp",
+      "sha256": "7d5a2cce83a7f1436fda9667c3be6b802d5971bda08d3fdbe41f25d7ea2bf8dc",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-07/head-thinking.webp",
+      "sha256": "27efd57284cd0ff95f6ea151ca8916aa841983b5952b771c290e1da28de32ea0",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-07/head-answered.webp",
+      "sha256": "9a98af45d451a62fce81c24bb63331e92ce4bf5e6686dc1b89b19358d1b8dd69",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-07/head-happy.webp",
+      "sha256": "15043a8f4bd3aee761a70b4de1548dd988224be0e63ec24f4c736303b57f9e13",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-07/head-sad.webp",
+      "sha256": "f7eeb1be1e539bec85980fe1f3aab8afac2eec9ad37e0914602eaf60f230363a",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-07/body-rest.webp",
+      "sha256": "304b9208ee6a3f51762f47fe260af8e687b79ec35f448d441055862731e59108",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-07/body-lift.webp",
+      "sha256": "34a888057681bb5a26b2e0fa9a38fb6846748abc602f083c12ca6d16e1d6338f",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-07/body-cheer.webp",
+      "sha256": "33199ad5a46273d49b91446af55935ae3d3624d22b8268ea2699d1a9bee68841",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-08/head-calm.webp",
+      "sha256": "059ce99fbc6f8faa6cc47d84cd08bc9d6a2fa4274548780a59becee7708d533f",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-08/head-blink.webp",
+      "sha256": "53a9212f3a2a9dc994431092863db54b41a4eea0672f8c2e2cc5ac85ec348708",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-08/head-thinking.webp",
+      "sha256": "0cbee6a7f5839ca7e19fcc01ca2f9c0845ff0d3c3102da7128f772167ccb22a1",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-08/head-answered.webp",
+      "sha256": "9d61c29d969901bd8729ebb07dcb0be0ab0f820cd19e76b8757e2b74b60d91cf",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-08/head-happy.webp",
+      "sha256": "f174d9bd8f700a4493fb6bbf89214dc8e1ae7485dcdcdc6b1e9d30781bd5060f",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-08/head-sad.webp",
+      "sha256": "f1ccc33e23deb617412adab370556ffaa69493216db86d053d2efd3820550ff5",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-08/body-rest.webp",
+      "sha256": "282260c840d9dcec5519aa5ae409c1b5b491cf87361bf798f94e28ffcc097a95",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-08/body-lift.webp",
+      "sha256": "eb6b1f475b6ad9cdb11fb6d7a6b16ff994fbe25246371b399b0e275c98e16b6f",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-08/body-cheer.webp",
+      "sha256": "8df540ddc2d049a73ce6bb97239bd5720852975ac0022770a362e3967ce16b3e",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-09/head-calm.webp",
+      "sha256": "67b31271ae66ddd2f9a1058f6031b0efd496c735b4e0ee8df77456f2859c2324",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-09/head-blink.webp",
+      "sha256": "ef943bf137874ed54ea60af8c236d7fb36320feebc7b14666e85d1239465ce2e",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-09/head-thinking.webp",
+      "sha256": "600598baa9c8ae611dfc06646d2bc4f9cea0d80bd70e16f44bf6eae13e61057d",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-09/head-answered.webp",
+      "sha256": "5865daef497ea9e29d8fcda578e6ca52e43ca95d41f1daa5f34505ab5a4c8bd6",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-09/head-happy.webp",
+      "sha256": "f5bf722af6b84b710adee1c86a4cbf25767cfb696cf6d8084de28566e62ab0ce",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-09/head-sad.webp",
+      "sha256": "5d3880406c1c39ed11ff941f1e708008493fb6e1a484c2264157bb21a3515a6f",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-09/body-rest.webp",
+      "sha256": "56ad735d6e5c780f3630035dea86a403e0998cefbc2601be970ba2d7a12d53de",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-09/body-lift.webp",
+      "sha256": "fdbf54221a0390435da8ca159b63a0ea372eee78432007b040d30070251e552a",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-09/body-cheer.webp",
+      "sha256": "ec716096d8eab67f895dbf7322599f783cb6cf2551fb4a92a11754abfb6b84b8",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-10/head-calm.webp",
+      "sha256": "b7a6bfe5ef5128ead792dd5096fcfe7de5881b19ae087618f7e657863bee8e18",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-10/head-blink.webp",
+      "sha256": "73eb6e39daed3881db9489ee0ef74244b146bbee314f5fbf8277f3dd435728a5",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-10/head-thinking.webp",
+      "sha256": "9174eb4e5814750eba2c0f6ba097c16f5ce07dd523e722c8248ed90baa7b89a6",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-10/head-answered.webp",
+      "sha256": "93b7d52ec5cc33ac0ff61c5f28e2c235be0fce406489002287814f863bab49d7",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-10/head-happy.webp",
+      "sha256": "a591589fd73a74e68eb844d01a5c8b068f0592af18facad865f299fe9154a7ed",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-10/head-sad.webp",
+      "sha256": "b6e2129637f10604f218896374ead192d25b2da482a3727f27bbe476dbd47524",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-10/body-rest.webp",
+      "sha256": "cc363b9040a1db58a0985cf37d55e6192a348dd7e752869d3a2207f46ed145c4",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-10/body-lift.webp",
+      "sha256": "6ced47ebb16efc9908638f5b752af24df8521bafadb7d700f889a18ad6c20387",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-10/body-cheer.webp",
+      "sha256": "7be2cc3f969b8de3d78dc9fd9812e00bbcaacc350eaef7983cafc29e57cc4d65",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-11/head-calm.webp",
+      "sha256": "22a69544efb02fc4b4ec1d42084de806fc306605c5a9f6688725a57230e93834",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-11/head-blink.webp",
+      "sha256": "90b27685366217dafb3ac003fee43bebcb59096613eca27b5483bd1a5305a31e",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-11/head-thinking.webp",
+      "sha256": "1412b01f86002c78baf955744c456f41c142e3026a6c59206838fba3e1f85b54",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-11/head-answered.webp",
+      "sha256": "6b8ad3ef4babddedd8446023543c0a41bc050bbfc952171e41c60a1459adb289",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-11/head-happy.webp",
+      "sha256": "052d5c01caef6e7b4f907023d1acc5e545da8fbfcc83e20c92c664e7bc47932a",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-11/head-sad.webp",
+      "sha256": "451b9b76937dfdc35af3777bbfed223939e1e5937424cab4ea66272cf3c9ffb8",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-11/body-rest.webp",
+      "sha256": "f619ed5ecb1d07d150b007af99d51208efa807a547354a2c542405847f343139",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-11/body-lift.webp",
+      "sha256": "8c5b1c69f073fb367982e31addb6b6c713418a682f19f207588612b4ecd1aafa",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-11/body-cheer.webp",
+      "sha256": "7b2fb9d304c1d0942329fa26bf58a5a2e4dfa63f6dbab7a444eb4048621ae239",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-12/head-calm.webp",
+      "sha256": "a93d9a26e429c8ad6cc883cf536622f0075a9bb7d14e0b1174ae193eb267c29f",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-12/head-blink.webp",
+      "sha256": "02ea371b7a41f48ef140bcb831122c620f4ff351f9f869a72b13921d603d4202",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-12/head-thinking.webp",
+      "sha256": "216ea1c5bcb2000daad8a2d9de2e464381f8676849edfade4900fb2ab1ee6c32",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-12/head-answered.webp",
+      "sha256": "ced983f97b29e84d25b6df4adf9d89319a6955990ea9468bc58597286d0733c5",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-12/head-happy.webp",
+      "sha256": "089c11f7e466aec9b06538f92a31140f3830297e921ec9971c1421decf0cfb7f",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-12/head-sad.webp",
+      "sha256": "f50064c74b747c7d862f6d21dc28bf3125c220ba8ec9e44d9a0ae2cebf9e7b2b",
+      "size": [
+        286,
+        262
+      ]
+    },
+    {
+      "path": "paper-12/body-rest.webp",
+      "sha256": "eb0499b307d676694d9ec8a47fc6daafaf1ab92501044a8dc3bbc26211c96f65",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-12/body-lift.webp",
+      "sha256": "70edacd5529df97edb718e186d632189462fcd5abb9c17ade674e6b238f9dac8",
+      "size": [
+        322,
+        263
+      ]
+    },
+    {
+      "path": "paper-12/body-cheer.webp",
+      "sha256": "8745a357d638b8a5cb1fa505a5691637b732b51829c1ca69bffaa932570e1f81",
+      "size": [
+        322,
+        263
+      ]
+    }
+  ]
+}
