@@ -1,0 +1,546 @@
+{
+  "format": 1,
+  "style": "original handmade paper and felt",
+  "states": [
+    "calm",
+    "thinking",
+    "answered",
+    "happy",
+    "sad"
+  ],
+  "characters": [
+    {
+      "id": "paper-01",
+      "states": {
+        "calm": "paper-01-calm.webp",
+        "thinking": "paper-01-thinking.webp",
+        "answered": "paper-01-answered.webp",
+        "happy": "paper-01-happy.webp",
+        "sad": "paper-01-sad.webp"
+      }
+    },
+    {
+      "id": "paper-02",
+      "states": {
+        "calm": "paper-02-calm.webp",
+        "thinking": "paper-02-thinking.webp",
+        "answered": "paper-02-answered.webp",
+        "happy": "paper-02-happy.webp",
+        "sad": "paper-02-sad.webp"
+      }
+    },
+    {
+      "id": "paper-03",
+      "states": {
+        "calm": "paper-03-calm.webp",
+        "thinking": "paper-03-thinking.webp",
+        "answered": "paper-03-answered.webp",
+        "happy": "paper-03-happy.webp",
+        "sad": "paper-03-sad.webp"
+      }
+    },
+    {
+      "id": "paper-04",
+      "states": {
+        "calm": "paper-04-calm.webp",
+        "thinking": "paper-04-thinking.webp",
+        "answered": "paper-04-answered.webp",
+        "happy": "paper-04-happy.webp",
+        "sad": "paper-04-sad.webp"
+      }
+    },
+    {
+      "id": "paper-05",
+      "states": {
+        "calm": "paper-05-calm.webp",
+        "thinking": "paper-05-thinking.webp",
+        "answered": "paper-05-answered.webp",
+        "happy": "paper-05-happy.webp",
+        "sad": "paper-05-sad.webp"
+      }
+    },
+    {
+      "id": "paper-06",
+      "states": {
+        "calm": "paper-06-calm.webp",
+        "thinking": "paper-06-thinking.webp",
+        "answered": "paper-06-answered.webp",
+        "happy": "paper-06-happy.webp",
+        "sad": "paper-06-sad.webp"
+      }
+    },
+    {
+      "id": "paper-07",
+      "states": {
+        "calm": "paper-07-calm.webp",
+        "thinking": "paper-07-thinking.webp",
+        "answered": "paper-07-answered.webp",
+        "happy": "paper-07-happy.webp",
+        "sad": "paper-07-sad.webp"
+      }
+    },
+    {
+      "id": "paper-08",
+      "states": {
+        "calm": "paper-08-calm.webp",
+        "thinking": "paper-08-thinking.webp",
+        "answered": "paper-08-answered.webp",
+        "happy": "paper-08-happy.webp",
+        "sad": "paper-08-sad.webp"
+      }
+    },
+    {
+      "id": "paper-09",
+      "states": {
+        "calm": "paper-09-calm.webp",
+        "thinking": "paper-09-thinking.webp",
+        "answered": "paper-09-answered.webp",
+        "happy": "paper-09-happy.webp",
+        "sad": "paper-09-sad.webp"
+      }
+    },
+    {
+      "id": "paper-10",
+      "states": {
+        "calm": "paper-10-calm.webp",
+        "thinking": "paper-10-thinking.webp",
+        "answered": "paper-10-answered.webp",
+        "happy": "paper-10-happy.webp",
+        "sad": "paper-10-sad.webp"
+      }
+    },
+    {
+      "id": "paper-11",
+      "states": {
+        "calm": "paper-11-calm.webp",
+        "thinking": "paper-11-thinking.webp",
+        "answered": "paper-11-answered.webp",
+        "happy": "paper-11-happy.webp",
+        "sad": "paper-11-sad.webp"
+      }
+    },
+    {
+      "id": "paper-12",
+      "states": {
+        "calm": "paper-12-calm.webp",
+        "thinking": "paper-12-thinking.webp",
+        "answered": "paper-12-answered.webp",
+        "happy": "paper-12-happy.webp",
+        "sad": "paper-12-sad.webp"
+      }
+    }
+  ],
+  "surfaces": [
+    "answer-ivory.webp",
+    "answer-sage.webp",
+    "answer-coral.webp",
+    "title-paper.webp",
+    "player-shelf.webp",
+    "name-ticket.webp",
+    "portrait-mat.webp"
+  ],
+  "files": [
+    {
+      "path": "paper-01-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "006df669eb2b9402ecbf910b4b13e802de1798647c1dd7f8de0cecc5d9160a29"
+    },
+    {
+      "path": "paper-02-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "784296b893550519c4b617eb50f670594c565877789b1e12f51ad4281d26dec4"
+    },
+    {
+      "path": "paper-03-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "586ff30b0c4d607cafdf04370d584c18da513686e4fa8596b0f18d587344d60a"
+    },
+    {
+      "path": "paper-04-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "daf7d29bea317b34a2aaac9fbb4fcea118bd0a0bb83be0469a6dd66c3aca2460"
+    },
+    {
+      "path": "paper-05-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "962b3acf7f069f1685ecab842863050f62d2d716be79cfe9978245a66834c33a"
+    },
+    {
+      "path": "paper-06-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "b5e12d9ce3c2d1533f14a9c05b18355560d1163bdb865163cf625a9fa68eeb1d"
+    },
+    {
+      "path": "paper-07-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "830eab25be5923b5b963039465897bd96308529678c881bf3a9dfff3dcf62d85"
+    },
+    {
+      "path": "paper-08-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "ac5cb8dc9ea4e3e95037e18856cfd9af9d3ed48c9acd84b3039dfbd6d031d585"
+    },
+    {
+      "path": "paper-09-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "5a7373f9f5e9b520cacba32fa06c9c12e9efa5000d5250b253ab01b68c481fe8"
+    },
+    {
+      "path": "paper-10-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "f05c041e889ae4e48ec747bc64816a538f3255b0995a6d63742e92a269b4984f"
+    },
+    {
+      "path": "paper-11-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "ef8fbb56cd3a0b12e47a44bce491f882cb594feda6baf038e79aab765e794728"
+    },
+    {
+      "path": "paper-12-calm.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "a4007e3e0ac17591967663917c07f7f91bdf15ef1109fb55591d65334959244b"
+    },
+    {
+      "path": "paper-01-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "2d5ee6d4f21a8a63983868e563828926a50cdd9579b4cd8cc3ae0720a48960d3"
+    },
+    {
+      "path": "paper-02-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "dd93db14e1597cbb7671076c4c8cbb211cacc46b84e899e195c6267976abf143"
+    },
+    {
+      "path": "paper-03-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "1e7c84dbb1ed2f746d2f69ee072cb9f4ce2d84e101404c3206edbf5a38ec7271"
+    },
+    {
+      "path": "paper-04-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "35ae221eaa58ea15626d1394cabf89b11146484cebc4b78574e8fc2ab78ac08d"
+    },
+    {
+      "path": "paper-05-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "983d96742b15b69f8900936b03a3af4d94ae51f2268ce3210a36c18801d1e7ee"
+    },
+    {
+      "path": "paper-06-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "d98990cb5f9d575ee1fc221e1284ab8d6c0ef100a2cfdfaa33bda04c02f36335"
+    },
+    {
+      "path": "paper-07-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "319cf63eeef26afe075b6d1350a1bbdc6cfd304aac334aed7d97fa597f03e078"
+    },
+    {
+      "path": "paper-08-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "a69dfa4d183f2a048425f2e023e47d5c58367525d80be7a429b8a95f0b854cd1"
+    },
+    {
+      "path": "paper-09-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "c874d303a19b53c5eb6d6892405b3e63be3e4c6f678dd90f2024ea4591c23980"
+    },
+    {
+      "path": "paper-10-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "6fc8abbee106faa2463da7877e69636fb30f613ce591c5ff352ef480338259e1"
+    },
+    {
+      "path": "paper-11-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "a37f609ee77fdaa6204bed6a2c1d205c335ea8bf2a4af80500b56a8f8176261f"
+    },
+    {
+      "path": "paper-12-thinking.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "bfe5fc9929d5359779afdccc1fb5738ff23e35963b9d0247ce552cb6be5cd1b4"
+    },
+    {
+      "path": "paper-01-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "714b114508e3db59fee8a84be069c1deb99650365036120cafbd195ee0f24441"
+    },
+    {
+      "path": "paper-02-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "e1e3a6d1f5d3a0a5f377cedbfbb52fe23728f76c66f75085da6d3d03b949a790"
+    },
+    {
+      "path": "paper-03-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "061ab847241164ff82de2b0479dcf7597c3c805913e6d878ba1fb0597f82fa47"
+    },
+    {
+      "path": "paper-04-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "d8943b9e0a0be19f031ee6a916f97687725e0cee3dda864a939fa13f23b93596"
+    },
+    {
+      "path": "paper-05-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "6027a5a0499379ded1fa963b11557b7e335eda1e1035937de0fd83e627e0e29e"
+    },
+    {
+      "path": "paper-06-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "23822037254b37827339e0f448320b213befad7f06d86a1dfb72d1f723c5b93e"
+    },
+    {
+      "path": "paper-07-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "0d0fec0ca9c47cbeb8f04a707906d707c25fff006016b1f0db8f0d05c4618b78"
+    },
+    {
+      "path": "paper-08-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "623a909ca382f9fd694cd82c6c775726473ad1d2a5b9e02dd58538de8b9628b7"
+    },
+    {
+      "path": "paper-09-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "fc3d98163cbd5d9eb872c89ad835e5af55a9a8a2d80ee905654d1d27ba316d32"
+    },
+    {
+      "path": "paper-10-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "f13ab013db0be603d90d31ff978bad19056e71a7ec847b572984e506115000b9"
+    },
+    {
+      "path": "paper-11-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "790a6c570960d6631990cf78958f7553534c1e83c718c5fa5e39132cba44b376"
+    },
+    {
+      "path": "paper-12-answered.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "6bbe2a937393ba067746ef69470c4fd63e80ed48818b46493068d431c06f425c"
+    },
+    {
+      "path": "paper-01-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "33574d508add439471fb92f5945f8a0f1c7f82808d0a43273b89c1802c9dd383"
+    },
+    {
+      "path": "paper-02-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "ab4f623fa0a3bd2ecc1b65011cb3edc163ed8654883acbb0f9ae73ec78c63154"
+    },
+    {
+      "path": "paper-03-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "e616322b8ba16666adbbb22440779e6d6da49a509bce693ebd889e7378559b5a"
+    },
+    {
+      "path": "paper-04-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "6be2dccc9304f4d34327b143dd6abf9ec2508a6fd5244690c706e27955da2320"
+    },
+    {
+      "path": "paper-05-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "107ea8287a1b811087c335db37de339bd3219cba711c0a82bc195bd19644945a"
+    },
+    {
+      "path": "paper-06-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "f057c0505a31c2eb095a9058a47ca359c1aa573b1d659913aa0501b500a8153d"
+    },
+    {
+      "path": "paper-07-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "28ba7319332c5a5396ed69716e80f56f1b12d2f8dc8351c8738d867140d5ff66"
+    },
+    {
+      "path": "paper-08-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "255e7e57c06c868ab30bc1001b2889f924c11cc0c91ac5f28cd64424165baf08"
+    },
+    {
+      "path": "paper-09-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "6d970ad0a80873ce0296fdf0f6a308b6a6f08dc0d398d22d5a9ff6ce4c1cf0e2"
+    },
+    {
+      "path": "paper-10-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "91a9683f0fe1f05a001cf9e8418ab2f500ef5f53a162722e2b6aa62dbe898381"
+    },
+    {
+      "path": "paper-11-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "60d26e1ac55a8346bc35481c235231a93577de6e0523dfb97c5d3ccc99e4cb74"
+    },
+    {
+      "path": "paper-12-happy.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "3c17e6c1fb613b455411b4ff580da1c40a1bba848ab52a4fa215a60bf6db82f1"
+    },
+    {
+      "path": "paper-01-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "f882808aae8a07cd3fd84254f573040925f125a560c46b57335cd1e55737f638"
+    },
+    {
+      "path": "paper-02-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "9aeeb25471d0d059e16ebdbdf05c7adb01cd15bc7f99ff9e7676253062b4d73a"
+    },
+    {
+      "path": "paper-03-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "c35ed67f40896381912d422eb4c7a0584671adb84b200e3f4e2de2a2554e5662"
+    },
+    {
+      "path": "paper-04-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "a2a32a78a3378a07e9fcdf1215d9d3ecec1af81de9d09bc3f060ac6edb186c6b"
+    },
+    {
+      "path": "paper-05-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "b3b544f7908135038a473c04bd543ae7f23b08427e4dffc9525239a3886a201f"
+    },
+    {
+      "path": "paper-06-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "f6f2fa37b0cedf57db086d6788a8ed6994570d5f45bc63fbaac130f12897ba18"
+    },
+    {
+      "path": "paper-07-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "a50f52df7412071752263518738a7b915b0831c2ddf96b9e7b1c7e03063997ad"
+    },
+    {
+      "path": "paper-08-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "e4688e5ff27c79db8651c8ef269c0c3b3466dbb8878b916773c6726eeaa7c209"
+    },
+    {
+      "path": "paper-09-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "b4614ec32cfdfd79d701d62a7d0450e0fb05b8b77b942407a8f9da3f2fa5f75f"
+    },
+    {
+      "path": "paper-10-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "cf0534d9051ba6b7e5713680586391456f31ad645e0b616bcd8b666ece6b7b07"
+    },
+    {
+      "path": "paper-11-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "5d194d60b24f477a243c34fd0e63faa19b0776c3e38b827c351e0899d69ba31c"
+    },
+    {
+      "path": "paper-12-sad.webp",
+      "width": 388,
+      "height": 388,
+      "sha256": "7ddb45b6769182d62652e0dde81a5f59fdc27bff482267dee4823ad6a80d8d9f"
+    },
+    {
+      "path": "answer-ivory.webp",
+      "width": 1616,
+      "height": 194,
+      "sha256": "586e8b8b3f18213b73bb8f7b3ddc5af8ef5525b18951132100ca26942ba9a3c5"
+    },
+    {
+      "path": "answer-sage.webp",
+      "width": 1616,
+      "height": 194,
+      "sha256": "dee6419f84d590cdb9bbcfa94a2b74d696521b4c4d374f1bc5048cf296c07f35"
+    },
+    {
+      "path": "answer-coral.webp",
+      "width": 1616,
+      "height": 194,
+      "sha256": "5e11e5f11d8cb053daca4804991bba738ece5a1beec17f96244a75786773d506"
+    },
+    {
+      "path": "title-paper.webp",
+      "width": 707,
+      "height": 378,
+      "sha256": "e18dfe85d690efb0abb09f95d1ae9a2cca05585ab6c7de9e37f263a0780dfc1e"
+    },
+    {
+      "path": "player-shelf.webp",
+      "width": 717,
+      "height": 181,
+      "sha256": "7322bdca53d7cc0246ab855e3fed1d07a2c454559fd27d7c9730f78b28de6988"
+    },
+    {
+      "path": "name-ticket.webp",
+      "width": 713,
+      "height": 359,
+      "sha256": "844310b7e87e7a709d5b029686b3a473e0a554c224e5c953d5b8c68aefa7905c"
+    },
+    {
+      "path": "portrait-mat.webp",
+      "width": 657,
+      "height": 490,
+      "sha256": "b02b043653274a14b1ad2a4c2489a840773c9b2373e6cf789c4295c7e5b9ee4b"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {isPaperAvatar} from "./avatar-roster.js";
 // Настройки персонажа: только локальные, лицензированные части Open Peeps.
 export const HEADS=Object.freeze([
  ['short1','Короткие'],['short2','С пробором'],['short3','Взъерошенные'],['short4','Уложенные'],['short5','Короткие волны'],['pomp','Помпадур'],['flatTop','Площадка'],['mohawk2','Ирокез'],['shaved1','Очень короткие'],['noHair1','Без волос'],
@@ -32,6 +33,7 @@ export function normalizeLook(avatar,raw){
  return Object.keys(look).every(k=>look[k]===preset[k])?null:look;
 }
 export function customAvatarUrl(avatar,pose,look){
+ if(isPaperAvatar(avatar)){const phase={idle:'calm',think:'thinking',ready:'answered',cheer:'happy',miss:'sad'}[pose]??'calm';return './assets/paper-cast/paper-'+String(avatar-15).padStart(2,'0')+'-'+phase+'.webp';}
  if(!look)return './assets/characters/'+avatar+'-'+pose+'.svg';
  return '/api/avatar.svg?'+new URLSearchParams({base:String(avatar),pose,...look,v:"2"}).toString();
 }

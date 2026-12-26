@@ -1,3 +1,4 @@
+import {AVATARS,isPaperAvatar} from "../public/assets/avatar-roster.js";
 import "../public/assets/themes.js";
 import "../public/assets/scoring.js";
 import "../public/assets/social.js";
@@ -124,7 +125,8 @@ export class Game{
  join(name,avatar,rawLook=null){
   if(this.phase!=="lobby"||this.players.length>=8)throw Error("Игра уже началась или нет мест");
   const n=String(name??"").trim();if(!n||n.length>24||this.players.some(p=>norm(p.name)===norm(n)))throw Error("Введите уникальное имя (до 24 символов)");
-  if(!Number.isInteger(avatar)||avatar<0||avatar>15||this.players.some(p=>p.avatar===avatar))throw Error("Этот персонаж уже занят");
+  if(!Number.isInteger(avatar)||avatar<0||avatar>=AVATARS.length||this.players.some(p=>p.avatar===avatar))throw Error("Этот персонаж уже занят");
+  if(isPaperAvatar(avatar)&&rawLook!=null)throw Error("Для бумажного персонажа используется готовый образ");
   const look=normalizeLook(avatar,rawLook);const p={id:randomUUID(),name:n,avatar,...(look?{look}:{}),token:randomBytes(24).toString("hex")};this.players.push(p);this.revision++;return p;
  }
  role(token){if(token===this.host)return {host:true};const p=this.players.find(x=>x.token===token);return p?{player:p.id,vip:p===this.players[0]}:null}

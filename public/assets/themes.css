@@ -203,3 +203,17 @@
 .phone .answer-art{width:28px;height:28px}
 .tv .winner-stage{position:relative}
 .tv .winner-trophy{position:absolute;z-index:3;top:0;right:1.2cqw;width:8cqw;height:8cqw;rotate:10deg;filter:drop-shadow(0 .2cqw .25cqw #18211c44)}
+
+/* Рисованные поверхности без изменения геометрии, поверх — живой текст. */
+.tv .answer-field .tv-option::before,.tv .result-cards .result-card::before,.tv .player-answer::before,.phone-question .phone-option::before{background-image:url("paper-cast/answer-ivory.webp")!important;background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important}
+.tv .answer-field .tv-option.correct::before,.tv .result-cards .result-card.yes::before,.tv .player-answer.yes::before,.phone-question .phone-option.chosen::before{background-image:url("paper-cast/answer-sage.webp")!important}
+.tv .answer-field .tv-option.incorrect::before,.tv .result-cards .result-card.no::before,.tv .player-answer.no::before{background-image:url("paper-cast/answer-coral.webp")!important}
+.tv .studio .roster::before{background-image:url("paper-cast/player-shelf.webp")!important;background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important}
+.tv .roster .contestant .desk{background-image:url("paper-cast/name-ticket.webp");background-size:100% 100%;background-repeat:no-repeat;background-position:center;color:#182b2b}
+.tv .roster .contestant .desk span,.tv .roster .contestant .desk b{color:#182b2b}
+.tv .question:not(.long-prompt):not(.medium-prompt) .challenge-scene>h1{background-image:url("paper-cast/title-paper.webp");background-size:100% 100%;background-repeat:no-repeat;background-position:center;color:#263029}
+.tv .final .rank.winner .rank-portrait::before{background-image:url("paper-cast/portrait-mat.webp")!important;background-size:100% 100%;background-repeat:no-repeat}
+.phone .join-phone .avatars{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(76px,24%);grid-template-rows:repeat(2,auto);overflow-x:auto;max-width:100%;padding-bottom:5px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.phone .join-phone .avatar-choice{scroll-snap-align:start}
+.phone .join-phone .avatar-choice:has(.paper-puppet) .puppet{background:none;border-radius:0}
+.phone .wait .paper-puppet{background:none;border-radius:0}
