@@ -673,3 +673,26 @@
  background:transparent url("paper-cast/answer-ivory.webp") center/100% 100% no-repeat;
  clip-path:none;
 }
+/* У текстурных PNG есть прозрачная кайма. Растягиваем только внутреннюю
+   фактуру, чтобы видимый зазор совпадал с измеренной сеткой, без пустых полос. */
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .tv-option::before,
+.tv .question.reveal.reveal-split>.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple]) .tv-option::before {
+ background-size:104% 130%!important;
+}
+.tv .question .match-column>div,
+.tv .question:not(.reveal) .truth-choice,
+.tv .question:not(.reveal) .poll-line {background-size:104% 128%;}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant {
+ grid-template-rows:6.3cqw 4.65cqw;
+}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant .puppet {height:6.3cqw;}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant::before,
+.tv .studio[data-screen=lobby] .roster .contestant::before {
+ width:6.75cqw;left:50%;right:auto;height:6.35cqw;
+ transform:translateX(-50%) rotate(-4deg);
+}
+.tv .studio:not([data-phase=lobby])>.roster:not(.answer-roster) .contestant:nth-child(even)::before,
+.tv .studio[data-screen=lobby] .roster .contestant:nth-child(even)::before {
+ transform:translateX(-50%) rotate(5deg);
+}
+.tv .studio[data-screen=lobby] .roster .contestant::before {width:9cqw;height:8.6cqw;}
