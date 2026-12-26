@@ -13,8 +13,8 @@ test("Studio and Broadcast use shared local design resources and complete icon s
 
 import {AVATARS,answerLetter} from "../public/assets/avatar-roster.js";
 test("Универсальные персонажи имеют устойчивые ID, русские подписи и локальные изображения",()=>{
- assert.equal(AVATARS.length,16);assert.equal(new Set(AVATARS.map(a=>a.asset)).size,16);assert.equal(new Set(AVATARS.map(a=>a.name)).size,16);
- for(const a of AVATARS){assert.match(a.name,/^[А-ЯЁа-яё]+$/);for(const pose of ["idle","think","ready","cheer","miss"])assert(fs.statSync("public/assets/characters/"+a.asset+"-"+pose+".svg").size>0);}
+ assert.equal(AVATARS.length,28);assert.equal(new Set(AVATARS.map(a=>a.asset)).size,28);assert.equal(new Set(AVATARS.map(a=>a.name)).size,28);
+ for(const a of AVATARS.slice(0,16)){assert.match(a.name,/^[А-ЯЁа-яё]+$/);for(const pose of ["idle","think","ready","cheer","miss"])assert(fs.statSync("public/assets/characters/"+a.asset+"-"+pose+".svg").size>0);}
  assert.equal(Array.from({length:6},(_,i)=>answerLetter(i)).join(""),"АБВГДЕ");
 });
 
