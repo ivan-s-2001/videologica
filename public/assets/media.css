@@ -446,8 +446,9 @@
 .tv .question:not(.reveal):not(.medium-prompt):not(.long-prompt) .challenge-scene>h1 {
  font-family:var(--stage-title-font);
  font-weight:800;
- padding:.35em .66em;
- line-height:1.12;
+ font-size:clamp(23px,3.8cqw,75px);
+ padding:.13em .48em;
+ line-height:1.07;
 }
 .tv .question:not(.reveal) .question-top {padding-inline:1.5cqw;}
 .tv .question:not(.reveal) .round-points,
@@ -462,7 +463,7 @@
  padding-top:.35cqw;
 }
 .tv .question:not(.reveal).long-prompt:has(.challenge-body.no-art>.answer-field:is([data-input=choice],[data-input=multiple])) .challenge-scene>h1 {
- font-size:clamp(17px,2.02cqw,39px);
+ font-size:clamp(16px,1.86cqw,36px);
  line-height:1.16;
  max-width:90cqw;
 }
@@ -532,7 +533,7 @@
  gap:.7cqw;
 }
 .tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option strong {
- font-size:clamp(13px,1.56cqw,31px);
+ font-size:clamp(13px,1.64cqw,32px);
 }
 .tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option>span.answer-index {
  font-size:2.32cqw;width:2.75cqw;height:auto;min-height:0;
@@ -631,4 +632,44 @@
 /* Сцена должна сохранять ритм блока без обязательной анимации. */
 @media(prefers-reduced-motion:reduce) {
  .tv .question .answer-field .tv-option::before {animation:none!important;transition:none!important;}
+}
+
+/* Плотная законная граница — 6 ответов по 140 знаков.
+   Чуть меньше шрифт и внутренние отступы, а не сжатие всего листа. */
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art.wide-answers>.answer-field.dense:is([data-input=choice],[data-input=multiple]) {
+ --answer-gap:clamp(6px,.6cqw,15px);
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art.wide-answers>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option {
+ padding:.22cqw 1.3cqw;
+}
+.tv .question:not(.reveal)>.challenge-scene>.challenge-body.no-art.wide-answers>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option strong {
+ font-size:clamp(12.8px,1.43cqw,28px);
+ line-height:1.12;padding:0;
+}
+.tv .question.reveal.reveal-split>.challenge-body.no-art.wide-answers>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option {
+ padding:.22cqw 1.25cqw;
+}
+.tv .question.reveal.reveal-split>.challenge-body.no-art.wide-answers>.answer-field.dense:is([data-input=choice],[data-input=multiple]) .tv-option strong {
+ font-size:clamp(12px,1.4cqw,28px);line-height:1.12;padding:0;
+}
+/* Связки, истинность и голосование читаются по-разному, но все листы
+   сделаны из настоящих отрисованных фактур; ни сплошных белых прямоугольников,
+   ни лишних карточек вокруг предметов. */
+.tv .question .match-column>div {
+ background:transparent url("paper-cast/answer-ivory.webp") center/100% 100% no-repeat;
+ clip-path:none;
+}
+.tv .question .match-column:last-child>div {
+ background-image:url("paper-cast/answer-sage.webp");
+}
+.tv .question:not(.reveal) .truth-choice {
+ background:transparent url("paper-cast/answer-sage.webp") center/100% 100% no-repeat;
+ clip-path:none;
+}
+.tv .question:not(.reveal) .truth-choice:nth-child(2) {
+ background:transparent url("paper-cast/answer-coral.webp") center/100% 100% no-repeat;
+}
+.tv .question:not(.reveal) .poll-line {
+ background:transparent url("paper-cast/answer-ivory.webp") center/100% 100% no-repeat;
+ clip-path:none;
 }

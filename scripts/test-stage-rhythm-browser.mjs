@@ -46,8 +46,11 @@ try {
       });
       const label=`${count}-players-${q.options.length}-answers-${reveal?'reveal':'question'}-${w}x${h}`;
       const first=m.rows[0],last=m.rows.at(-1);
+      report.push({label,...m});
+      if([1920,800].includes(w)&&(q.options.length===6||q.options.length===2))await tv.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
       assert(m.rows.length===q.options.length,label+' Количество');
       assert(m.rows.every((r,i)=>r.top>=m.panel.top-2&&r.bottom<=m.panel.bottom+2&&r.left>=m.panel.left-2&&r.right<=m.panel.right+2&&(i===0||r.top>=m.rows[i-1].bottom-1)),label+' Выход вариантов за сцену '+JSON.stringify(m));
+      assert(last.bottom<=m.foot.top+1,label+' Варианты перекрывают нижнюю подпись '+JSON.stringify(m));
       assert(!m.overflow.length,label+' Текст обрезан '+JSON.stringify(m.overflow));
       assert(m.desks.every(d=>d.bottomGap>=3&&d.innerGap>=1&&d.score.right<=d.rect.right+1&&d.score.left>=d.rect.left-1),label+' Подпись или очки вне поля '+JSON.stringify(m.desks));
       if(!reveal&&w>=1280&&h>=720){
@@ -57,8 +60,6 @@ try {
       }
       assert(/Golos Text Variable/.test(m.font),label+' Шрифт ответа');
       assert(await tv.evaluate(()=>document.fonts.check('700 18px "Golos Text Variable"','Съешь ещё этих мягких французских булок')),'Кириллица');
-      if([1920,800].includes(w)&&(q.options.length===6||q.options.length===2))await tv.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
-      report.push({label,...m});
      }
     }
     await capture(false);
